@@ -1,0 +1,142 @@
+[
+  {
+    "name": "Amelia Wattenberger",
+    "about": "Research engineer at GitHub who tries out new kinds of interfaces, many of them for working with AI.",
+    "url": "https://wattenberger.com"
+  },
+  {
+    "name": "Andrej Karpathy",
+    "about": "AI researcher who was part of the team that started OpenAI, led AI at Tesla, and now teaches how neural networks work.",
+    "url": "https://karpathy.ai"
+  },
+  {
+    "name": "Benji Taylor",
+    "about": "Designer who founded the studio behind Family, a crypto wallet, and Honk, a messaging app. Now head of design at X.",
+    "url": "https://benji.org"
+  },
+  {
+    "name": "Bret Victor",
+    "about": "Designer and engineer who makes Dynamicland, where people work with programs on paper, together in one room.",
+    "url": "https://worrydream.com"
+  },
+  {
+    "name": "Craig Mod",
+    "about": "Writer, photographer and walker who has lived in Japan for more than 25 years and makes books about it.",
+    "url": "https://craigmod.com"
+  },
+  {
+    "name": "Dan McKinley",
+    "about": "Engineer who worked at Etsy in its early years and gives talks about keeping software simple.",
+    "url": "https://mcfunley.com"
+  },
+  {
+    "name": "Dario Amodei",
+    "about": "CEO of Anthropic, who led research at OpenAI before that.",
+    "url": "https://www.darioamodei.com"
+  },
+  {
+    "name": "Demis Hassabis",
+    "about": "Co-founder and CEO of Google DeepMind, who shared the 2024 Nobel Prize in Chemistry for AlphaFold.",
+    "url": "https://demishassabis.substack.com"
+  },
+  {
+    "name": "Emil Kowalski",
+    "about": "Design engineer who worked at Linear and Vercel, made the Sonner and Vaul components, and teaches animation and AI for interfaces.",
+    "url": "https://emilkowal.ski"
+  },
+  {
+    "name": "Frank Chimero",
+    "about": "Brand designer who founded Studio Frank and wrote The Shape of Design.",
+    "url": "https://frankchimero.com"
+  },
+  {
+    "name": "Gabriel Valdivia",
+    "about": "Designer who founded Valdivia Works, which leads design at young startups.",
+    "url": "https://www.gabrielvaldivia.com"
+  },
+  {
+    "name": "Geoffrey Litt",
+    "about": "Works on malleable software, which is software that people can change to fit their own needs.",
+    "url": "https://www.geoffreylitt.com"
+  },
+  {
+    "name": "Ink & Switch",
+    "about": "An independent research lab that has worked on tools for thought for ten years.",
+    "url": "https://www.inkandswitch.com"
+  },
+  {
+    "name": "Jakub Krehel",
+    "about": "Design engineer at Interfere who also makes Interfaces, a magazine about design engineering.",
+    "url": "https://jakub.kr"
+  },
+  {
+    "name": "Jenny Wen",
+    "about": "Designer who leads design for Claude at Anthropic.",
+    "url": "https://jennywen.ca"
+  },
+  {
+    "name": "Julian Lehr",
+    "about": "Writes about technology and products, and works at Linear in Berlin.",
+    "url": "https://julian.digital"
+  },
+  {
+    "name": "Karri Saarinen",
+    "about": "Designer from Finland, and the co-founder and CEO of Linear.",
+    "url": "https://karrisaarinen.com"
+  },
+  {
+    "name": "Linus Lee",
+    "about": "Builds prototypes of interfaces for thinking and writing with the help of AI.",
+    "url": "https://thesephist.com"
+  },
+  {
+    "name": "Maggie Appleton",
+    "about": "Designer and anthropologist who writes illustrated essays about programming, AI and small software.",
+    "url": "https://maggieappleton.com"
+  },
+  {
+    "name": "Marcin Wichary",
+    "about": "Designer and typographer who wrote Shift Happens, a book about the history of keyboards.",
+    "url": "https://aresluna.org"
+  },
+  {
+    "name": "Mitchell Hashimoto",
+    "about": "Developer who co-founded HashiCorp, where Vagrant and Terraform come from, and started the terminal Ghostty.",
+    "url": "https://mitchellh.com"
+  },
+  {
+    "name": "Nikita Prokopov",
+    "about": "Software engineer who made Fira Code, a typeface for programmers, and writes about how interfaces should behave.",
+    "url": "https://tonsky.me"
+  },
+  {
+    "name": "Paul Graham",
+    "about": "Programmer and essayist who co-founded Y Combinator and studied painting.",
+    "url": "https://www.paulgraham.com"
+  },
+  {
+    "name": "Paul Jun",
+    "about": "Designer, writer and photographer in Brooklyn who writes about the brand work at Ramp.",
+    "url": "https://pauljun.substack.com"
+  },
+  {
+    "name": "Rauno Freiberg",
+    "about": "Interaction designer from Estonia who works with Vercel and made Devouring Details, a course on interaction design.",
+    "url": "https://rauno.me"
+  },
+  {
+    "name": "Rich Sutton",
+    "about": "Professor at the University of Alberta who shared the 2024 Turing Award for reinforcement learning.",
+    "url": "http://www.incompleteideas.net"
+  },
+  {
+    "name": "Robin Sloan",
+    "about": "Novelist who wrote Mr. Penumbra’s 24-Hour Bookstore and makes small apps for family and friends.",
+    "url": "https://www.robinsloan.com"
+  },
+  {
+    "name": "Steph Ango",
+    "about": "CEO of Obsidian, the note-taking app, and before that a co-founder of Lumi.",
+    "url": "https://stephango.com"
+  }
+]

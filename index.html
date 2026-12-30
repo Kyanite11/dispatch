@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" data-paper="stone">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Dispatch</title>
+  <meta name="description" content="A collection of news and essays about AI, design and engineering.">
+  <meta name="theme-color" content="#cbcabe">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Dispatch">
+  <meta property="og:title" content="Dispatch">
+  <meta property="og:description" content="A collection of news and essays about AI, design and engineering.">
+  <meta property="og:image" content="./share.jpg">
+  <link rel="alternate" type="application/atom+xml" title="Dispatch" href="./feed.xml">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-64.png" type="image/png">
+  <link rel="apple-touch-icon" href="./icons/icon-180.png">
+  <script>
+    // Before first paint, so a refresh never flashes the other theme.
+    (function (d) {
+      var t, p; try { t = localStorage.getItem('dispatch.theme'); p = localStorage.getItem('dispatch.paper') } catch (e) {}
+      if (/^(stone|steel|clay|olive|manila|newsprint)$/.test(p)) d.dataset.paper = p;
+      t = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      d.dataset.theme = t;
+      if (t === 'dark') document.querySelector('meta[name=theme-color]').content = '#1d1d1a';
+    })(document.documentElement);
+  </script>
+</head>
+<body>
+  <div class="sheet">
+    <header class="bar">
+      <div class="wrap">
+        <div class="corner"><span class="date"></span><a class="name" href="./">Dispatch</a></div>
+        <nav class="sections" aria-label="Sections"></nav>
+        <div class="tools">
+          <a class="text-btn" id="open-saved" href="#saved">Saved<span class="count"></span></a>
+          <button class="icon-btn" id="help" type="button" aria-label="How Dispatch works"></button>
+          <button class="icon-btn" id="theme" type="button" popovertarget="look" aria-label="Paper color, light and dark">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 4.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap" id="edition"></main>
+  </div>
+  <footer class="end"></footer>
+  <div class="look" id="look" popover></div>
+  <dialog class="panel" id="panel" aria-labelledby="panel-title"></dialog>
+  <dialog class="letter" id="letter" aria-labelledby="letter-title"></dialog>
+  <div class="sr" role="status" aria-live="polite" id="say"></div>
+  <noscript><style>main { opacity: 1 !important; }</style></noscript>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

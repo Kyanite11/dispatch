@@ -1,0 +1,90 @@
+name: Edition
+
+# Makes and publishes an edition for every Tuesday and Friday morning, and publishes the site when its code changes.
+# Runs on a schedule only when the repository variable LIVE is "true".
+on:
+  schedule:
+    # GitHub starts these hours late and skips most of them, so there are far more than it takes. Every one adds
+    # what's new to the pile. From 16:00 UTC the day before, they make the edition (scripts/when.mjs), and once
+    # there is one they go back to collecting.
+    - cron: '11,41 * * * 1,2,4,5'
+    - cron: '11 */3 * * 0,3,6'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', 'public/edition.json', 'public/past.json', 'data/**']
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: edition
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: vars.LIVE == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35 # the free models are often busy, and the editor waits for them
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Pick up what earlier tries got done
+        if: github.event_name != 'push'
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            .work/progress.json
+            .work/pool.json
+          key: work-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: work-
+      - name: Make the edition
+        id: edition
+        if: github.event_name != 'push'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SCHEDULED: 'true'
+          ONCE: ${{ github.event_name == 'schedule' }}
+          MINUTES: 20
+        run: npm run edition
+      - name: Keep what this try got done
+        if: ${{ !cancelled() && github.event_name != 'push' }}
+        run: mkdir -p .work && (test -f .work/progress.json || echo '{}' > .work/progress.json) && (test -f .work/pool.json || echo '{"items":[]}' > .work/pool.json)
+      - uses: actions/cache/save@v4
+        if: ${{ !cancelled() && github.event_name != 'push' }}
+        with:
+          path: |
+            .work/progress.json
+            .work/pool.json
+          key: work-${{ github.run_id }}-${{ github.run_attempt }}
+      # From here on only when there is something to publish.
+      - name: Bring back pictures
+        if: github.event_name != 'schedule' || steps.edition.outputs.made == 'true' || steps.edition.outputs.opened == 'true'
+        run: npm run pictures
+      - name: Keep the edition
+        if: steps.edition.outputs.made == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/edition.json public/past.json data
+          git diff --cached --quiet || (git commit -m "Edition $(node -p "require('./public/edition.json').number")" && git pull --rebase && git push)
+      - run: npm run build
+        if: github.event_name != 'schedule' || steps.edition.outputs.made == 'true' || steps.edition.outputs.opened == 'true'
+      - uses: actions/configure-pages@v5
+        if: github.event_name != 'schedule' || steps.edition.outputs.made == 'true' || steps.edition.outputs.opened == 'true'
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'schedule' || steps.edition.outputs.made == 'true' || steps.edition.outputs.opened == 'true'
+        with:
+          path: dist
+      - id: deploy
+        if: github.event_name != 'schedule' || steps.edition.outputs.made == 'true' || steps.edition.outputs.opened == 'true'
+        uses: actions/deploy-pages@v4

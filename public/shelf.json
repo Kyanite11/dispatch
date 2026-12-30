@@ -1,0 +1,310 @@
+[
+  {
+    "id": "70a2fcbfb4",
+    "group": "Craft",
+    "title": "Brand as Software",
+    "author": "Paul Jun",
+    "year": 2026,
+    "url": "https://pauljun.substack.com/p/brand-as-software",
+    "summary": "How Ramp’s brand team is turning its guidelines into tools the rest of the company can use, so designers aren’t making every deck by hand."
+  },
+  {
+    "id": "348ad5c0d2",
+    "group": "Craft",
+    "title": "Developing Taste",
+    "author": "Emil Kowalski",
+    "year": null,
+    "url": "https://emilkowal.ski/ui/developing-taste",
+    "summary": "How you get better at telling good design from great design, mostly by studying things you like and figuring out why you like them."
+  },
+  {
+    "id": "ad85b97caa",
+    "group": "Craft",
+    "title": "Invisible Details of Interaction Design",
+    "author": "Rauno Freiberg",
+    "year": 2023,
+    "url": "https://rauno.me/craft/interaction-design",
+    "summary": "A close look at everyday gestures like swiping, pinching and scrolling, and why they feel right under your fingers."
+  },
+  {
+    "id": "fda6a85ea4",
+    "group": "Craft",
+    "title": "Why Is Quality So Rare?",
+    "author": "Karri Saarinen",
+    "year": 2025,
+    "url": "https://linear.app/now/why-is-quality-so-rare",
+    "summary": "A talk from Config about why so much software feels unfinished even though it’s easier to build than ever, by the CEO of Linear."
+  },
+  {
+    "id": "0a3dd8a65c",
+    "group": "Craft",
+    "title": "Family Values",
+    "author": "Benji Taylor",
+    "year": 2024,
+    "url": "https://benji.org/family-values",
+    "summary": "The thinking behind Family, a crypto wallet that’s easy to use and nice to look at, with demos of how its screens move from one to the next."
+  },
+  {
+    "id": "6eb36c1bd6",
+    "group": "Craft",
+    "title": "Every Frame Perfect",
+    "author": "Nikita Prokopov",
+    "year": 2026,
+    "url": "https://tonsky.me/blog/every-frame-perfect/",
+    "summary": "If you take a screenshot of an app in the middle of an animation, it should still make sense. This post slows some animations down to show how often it doesn’t."
+  },
+  {
+    "id": "11e762471d",
+    "group": "Craft",
+    "title": "Details That Make Interfaces Feel Better",
+    "author": "Jakub Krehel",
+    "year": 2026,
+    "url": "https://jakub.kr/writing/details-that-make-interfaces-feel-better",
+    "summary": "Small visual fixes you can use today, like balancing how a title wraps or matching the corners of nested boxes, with a demo for each one."
+  },
+  {
+    "id": "d5fa54d5dc",
+    "group": "Craft",
+    "title": "You Don’t Need Animations",
+    "author": "Emil Kowalski",
+    "year": null,
+    "url": "https://emilkowal.ski/ui/you-dont-need-animations",
+    "summary": "When an animation helps and when it gets in the way, especially in things people use hundreds of times a day."
+  },
+  {
+    "id": "ce02c84421",
+    "group": "Craft",
+    "title": "Iteration vs Variation",
+    "author": "Gabriel Valdivia",
+    "year": 2026,
+    "url": "https://www.gabrielvaldivia.com/notes/iteration-vs-variation",
+    "summary": "Gabriel Valdivia starts each new design in an empty frame instead of duplicating the last one, and explains why that gives you better options."
+  },
+  {
+    "id": "8c2244e039",
+    "group": "Craft",
+    "title": "The Hardest Working Font in Manhattan",
+    "author": "Marcin Wichary",
+    "year": 2025,
+    "url": "https://aresluna.org/the-hardest-working-font-in-manhattan/",
+    "summary": "Marcin Wichary walked more than 100 miles around New York taking thousands of photos of Gorton, an odd old typeface you may know from keyboards."
+  },
+  {
+    "id": "78661285b0",
+    "group": "Craft",
+    "title": "Taste for Makers",
+    "author": "Paul Graham",
+    "year": 2002,
+    "url": "https://www.paulgraham.com/taste.html",
+    "summary": "Paul Graham goes through what good design has in common, whether it’s a building, a painting or a piece of software, and how you get better at it."
+  },
+  {
+    "id": "55c650262e",
+    "group": "Craft",
+    "title": "Don’t Trust the (Design) Process",
+    "author": "Jenny Wen",
+    "year": 2024,
+    "url": "https://jennywen.substack.com/p/dont-trust-the-design-process",
+    "summary": "Why following every step of a design process can take attention away from what people end up using, and how great work tends to get made instead.",
+    "added": "2026-12-23"
+  },
+  {
+    "id": "4d988b3106",
+    "group": "Interfaces",
+    "title": "Our Interfaces Have Lost Their Senses",
+    "author": "Amelia Wattenberger",
+    "year": 2025,
+    "url": "https://wattenberger.com/thoughts/our-interfaces-have-lost-their-senses",
+    "summary": "An illustrated essay about how computers went from switches and knobs to flat glass, and how we could bring touch, sound and movement back."
+  },
+  {
+    "id": "53aed99abc",
+    "group": "Interfaces",
+    "title": "Magic Ink",
+    "author": "Bret Victor",
+    "year": 2006,
+    "url": "https://worrydream.com/MagicInk/",
+    "summary": "A long essay from 2006 arguing that most software is there to be read, so it should be designed more like a good chart or a page in a book."
+  },
+  {
+    "id": "a230f3ba6b",
+    "group": "Interfaces",
+    "title": "The Case Against Conversational Interfaces",
+    "author": "Julian Lehr",
+    "year": 2025,
+    "url": "https://julian.digital/2025/03/27/the-case-against-conversational-interfaces/",
+    "summary": "Why talking to a computer is slower than it sounds, and why chat should work alongside the tools we already use."
+  },
+  {
+    "id": "0ffa2d8e08",
+    "group": "Interfaces",
+    "title": "Enough AI Copilots! We Need AI HUDs",
+    "author": "Geoffrey Litt",
+    "year": 2025,
+    "url": "https://www.geoffreylitt.com/2025/07/27/enough-ai-copilots-we-need-ai-huds",
+    "summary": "Geoffrey Litt compares chat assistants to a cockpit display that shows pilots what they need to see, and wants more AI tools to work like the display."
+  },
+  {
+    "id": "9ccb91351c",
+    "group": "Interfaces",
+    "title": "Home-Cooked Software and Barefoot Developers",
+    "author": "Maggie Appleton",
+    "year": 2024,
+    "url": "https://maggieappleton.com/home-cooked-software",
+    "summary": "A talk with drawings about people who aren’t professional developers making small apps for their own families and neighborhoods."
+  },
+  {
+    "id": "693d5fd6bb",
+    "group": "Interfaces",
+    "title": "Good Creative Tools Are Virtuosic and Open-Ended",
+    "author": "Linus Lee",
+    "year": 2024,
+    "url": "https://thesephist.com/posts/virtuosity/",
+    "summary": "How to design creative software that people can spend years getting better at, the way they do with a guitar."
+  },
+  {
+    "id": "3a9fa1053c",
+    "group": "Interfaces",
+    "title": "Malleable Software",
+    "author": "Ink & Switch",
+    "year": 2025,
+    "url": "https://www.inkandswitch.com/essay/malleable-software/",
+    "summary": "A research lab’s case for apps that people can change to suit themselves, the way you’d rearrange a workshop."
+  },
+  {
+    "id": "af61f7c3fc",
+    "group": "Working with AI",
+    "title": "Agents with Taste",
+    "author": "Emil Kowalski",
+    "year": 2026,
+    "url": "https://aiforui.dev/agents-with-taste",
+    "summary": "How to explain your design decisions clearly enough that a coding agent can follow them, using animation as the example."
+  },
+  {
+    "id": "5a39fc4fba",
+    "group": "Working with AI",
+    "title": "Our Organizations Are Being DDoSed from the Inside",
+    "author": "Karri Saarinen",
+    "year": 2026,
+    "url": "https://karrisaarinen.com/posts/our-organizations-are-being-ddosed-from-the-inside/",
+    "summary": "What happens to a company when people and agents can change things faster than anyone can review them, by the CEO of Linear."
+  },
+  {
+    "id": "6d6ccabd81",
+    "group": "Working with AI",
+    "title": "Code Was Our Medium for Thought",
+    "author": "Amelia Wattenberger",
+    "year": 2026,
+    "url": "https://wattenberger.com/thoughts/code-is-a-medium-for-thought",
+    "summary": "Writing code used to be how a lot of us figured out what we were making. This essay wonders what could do that job once agents write the code."
+  },
+  {
+    "id": "6b476d43b6",
+    "group": "Working with AI",
+    "title": "Understanding Is the New Bottleneck",
+    "author": "Geoffrey Litt",
+    "year": 2026,
+    "url": "https://geoffreylitt.com/2026/07/02/understanding-is-the-new-bottleneck.html",
+    "summary": "Practical ways to keep understanding a codebase that agents are writing, including explainer docs, quizzes and little simulations."
+  },
+  {
+    "id": "06954a8336",
+    "group": "Working with AI",
+    "title": "Beyond the Machine",
+    "author": "Frank Chimero",
+    "year": 2025,
+    "url": "https://frankchimero.com/blog/2025/beyond-the-machine/",
+    "summary": "A talk by a designer who’s tired of hearing about AI and tries using it the way a musician uses an instrument."
+  },
+  {
+    "id": "89576a36d0",
+    "group": "Working with AI",
+    "title": "My AI Adoption Journey",
+    "author": "Mitchell Hashimoto",
+    "year": 2026,
+    "url": "https://mitchellh.com/writing/my-ai-adoption-journey",
+    "summary": "Mitchell Hashimoto makes the Ghostty terminal and used to be a heavy AI skeptic. These are the six steps that led to always having an agent running."
+  },
+  {
+    "id": "5c8b1a2149",
+    "group": "Working with AI",
+    "title": "Verifiability",
+    "author": "Andrej Karpathy",
+    "year": 2025,
+    "url": "https://karpathy.bearblog.dev/verifiability/",
+    "summary": "A short post on why AI gets good quickly at tasks where the answer can be checked automatically, and more slowly at everything else."
+  },
+  {
+    "id": "e99992528e",
+    "group": "Working with AI",
+    "title": "The Bitter Lesson",
+    "author": "Rich Sutton",
+    "year": 2019,
+    "url": "http://www.incompleteideas.net/IncIdeas/BitterLesson.html",
+    "summary": "One page on 70 years of AI research, and how simple methods with a lot of computing power kept beating clever ones built by hand."
+  },
+  {
+    "id": "864a03b3e4",
+    "group": "Working with AI",
+    "title": "Machines of Loving Grace",
+    "author": "Dario Amodei",
+    "year": 2024,
+    "url": "https://www.darioamodei.com/essay/machines-of-loving-grace",
+    "summary": "A long, detailed look at how AI could improve health, science and the economy if things go well, by the CEO of Anthropic."
+  },
+  {
+    "id": "dd121584da",
+    "group": "Working with AI",
+    "title": "A Framework for Frontier AI and the Dawning of a New Age",
+    "author": "Demis Hassabis",
+    "year": 2026,
+    "url": "https://demishassabis.substack.com/p/a-framework-for-frontier-ai-and-the-dawning-of-a-new-age",
+    "summary": "Why the head of Google DeepMind thinks human-level AI is a few years away, and a plan for an independent body that tests the strongest models.",
+    "added": "2026-12-23"
+  },
+  {
+    "id": "793e86e6d5",
+    "group": "Making software",
+    "title": "An App Can Be a Home-Cooked Meal",
+    "author": "Robin Sloan",
+    "year": 2020,
+    "url": "https://www.robinsloan.com/notes/home-cooked-app/",
+    "summary": "Robin Sloan made a messaging app for a family of four and never plans to release it. It’s about how good it feels to make software that way."
+  },
+  {
+    "id": "93754dc146",
+    "group": "Making software",
+    "title": "Fast Software, the Best Software",
+    "author": "Craig Mod",
+    "year": 2019,
+    "url": "https://craigmod.com/essays/fast_software/",
+    "summary": "Why speed makes people trust an app, with examples of writing and photo tools that got slower as they grew."
+  },
+  {
+    "id": "b56c62e35c",
+    "group": "Making software",
+    "title": "Learnable Programming",
+    "author": "Bret Victor",
+    "year": 2012,
+    "url": "https://worrydream.com/LearnableProgramming/",
+    "summary": "An essay full of demos about what programming would be like if you could see what your code was doing while you wrote it."
+  },
+  {
+    "id": "375776348b",
+    "group": "Making software",
+    "title": "File over App",
+    "author": "Steph Ango",
+    "year": 2023,
+    "url": "https://stephango.com/file-over-app",
+    "summary": "Steph Ango, who runs Obsidian, on keeping your work in plain files you own, so they still open long after the app is gone."
+  },
+  {
+    "id": "0a21859f9c",
+    "group": "Making software",
+    "title": "Choose Boring Technology",
+    "author": "Dan McKinley",
+    "year": 2015,
+    "url": "https://mcfunley.com/choose-boring-technology",
+    "summary": "Advice for software teams picking what to build with. Use what’s already proven for almost everything, and save anything new for the few places it matters."
+  }
+]

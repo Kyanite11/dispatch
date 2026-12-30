@@ -1,0 +1,6 @@
+node_modules
+dist
+public/pictures
+.work
+.env
+.DS_Store

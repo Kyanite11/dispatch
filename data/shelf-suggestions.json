@@ -1,0 +1,68 @@
+[
+  {
+    "id": "f3a5c5fb43",
+    "group": "Craft",
+    "title": "Style Is Consistent Constraint",
+    "author": "Steph Ango",
+    "year": 2023,
+    "url": "https://stephango.com/style",
+    "summary": "A two-minute read on picking a few rules for yourself and sticking to them, so you don’t have to decide everything from scratch each time.",
+    "no": true
+  },
+  {
+    "id": "02033e79a2",
+    "group": "Making software",
+    "title": "Mechanical Watch",
+    "author": "Bartosz Ciechanowski",
+    "year": 2022,
+    "url": "https://ciechanow.ski/mechanical-watch/",
+    "summary": "How a mechanical watch works, from the spring to the hands, with 3D models you can turn around and take apart as you read.",
+    "no": true
+  },
+  {
+    "id": "a55e562f27",
+    "group": "Making software",
+    "title": "Fast",
+    "author": "Patrick Collison",
+    "year": null,
+    "url": "https://patrickcollison.com/fast",
+    "summary": "A list of big projects that got finished surprisingly quickly, including a jet fighter that took 143 days.",
+    "no": true
+  },
+  {
+    "id": "68fe281c32",
+    "group": "Interfaces",
+    "title": "Loglines and the notational interface",
+    "author": "Linus Lee",
+    "year": 2026,
+    "url": "https://thesephist.com/posts/loglines/",
+    "summary": "Linus Lee introduces loglines, an interface primitive that turns scrolling timelines into interactive notation. The vertical layout keeps time scale constant so users can inspect both minutes and months in one view."
+  },
+  {
+    "id": "cdb4f5ec18",
+    "group": "Working with AI",
+    "title": "Lies, Damned Lies, and AI Benchmarks",
+    "author": "Hamel Husain",
+    "year": 2026,
+    "url": "https://hamel.dev/blog/posts/benchmarks/",
+    "summary": "Hamel Husain audited popular AI evaluations and found grader bugs, secret rules, and tasks that reward failing models. He recommends reading raw agent traces rather than trusting leaderboards to pick models."
+  },
+  {
+    "id": "22dd54712f",
+    "group": "Interfaces",
+    "title": "Unsung Heroes: iPhone X’s gestural system",
+    "author": "Marcin Wichary",
+    "year": 2026,
+    "url": "https://unsung.aresluna.org/unsung-heroes-iphone-xs-gestural-system",
+    "summary": "Marcin Wichary reflects on the gesture system introduced with the iPhone X and why it still feels cohesive nine years later. Wichary points to early prototyping and strict maintenance as the reasons the interface works so well."
+  },
+  {
+    "id": "1db8a12f3f",
+    "group": "Making software",
+    "title": "Endings and Beginnings",
+    "author": "Armin Ronacher",
+    "year": 2026,
+    "url": "https://lucumr.pocoo.org/2026/12/27/endings-and-beginnings/",
+    "summary": "Armin Ronacher explains how AI models have shifted the primary bottleneck in software development away from human coders. Programming environments are increasingly designed for speed and agent consumption rather than human readability."
+  }
+]

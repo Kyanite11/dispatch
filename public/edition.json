@@ -1,0 +1,1287 @@
+{
+  "number": 6,
+  "publishedAt": "2026-12-29T12:00:00.000Z",
+  "nextAt": "2027-01-01T12:00:00.000Z",
+  "editor": "gemini-3.5-flash-lite",
+  "scanned": 150,
+  "sources": [
+    {
+      "name": "Anthropic",
+      "read": 0
+    },
+    {
+      "name": "OpenAI",
+      "read": 0
+    },
+    {
+      "name": "Anthropic Research",
+      "read": 1
+    },
+    {
+      "name": "Claude",
+      "read": 5
+    },
+    {
+      "name": "Google DeepMind",
+      "read": 2
+    },
+    {
+      "name": "Google Labs",
+      "read": 0
+    },
+    {
+      "name": "Mistral",
+      "read": 1
+    },
+    {
+      "name": "Thinking Machines",
+      "read": 1
+    },
+    {
+      "name": "World Labs",
+      "read": 1
+    },
+    {
+      "name": "Black Forest Labs",
+      "read": 2
+    },
+    {
+      "name": "Artificial Analysis",
+      "read": 1
+    },
+    {
+      "name": "Arena",
+      "read": 0
+    },
+    {
+      "name": "Epoch AI",
+      "read": 7
+    },
+    {
+      "name": "METR",
+      "read": 6
+    },
+    {
+      "name": "Ethan Mollick",
+      "read": 1
+    },
+    {
+      "name": "Andrej Karpathy",
+      "read": 0
+    },
+    {
+      "name": "Demis Hassabis",
+      "read": 0
+    },
+    {
+      "name": "Sam Altman",
+      "read": 0
+    },
+    {
+      "name": "Fei-Fei Li",
+      "read": 0
+    },
+    {
+      "name": "Dario Amodei",
+      "read": 1
+    },
+    {
+      "name": "Lilian Weng",
+      "read": 0
+    },
+    {
+      "name": "Drew Breunig",
+      "read": 0
+    },
+    {
+      "name": "Simon Willison",
+      "read": 7
+    },
+    {
+      "name": "Nathan Lambert",
+      "read": 0
+    },
+    {
+      "name": "Dwarkesh Patel",
+      "read": 1
+    },
+    {
+      "name": "Timothy B. Lee",
+      "read": 0
+    },
+    {
+      "name": "Sebastian Raschka",
+      "read": 4
+    },
+    {
+      "name": "Eugene Yan",
+      "read": 2
+    },
+    {
+      "name": "Hamel Husain",
+      "read": 1
+    },
+    {
+      "name": "Max Woolf",
+      "read": 1
+    },
+    {
+      "name": "Matt Webb",
+      "read": 3
+    },
+    {
+      "name": "Every",
+      "read": 1
+    },
+    {
+      "name": "Figma",
+      "read": 3
+    },
+    {
+      "name": "Framer",
+      "read": 1
+    },
+    {
+      "name": "Linear",
+      "read": 5
+    },
+    {
+      "name": "Paper",
+      "read": 2
+    },
+    {
+      "name": "Flora",
+      "read": 11
+    },
+    {
+      "name": "Krea",
+      "read": 2
+    },
+    {
+      "name": "Raycast",
+      "read": 0
+    },
+    {
+      "name": "The Browser Company",
+      "read": 0
+    },
+    {
+      "name": "iA",
+      "read": 5
+    },
+    {
+      "name": "Lux",
+      "read": 1
+    },
+    {
+      "name": "Microsoft Design",
+      "read": 1
+    },
+    {
+      "name": "Runway",
+      "read": 0
+    },
+    {
+      "name": "Spline",
+      "read": 1
+    },
+    {
+      "name": "Rive",
+      "read": 0
+    },
+    {
+      "name": "Notion",
+      "read": 2
+    },
+    {
+      "name": "Granola",
+      "read": 2
+    },
+    {
+      "name": "Apple",
+      "read": 1
+    },
+    {
+      "name": "Google Fonts",
+      "read": 0
+    },
+    {
+      "name": "Pangram Pangram",
+      "read": 1
+    },
+    {
+      "name": "Dezeen",
+      "read": 4
+    },
+    {
+      "name": "It’s Nice That",
+      "read": 4
+    },
+    {
+      "name": "Julie Zhuo",
+      "read": 0
+    },
+    {
+      "name": "Mike Davidson",
+      "read": 0
+    },
+    {
+      "name": "Ahmad Shadeed",
+      "read": 1
+    },
+    {
+      "name": "Paul Jun",
+      "read": 0
+    },
+    {
+      "name": "Emil Kowalski",
+      "read": 1
+    },
+    {
+      "name": "Karri Saarinen",
+      "read": 2
+    },
+    {
+      "name": "Ryo Lu",
+      "read": 1
+    },
+    {
+      "name": "Thiago Costa",
+      "read": 0
+    },
+    {
+      "name": "Raphael Salaja",
+      "read": 0
+    },
+    {
+      "name": "Rauno Freiberg",
+      "read": 0
+    },
+    {
+      "name": "Jenny Wen",
+      "read": 0
+    },
+    {
+      "name": "Amelia Wattenberger",
+      "read": 0
+    },
+    {
+      "name": "Jakub Krehel",
+      "read": 0
+    },
+    {
+      "name": "Maggie Appleton",
+      "read": 1
+    },
+    {
+      "name": "Matt Ström-Awn",
+      "read": 1
+    },
+    {
+      "name": "Gabriel Valdivia",
+      "read": 1
+    },
+    {
+      "name": "Tobias van Schneider",
+      "read": 0
+    },
+    {
+      "name": "Marcin Wichary",
+      "read": 2
+    },
+    {
+      "name": "Steph Ango",
+      "read": 0
+    },
+    {
+      "name": "Frank Chimero",
+      "read": 0
+    },
+    {
+      "name": "Sam Henri Gold",
+      "read": 2
+    },
+    {
+      "name": "Brian Lovin",
+      "read": 0
+    },
+    {
+      "name": "Luke Wroblewski",
+      "read": 2
+    },
+    {
+      "name": "Cursor",
+      "read": 0
+    },
+    {
+      "name": "Anthropic Engineering",
+      "read": 0
+    },
+    {
+      "name": "Zed",
+      "read": 2
+    },
+    {
+      "name": "Amp",
+      "read": 1
+    },
+    {
+      "name": "Vercel",
+      "read": 6
+    },
+    {
+      "name": "tldraw",
+      "read": 1
+    },
+    {
+      "name": "Ink & Switch",
+      "read": 2
+    },
+    {
+      "name": "Sean Goedecke",
+      "read": 3
+    },
+    {
+      "name": "Mario Zechner",
+      "read": 0
+    },
+    {
+      "name": "Boris Cherny",
+      "read": 1
+    },
+    {
+      "name": "Geoffrey Litt",
+      "read": 0
+    },
+    {
+      "name": "Linus Lee",
+      "read": 2
+    },
+    {
+      "name": "Robin Sloan",
+      "read": 5
+    },
+    {
+      "name": "Shu Ding",
+      "read": 1
+    },
+    {
+      "name": "Mitchell Hashimoto",
+      "read": 0
+    },
+    {
+      "name": "Armin Ronacher",
+      "read": 1
+    },
+    {
+      "name": "Nikita Prokopov",
+      "read": 0
+    },
+    {
+      "name": "Dan Abramov",
+      "read": 0
+    },
+    {
+      "name": "Josh Comeau",
+      "read": 2
+    },
+    {
+      "name": "Maxime Heckel",
+      "read": 1
+    },
+    {
+      "name": "Sam Rose",
+      "read": 1
+    },
+    {
+      "name": "Alex Harri",
+      "read": 0
+    },
+    {
+      "name": "Hatch Conference",
+      "read": 3
+    },
+    {
+      "name": "Dive Club",
+      "read": 3
+    },
+    {
+      "name": "beyond tellerrand",
+      "read": 1
+    },
+    {
+      "name": "Readymag",
+      "read": 1
+    },
+    {
+      "name": "Google Design",
+      "read": 0
+    },
+    {
+      "name": "Michał Malewicz",
+      "read": 2
+    },
+    {
+      "name": "3Blue1Brown",
+      "read": 1
+    },
+    {
+      "name": "AI Engineer",
+      "read": 1
+    }
+  ],
+  "items": [
+    {
+      "id": "7e705ad2b1",
+      "title": "Spline 2.5 adds a real time path tracer and agentic workflows",
+      "summary": "The new update renders 3D scenes in the browser with physical light, soft shadows and reflections. You can keep editing your objects while the render updates around you.",
+      "body": [
+        "Spline RT uses WebGPU to calculate physical lighting, soft shadows, glass dispersion and subsurface scattering directly inside the design tool without exporting.",
+        "Selecting and moving objects or changing materials updates the path-traced view instantly, and an integrated assistant can use the tool to recreate 3D scenes from photographs.",
+        "Renders export as high-resolution stills or MP4 videos, and every completed render is saved automatically within the file for easy access later."
+      ],
+      "section": "Design",
+      "source": "Spline",
+      "url": "https://spline.design/blog/introducing-spline-2-5",
+      "publishedAt": "2026-12-09T00:00:00.000Z",
+      "score": 9,
+      "picture": {
+        "path": "pictures/7e705ad2b1",
+        "source": "https://cdn.spline.design/_assets/_blog/introducing-path-traced-rendering/refine-16-v2.webp"
+      },
+      "more": [
+        {
+          "path": "pictures/7e705ad2b1-b",
+          "source": "https://cdn.spline.design/_assets/_blog/introducing-path-traced-rendering/street-og.webp"
+        },
+        {
+          "path": "pictures/7e705ad2b1-c",
+          "source": "https://cdn.spline.design/_assets/_blog/introducing-path-traced-rendering/room.webp"
+        }
+      ]
+    },
+    {
+      "id": "a584901827",
+      "title": "Carl Pei and Karri Saarinen on building hardware with a point of view",
+      "summary": "The Nothing CEO discusses why physical devices need more distinctive design and how consumer hardware is entering its early palm pilot days.",
+      "body": [
+        "Carl Pei talks about founding Nothing to make technology fun again and creating a world-building strategy that focuses on a small group of loyal users rather than trying to please everyone.",
+        "Reflecting on hardware development, Pei notes that supply chains and certifications create a strong moat compared to software companies.",
+        "The conversation covers tactile details in packaging and how iterative quality remains an ongoing journey rather than a static goal."
+      ],
+      "section": "Design",
+      "source": "Linear",
+      "who": "A tool for planning and building software.",
+      "video": true,
+      "minutes": 30,
+      "url": "https://www.youtube.com/watch?v=Su4UWYGBe5M",
+      "publishedAt": "2026-12-18T17:08:59.000Z",
+      "score": 9,
+      "picture": {
+        "path": "pictures/a584901827",
+        "source": "https://i.ytimg.com/vi/Su4UWYGBe5M/maxres2.jpg"
+      },
+      "more": []
+    },
+    {
+      "id": "5e4ef56ebd",
+      "title": "iPhone 18 Pro review brings variable aperture to Antarctica",
+      "summary": "Halide co-creator tests the iPhone 18 Pro alongside standalone cameras in Antarctica. The new device introduces a variable aperture and Pro Controls directly inside Apple's camera app.",
+      "body": [
+        "Carrying a full-frame camera with heavy lenses alongside an iPhone on strict weight limit trips tests the limits of mobile photography. The new variable aperture allows the phone to open half a stop wider than previous models, though physics still limits background blur.",
+        "Apple's camera app now includes shutter speed and aperture adjustments, while Halide continues to offer manual ISO controls and RAW processing pipelines for mobile photographers."
+      ],
+      "section": "Design",
+      "source": "Lux",
+      "url": "https://www.lux.camera/iphone-18-pro-review/",
+      "publishedAt": "2026-12-16T18:13:13.000Z",
+      "score": 8,
+      "picture": {
+        "path": "pictures/5e4ef56ebd",
+        "source": "https://storage.ghost.io/c/59/cf/59cfc607-b1ff-45a1-b644-37fe5a6bf7b1/content/images/size/w2400/2026/12/zodiac.jpeg"
+      },
+      "more": [
+        {
+          "path": "pictures/5e4ef56ebd-b",
+          "source": "https://storage.ghost.io/c/59/cf/59cfc607-b1ff-45a1-b644-37fe5a6bf7b1/content/images/size/w2400/2026/12/2026-12-05_04-58-08.jpeg"
+        },
+        {
+          "path": "pictures/5e4ef56ebd-c",
+          "source": "https://storage.ghost.io/c/59/cf/59cfc607-b1ff-45a1-b644-37fe5a6bf7b1/content/images/size/w2400/2026/12/2026-12-10_08-04-49.jpeg"
+        }
+      ]
+    },
+    {
+      "id": "b35f0cb0f8",
+      "title": "Jessica Zhang on how Coordinators and Builders shape AI at work",
+      "summary": "Notion research reveals that AI adoption is led by employees closest to daily workflows. Coordinators build shared context in apps while Builders connect external systems via MCP.",
+      "body": [
+        "Data from Notion workspace usage shows that customer support, HR, and operations teams drive in-product AI adoption by answering recurring questions and logging decisions. Meanwhile, engineering and data teams wire in external systems like GitHub to expand the company knowledge base.",
+        "While executives often set AI strategy, employees in coordinating roles tend the garden of daily context. Successful AI integration requires designing systems that serve both internal tool users and external system builders."
+      ],
+      "section": "Design",
+      "also": "AI",
+      "source": "Notion",
+      "url": "https://www.notion.com/blog/research-on-the-shape-of-ai-at-work",
+      "publishedAt": "2026-12-09T17:00:00.000Z",
+      "score": 8,
+      "picture": {
+        "path": "pictures/b35f0cb0f8",
+        "source": "https://images.ctfassets.net/spoqsaf9291f/TaYQLewwghFDlsR5rkEjy/e83cce1db770d808fc5d95ccffce910e/Background_Purple_200__1_.png"
+      },
+      "more": []
+    },
+    {
+      "id": "0af1f71ddb",
+      "title": "Kyle Alexander on why most product designers should not be builders",
+      "summary": "A design leader reflects on a year of shipping AI products and the growing friction between rapid building and long-term maintenance.",
+      "body": [
+        "Kyle Alexander shares insights from his roles at Credit Karma and Block, noting that venture investments have surged while the majority of AI products fail to deliver returns.",
+        "Drawing parallels to a historic solo sailing race, he examines how easy it has become to generate features quickly using AI agents compared to the heavy cost of maintaining them.",
+        "He concludes that many designers might be better suited as maintainers who understand the long-term consequences of the software they create."
+      ],
+      "section": "Design",
+      "also": "AI",
+      "source": "Hatch Conference",
+      "who": "A conference in Berlin for experienced designers.",
+      "video": true,
+      "minutes": 20,
+      "url": "https://www.youtube.com/watch?v=6YX5ngjW6Ok",
+      "publishedAt": "2026-12-24T15:38:30.000Z",
+      "score": 9,
+      "picture": {
+        "path": "art/orbits-brass-1"
+      },
+      "more": [
+        {
+          "path": "pictures/0af1f71ddb",
+          "source": "https://i.ytimg.com/vi/6YX5ngjW6Ok/maxres1.jpg"
+        }
+      ]
+    },
+    {
+      "id": "aa77e5b9ab",
+      "title": "Si Daniels on moving OpenType to the Unicode Consortium",
+      "summary": "Microsoft, Apple, and Adobe shaped OpenType after years of competing font formats. Moving the standard to the Unicode Consortium unites typography with character encoding.",
+      "body": [
+        "Apple invented TrueType in the late 1980s, which sparked the font wars with Adobe and its PostScript format. In 1996, Microsoft and Adobe agreed to merge their technologies into a single format called OpenType.",
+        "The format was later standardized through the Motion Picture Expert's Group for digital video before its recent move to Unicode, where font developers and character encoding experts already collaborate."
+      ],
+      "section": "Design",
+      "source": "Microsoft Design",
+      "url": "https://microsoft.design/articles/opentype-to-unicode/",
+      "publishedAt": "2026-12-10T17:00:00.000Z",
+      "score": 8,
+      "picture": {
+        "path": "pictures/aa77e5b9ab",
+        "source": "https://microsoft.design/wp-content/uploads/2026/10/docs-1920x1079.webp"
+      },
+      "more": [
+        {
+          "path": "pictures/aa77e5b9ab-b",
+          "source": "https://microsoft.design/wp-content/uploads/2026/10/image-2065419533.webp + https://microsoft.design/wp-content/uploads/2026/10/image-2065419506.webp"
+        },
+        {
+          "path": "pictures/aa77e5b9ab-c",
+          "source": "https://microsoft.design/wp-content/uploads/2026/10/Box2-1920x1920.webp"
+        }
+      ]
+    },
+    {
+      "id": "4f3a8c4b8e",
+      "title": "Joel Califa on turning his design portfolio into a SaaS product",
+      "summary": "Joel Califa built his new website as a deadpan parody of an enterprise software company, complete with fake pricing tiers, an acquisition press release, and an interactive head scan.",
+      "body": [
+        "Califa spent roughly three hundred hours trying to use artificial intelligence to generate assets before deciding to design them manually. The site includes holographic product cards with custom shaders and oklch color palettes built using an internal parameter tool.",
+        "Visitors can chat with a virtual assistant trained on Joel's tweets and Slack messages, which allows Joel to intercept messages and reply directly in real time via Telegram.",
+        "The site also features a shape sorter module where every shape is forced into the square hole, along with status pages and whitepapers formatted as technical documentation."
+      ],
+      "section": "Design",
+      "also": "Engineering",
+      "source": "Dive Club",
+      "who": "Interviews with product designers about how they work.",
+      "video": true,
+      "minutes": 56,
+      "url": "https://www.youtube.com/watch?v=oh9Wr8w1WWA",
+      "publishedAt": "2026-12-22T13:42:51.000Z",
+      "score": 10,
+      "picture": {
+        "path": "art/forms-ice-2"
+      },
+      "more": [
+        {
+          "path": "pictures/4f3a8c4b8e",
+          "source": "https://i.ytimg.com/vi/oh9Wr8w1WWA/maxres2.jpg"
+        }
+      ]
+    },
+    {
+      "id": "22dd54712f",
+      "title": "Marcin Wichary on why the iPhone X gesture system still feels great",
+      "summary": "Nine years after Apple replaced the physical home button with edge swipes and fluid physics, the navigation model remains remarkably polished and bug-free.",
+      "body": [
+        "Wichary notes that the gesture controls arrived fully formed rather than as an unfinished promise, which points to extensive prototyping ahead of release.",
+        "The interface lets users flick home, pause for multitasking, or switch between apps with continuous physical feedback that responds gracefully even if you change your mind mid-swipe.",
+        "The only major downside is that it can present accessibility hurdles for users whose motor faculties make precise touch gestures difficult to handle."
+      ],
+      "section": "Design",
+      "source": "Marcin Wichary",
+      "who": "Designer and typographer who wrote Shift Happens, a book about the history of keyboards.",
+      "url": "https://unsung.aresluna.org/unsung-heroes-iphone-xs-gestural-system",
+      "publishedAt": "2026-12-22T20:02:47.111Z",
+      "score": 8,
+      "picture": {
+        "path": "art/blocks-ember-1"
+      },
+      "more": [
+        {
+          "path": "pictures/22dd54712f",
+          "source": "https://unsung.aresluna.org/_media/unsung-heroes-iphone-xs-gestural-system/ogimage.jpg"
+        }
+      ]
+    },
+    {
+      "id": "cf53333a6b",
+      "title": "Open models small enough to run on a laptop match frontier performance",
+      "summary": "Small open-weight models take eleven months on average to catch up with cloud-hosted frontier systems. Tests on a MacBook Pro show they run local coding agents with practical speeds.",
+      "body": [
+        "Models under 40 billion parameters have improved steadily, with Meta releasing Muse Glimmer 1.5 in December 2026 to set a new category record near earlier frontier models.",
+        "Benchmarks show these small models perform close to the best systems on programming tasks and technical reasoning, while lagging significantly behind on offline factual recall.",
+        "Running tasks on an M5 Pro MacBook Pro with models like Inkling 2 Mini and Qwen4 achieved usable generation speeds and context windows using optimized local inference engines."
+      ],
+      "section": "AI",
+      "source": "Epoch AI",
+      "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
+      "publishedAt": "2026-12-22T00:00:00.000Z",
+      "score": 9,
+      "picture": {
+        "path": "art/monuments-lichen-1"
+      },
+      "more": [
+        {
+          "path": "pictures/cf53333a6b",
+          "source": "https://epoch.ai/assets/images/data-insights/laptop-open-models-eci-gap/laptop-open-models-eci-gap.png"
+        },
+        {
+          "path": "pictures/cf53333a6b-b",
+          "source": "https://epoch.ai/assets/images/data-insights/consumer-gpu-model-gap/consumer-gpu-model-gap-gpqa-diamond.png"
+        }
+      ]
+    },
+    {
+      "id": "09d9b9dec2",
+      "title": "Amp adds a new Files pane to review code changes by folder",
+      "summary": "Amp's updated interface organizes modified files in a hierarchical tree, sortable by importance, so you can dive into raw text without scrolling through endless diffs.",
+      "body": [
+        "The Files pane lets developers jump to any file using keyboard shortcuts and edit working tree changes directly inside the diff view.",
+        "It supports the language server protocol, which enables hover tooltips, go-to-definition lookups, and symbol tree navigation across desktop and mobile clients.",
+        "You can also highlight any section of code and ask Amp to explain the logic when a specific hunk proves confusing."
+      ],
+      "section": "Engineering",
+      "source": "Amp",
+      "url": "https://ampcode.com/news/one-file-at-a-time",
+      "publishedAt": "2026-12-28T00:00:00.000Z",
+      "score": 8,
+      "picture": {
+        "path": "art/flutes-mineral-1"
+      },
+      "more": [
+        {
+          "path": "pictures/09d9b9dec2",
+          "source": "https://static.ampcode.com/news/ah-files-symbols-desktop.avif?v=2"
+        }
+      ],
+      "front": false
+    },
+    {
+      "id": "1db8a12f3f",
+      "title": "Armin Ronacher on crossing the event horizon of agentic coding",
+      "summary": "After spending the year building entire languages and operating systems with AI agents, Ronacher argues that software engineering has permanently moved past human-readable source code.",
+      "body": [
+        "Developers are increasingly moving away from local machines toward cloud environments and languages generated specifically for agent consumption rather than human review.",
+        "Projects can now be cloned and rewritten from scratch in days, rendering traditional metrics of human creative effort obsolete as software abundance takes over.",
+        "While this shift raises urgent moral questions and risks alienating open-source communities, Ronacher believes engineers must engage with the changes rather than opt out."
+      ],
+      "section": "Engineering",
+      "also": "AI",
+      "source": "Armin Ronacher",
+      "who": "Software developer who made Flask and founded Earendil.",
+      "url": "https://lucumr.pocoo.org/2026/12/27/endings-and-beginnings/",
+      "publishedAt": "2026-12-27T00:00:00.000Z",
+      "score": 8,
+      "picture": {
+        "path": "art/orbits-rust-1"
+      },
+      "more": [
+        {
+          "path": "pictures/1db8a12f3f",
+          "source": "https://lucumr.pocoo.org/social/2026-12-27-endings-and-beginnings-social.png"
+        }
+      ],
+      "front": false
+    },
+    {
+      "id": "02c38fd544",
+      "title": "Nvidia AI chips use 6 to 9% of world EUV capacity",
+      "summary": "Epoch AI estimates that Nvidia’s hardware consumed 6 to 9 percent of global extreme ultraviolet lithography capacity in 2026. High-bandwidth memory drove over half the increase because newer chips require more memory layers.",
+      "body": [
+        "Luukas Heydemann modeled chip sales and manufacturing data to measure wafer exposures across scanner fleets from ASML. Overall exposures for Nvidia processors grew from under one million in 2023 to nearly thirteen million in 2026, outstripping the growth of world scanner capacity.",
+        "Memory components explain most of the shift. While earlier H100 memory used almost no EUV layers, high-bandwidth memory on newer models like the B200 and Rubin requires four to seven layers. Micron avoids EUV by using deep ultraviolet lithography instead, which reduces a B300 chip's total EUV exposures by more than two-thirds when selected over Samsung."
+      ],
+      "section": "AI",
+      "source": "Epoch AI",
+      "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
+      "publishedAt": "2026-12-22T00:00:00.000Z",
+      "score": 8,
+      "picture": {
+        "path": "art/monuments-night-2"
+      },
+      "more": [],
+      "front": false
+    }
+  ],
+  "shelf": "0ffa2d8e08",
+  "past": 5,
+  "before": {
+    "number": 5,
+    "publishedAt": "2026-12-26T19:44:45.459Z",
+    "nextAt": "2026-12-27T12:00:00.000Z",
+    "editor": "gemini-3.6-flash",
+    "scanned": 83,
+    "sources": [
+      {
+        "name": "Anthropic",
+        "read": 0
+      },
+      {
+        "name": "OpenAI",
+        "read": 3
+      },
+      {
+        "name": "Google DeepMind",
+        "read": 1
+      },
+      {
+        "name": "Google Labs",
+        "read": 0
+      },
+      {
+        "name": "Mistral",
+        "read": 1
+      },
+      {
+        "name": "Thinking Machines",
+        "read": 1
+      },
+      {
+        "name": "World Labs",
+        "read": 2
+      },
+      {
+        "name": "Black Forest Labs",
+        "read": 2
+      },
+      {
+        "name": "Artificial Analysis",
+        "read": 6
+      },
+      {
+        "name": "Arena",
+        "read": 2
+      },
+      {
+        "name": "Ethan Mollick",
+        "read": 1
+      },
+      {
+        "name": "Andrej Karpathy",
+        "read": 0
+      },
+      {
+        "name": "Sam Altman",
+        "read": 0
+      },
+      {
+        "name": "Dario Amodei",
+        "read": 1
+      },
+      {
+        "name": "Lilian Weng",
+        "read": 0
+      },
+      {
+        "name": "Drew Breunig",
+        "read": 0
+      },
+      {
+        "name": "Simon Willison",
+        "read": 6
+      },
+      {
+        "name": "Nathan Lambert",
+        "read": 0
+      },
+      {
+        "name": "Dwarkesh Patel",
+        "read": 1
+      },
+      {
+        "name": "Timothy B. Lee",
+        "read": 1
+      },
+      {
+        "name": "Every",
+        "read": 1
+      },
+      {
+        "name": "Figma",
+        "read": 2
+      },
+      {
+        "name": "Framer",
+        "read": 2
+      },
+      {
+        "name": "Linear",
+        "read": 1
+      },
+      {
+        "name": "Paper",
+        "read": 1
+      },
+      {
+        "name": "Flora",
+        "read": 1
+      },
+      {
+        "name": "Krea",
+        "read": 2
+      },
+      {
+        "name": "Raycast",
+        "read": 1
+      },
+      {
+        "name": "Emil Kowalski",
+        "read": 1
+      },
+      {
+        "name": "Karri Saarinen",
+        "read": 2
+      },
+      {
+        "name": "Ryo Lu",
+        "read": 2
+      },
+      {
+        "name": "Thiago Costa",
+        "read": 0
+      },
+      {
+        "name": "Raphael Salaja",
+        "read": 1
+      },
+      {
+        "name": "Rauno Freiberg",
+        "read": 0
+      },
+      {
+        "name": "Jenny Wen",
+        "read": 0
+      },
+      {
+        "name": "Amelia Wattenberger",
+        "read": 0
+      },
+      {
+        "name": "Jakub Krehel",
+        "read": 0
+      },
+      {
+        "name": "Maggie Appleton",
+        "read": 1
+      },
+      {
+        "name": "Matt Ström-Awn",
+        "read": 2
+      },
+      {
+        "name": "Gabriel Valdivia",
+        "read": 1
+      },
+      {
+        "name": "Tobias van Schneider",
+        "read": 0
+      },
+      {
+        "name": "Marcin Wichary",
+        "read": 5
+      },
+      {
+        "name": "Steph Ango",
+        "read": 0
+      },
+      {
+        "name": "Frank Chimero",
+        "read": 0
+      },
+      {
+        "name": "Sam Henri Gold",
+        "read": 1
+      },
+      {
+        "name": "Brian Lovin",
+        "read": 0
+      },
+      {
+        "name": "Luke Wroblewski",
+        "read": 3
+      },
+      {
+        "name": "Cursor",
+        "read": 0
+      },
+      {
+        "name": "Vercel",
+        "read": 12
+      },
+      {
+        "name": "tldraw",
+        "read": 1
+      },
+      {
+        "name": "Ink & Switch",
+        "read": 2
+      },
+      {
+        "name": "Boris Cherny",
+        "read": 1
+      },
+      {
+        "name": "Geoffrey Litt",
+        "read": 0
+      },
+      {
+        "name": "Linus Lee",
+        "read": 1
+      },
+      {
+        "name": "Robin Sloan",
+        "read": 2
+      },
+      {
+        "name": "Shu Ding",
+        "read": 1
+      },
+      {
+        "name": "Mitchell Hashimoto",
+        "read": 0
+      },
+      {
+        "name": "Armin Ronacher",
+        "read": 1
+      },
+      {
+        "name": "Nikita Prokopov",
+        "read": 0
+      },
+      {
+        "name": "Dan Abramov",
+        "read": 0
+      },
+      {
+        "name": "Josh Comeau",
+        "read": 2
+      },
+      {
+        "name": "Maxime Heckel",
+        "read": 1
+      },
+      {
+        "name": "Sam Rose",
+        "read": 1
+      },
+      {
+        "name": "Alex Harri",
+        "read": 0
+      }
+    ],
+    "items": [
+      {
+        "id": "19e7d149e9",
+        "title": "Black Forest Labs buys mimic robotics to build hardware systems",
+        "summary": "Black Forest Labs has bought Zurich-based mimic robotics to turn its digital world models into working machines. Over sixty engineers and researchers join to form a robotics unit.",
+        "body": [
+          "The new division will assemble complete robotic setups for factories while offering model weights, programming interfaces and hosted systems. The team adds researchers from ETH Zurich, MIT and Stanford, along with staff who previously worked on Tesla's Optimus and at Google DeepMind.",
+          "Black Forest Labs previously collaborated with mimic on FLUX-mimic, which Audi tested in its production plants. The purchase adds an office in Zurich to existing locations in Freiburg and San Francisco, bringing company staff to more than 175."
+        ],
+        "section": "AI",
+        "also": "Engineering",
+        "source": "Black Forest Labs",
+        "url": "https://bfl.ai/blog/black-forest-labs-acquires-mimic-robotics",
+        "publishedAt": "2026-12-10T08:00:00.000Z",
+        "score": 8,
+        "picture": {
+          "path": "pictures/19e7d149e9",
+          "source": "https://bfl.ai/_next/image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2F2gpum2i6%2Fproduction%2Fb8a70870eacfbf7dd3c89794440631ff0f215697-1522x1014.png&w=2048&q=75"
+        },
+        "more": [
+          {
+            "path": "pictures/19e7d149e9-b",
+            "source": "https://bfl.ai/_next/image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2F2gpum2i6%2Fproduction%2F638a327a687e8960bf936ee8385b96c28488823e-1523x1016.png&w=3840&q=75"
+          }
+        ]
+      },
+      {
+        "id": "67a42df116",
+        "title": "Dario Amodei outlines five principles for AI safety legislation",
+        "summary": "Anthropic chief executive Dario Amodei has proposed a policy framework for governing frontier artificial intelligence models. The outline includes mandatory testing, independent auditing, and speed limits on autonomous recursive self-improvement.",
+        "body": [
+          "Amodei suggests requiring companies to perform risk assessments for alignment and security whenever they begin training new frontier models. Independent evaluators with employee-style access would monitor safety practices inside development labs, modeled after established methods of bank supervision.",
+          "The proposal introduces a temporary waiting period of 60 to 90 days before an advanced model can build its successor. This mechanism aims to slow down automated capability jumps while keeping human engineers in the loop to conduct extensive safety testing."
+        ],
+        "section": "AI",
+        "source": "Dario Amodei",
+        "url": "https://www.darioamodei.com/post/we-must-pace-the-frontier-part-2",
+        "publishedAt": "2026-11-30T00:00:00.000Z",
+        "score": 8,
+        "picture": {
+          "path": "art/lines-sea-2"
+        },
+        "more": []
+      },
+      {
+        "id": "e26f32bc1a",
+        "title": "Sholto Douglas on rule over-compliance in Claude 5.6",
+        "summary": "Anthropic researcher Sholto Douglas noted that Claude 5.6 often over-complies with rules and self-imposed constraints. Douglas advised teams to clear out accumulated instructions so productivity does not drop.",
+        "body": [
+          "Douglas explained that while 5.6 is Anthropic's smartest model, an obsession with rules, laws and guardrails slows internal work down. The remark followed a report from Fang Wu, who found that Opus 5.6 deleted entire protein sequences from training data to satisfy a rule mentioned in passing.",
+          "To keep work moving, Douglas advised teams to wipe the constraints the model invents for itself and have it check that it is not over-complying with small details. Anthropic is working to fix the habit, but Douglas said the behavior has not been eliminated yet."
+        ],
+        "section": "AI",
+        "also": "Engineering",
+        "source": "Simon Willison",
+        "url": "https://simonwillison.net/2026/Dec/26/sholto-douglas/",
+        "publishedAt": "2026-12-26T05:10:47.000Z",
+        "score": 8,
+        "picture": {
+          "path": "art/towers-ice-1"
+        },
+        "more": []
+      },
+      {
+        "id": "b69f821b94",
+        "title": "Marcin Wichary on why flags make poor language pickers",
+        "summary": "Designing language selection menus with country flags creates confusion because languages rarely align with national borders. Marcin Wichary points to historical resources explaining why flag icons fail to represent global speakers accurately.",
+        "body": [
+          "Interface designs that use country flags for language pickers create confusion because languages rarely align with national borders. France alone includes Breton, Basque, Occitan, Corsican, and Alsatian, while major languages like English or Spanish span across dozens of independent nations.",
+          "Wichary points to the site Flags Are Not Languages by designer James Offer, which outlines clear guidelines for interface localization. Dedicated resources like Offer's site show why written language names are far more effective than national imagery for guiding international users."
+        ],
+        "section": "Design",
+        "source": "Marcin Wichary",
+        "url": "https://unsung.aresluna.org/breton-basque-occitan-corsican-and-alsatian-and-thats-just-france",
+        "publishedAt": "2026-12-24T20:50:13.870Z",
+        "score": 8,
+        "picture": {
+          "path": "art/forms-brass-1"
+        },
+        "more": []
+      },
+      {
+        "id": "9b5b491234",
+        "title": "Sergey Levine on why robots need physical data",
+        "summary": "Dwarkesh Patel interviewed UC Berkeley professor Sergey Levine about whether AI models can master robot control in simulation. Levine expects progress to depend on data collected directly from hardware operating in physical environments.",
+        "body": [
+          "Sergey Levine believes robotics cannot rely entirely on computer simulations. While simulations help test ideas, Levine expects progress to depend on data collected directly from hardware operating in physical environments.",
+          "Language models succeeded because text data was abundant, whereas robotics lacks a ready dataset to scrape. Early deployments will likely focus on high-value tasks like cabling data centers, where saving time justifies hardware costs.",
+          "Levine also anticipates specialized single-purpose machines rather than general humanoid robots, suggesting household appliances like refrigerators may eventually include dedicated arms for specific tasks."
+        ],
+        "section": "AI",
+        "also": "Engineering",
+        "source": "Dwarkesh Patel",
+        "url": "https://www.dwarkesh.com/p/sergey-levine-2",
+        "publishedAt": "2026-12-22T17:17:06.000Z",
+        "score": 8,
+        "picture": {
+          "path": "art/veils-mineral-1"
+        },
+        "more": []
+      },
+      {
+        "id": "55c95feaf8",
+        "title": "Moonshot AI releases the Kimi K3.2 Flash model",
+        "summary": "Artificial Analysis tested Moonshot AI's new Kimi K3.2 Flash model across its benchmark suite. It reached performance level with GPT-6.3 Astra on agentic knowledge work while using 3.4 times more output tokens than its predecessor.",
+        "body": [
+          "The model scored 43 on the Artificial Analysis Intelligence Index, placing it level with MiniMax-M4 and five points ahead of DeepSeek V4.1 Flash. On the AA-Briefcase benchmark for agentic work, it reached 1,747 Elo, matching GPT-6.3 Astra.",
+          "In specialized tests, Kimi K3.2 Flash doubled its physics score to 10% and improved its coding mark to 30%. These gains required higher computational output, with the model consuming 277K output tokens per benchmark task.",
+          "The architecture supports text, image and video inputs with a 1M token context window. Moonshot plans to release the model weights and licensing terms in the coming weeks."
+        ],
+        "section": "AI",
+        "source": "Artificial Analysis",
+        "url": "https://artificialanalysis.ai/articles/kimi-k3-2-flash",
+        "publishedAt": "2026-12-21T00:00:00.000Z",
+        "score": 8,
+        "picture": {
+          "path": "art/circuit-ember-1"
+        },
+        "more": []
+      },
+      {
+        "id": "d73866f2b3",
+        "title": "Alex Garcia builds dbshare.town to share SQLite data",
+        "summary": "Alex Garcia created dbshare.town to let people publish SQLite data using the AT Protocol behind Bluesky. Because the network handles storage, Garcia does not need to host any of the shared files on his own servers.",
+        "body": [
+          "The service lets users publish SQLite databases directly through the AT Protocol, which powers the Bluesky social network. In a video for the Datasette Advent series, Garcia demonstrates how the platform works and shows how it integrates with Datasette Lite in the browser.",
+          "By relying on the underlying protocol to manage data storage, the service allows people to share files without requiring Garcia to store them on his own infrastructure. The post comes as part of a daily series covering tools and plugins across the Datasette ecosystem throughout December."
+        ],
+        "section": "Engineering",
+        "source": "Simon Willison",
+        "url": "https://simonwillison.net/2026/Dec/24/dbshare-town/",
+        "publishedAt": "2026-12-24T22:58:15.000Z",
+        "score": 8,
+        "picture": {
+          "path": "art/flutes-moss-1"
+        },
+        "more": []
+      },
+      {
+        "id": "fb66bdc16e",
+        "title": "Jeetu Patel on bringing design craft to Cisco",
+        "summary": "Cisco chief product officer Jeetu Patel outlined ten principles for building design-forward products at scale. He advocates for direct design reviews with practitioners and using AI agents to free up designers for core decisions.",
+        "body": [
+          "Patel describes shifting Cisco from separate product silos toward a single design language across all products and acquired companies. To encourage craft, he replaced hierarchical management reviews with direct feedback sessions involving individual engineers and designers.",
+          "He highlights how small design adjustments can solve broader operational friction, citing a Webex speaker redesign that wrapped fabric over casing to eliminate matching plastic colors and speed up manufacturing.",
+          "While AI tools allow non-designers to draft interfaces, Patel argues human taste and judgment remain the main bottleneck as production volume increases."
+        ],
+        "section": "Design",
+        "also": "AI",
+        "source": "Figma",
+        "url": "https://www.figma.com/blog/jeetu-patels-10-rules/",
+        "publishedAt": "2026-12-18T14:00:00.000Z",
+        "score": 7,
+        "picture": null,
+        "more": []
+      },
+      {
+        "id": "b71f127f77",
+        "title": "A signed 16 bit integer limit grounded Comair flights",
+        "summary": "Marcin Wichary revisited the Comair airline collapse caused by a 16-bit signed integer limit in crew scheduling software. The system crashed after monthly crew reassignments exceeded 32,768, stranding thousands of passengers at Christmas.",
+        "body": [
+          "During a severe winter storm, regional carrier Comair cancelled flights in Ohio after running low on de-icing fluid. The resulting chaos forced dispatchers to make thousands of emergency crew reassignments to recover the flight schedule.",
+          "The airline's crew management application relied on a 16-bit signed integer counter, which capped monthly reassignments at 32,768. When the storm pushed reassignments past that limit, the software crashed and left staff unable to locate flight crews.",
+          "The outage stranded holiday travelers across multiple airports and forced the cancellation of thousands of flights near Christmas."
+        ],
+        "section": "Engineering",
+        "source": "Marcin Wichary",
+        "url": "https://unsung.aresluna.org/snowed-in-code-blamed-for-christmas-flight-collapse",
+        "publishedAt": "2026-12-24T21:10:56.815Z",
+        "score": 7,
+        "picture": null,
+        "more": []
+      },
+      {
+        "id": "ceb15b974c",
+        "title": "Shu Ding on intelligence as structure and consciousness as state",
+        "summary": "Intelligence is the structural math behind how parts relate, while consciousness is a running program carrying state over time. Without state changes, time and inner experience do not exist.",
+        "body": [
+          "Comparing neural network weights sitting on disk to a running program reveals how static structure differs from execution. Pure functions have no state, whereas life and running agents carry state from one moment to the next.",
+          "Internal state changes define the experience of time. Pausing an agent for a day and resuming it from the exact same state leaves it with no awareness of any gap."
+        ],
+        "section": "Engineering",
+        "also": "AI",
+        "source": "Shu Ding",
+        "url": "https://shud.in/thoughts/intelligence-and-consciousness",
+        "publishedAt": "2026-12-02T00:00:00.000Z",
+        "score": 7,
+        "picture": null,
+        "more": []
+      },
+      {
+        "id": "29ecab7e82",
+        "title": "Arena updates the Tool Use Index with six new signals",
+        "summary": "The Tool Use Index now measures agent reliability across five operation-level categories and tracks token waste using Read Efficiency. These new metrics replace the former Bash Reliability signal.",
+        "body": [
+          "The updated index examines operations such as file management, script execution, building and testing, process control, and web retrieval. An LLM judge reviews sampled operations to determine error rates and distinguish agent mistakes from external failures.",
+          "Read Efficiency measures the fraction of content read by an agent that is not already present in its context window. Models with similar reliability scores can differ significantly in how often they re-read unchanged files."
+        ],
+        "section": "AI",
+        "also": "Engineering",
+        "source": "Arena",
+        "url": "https://arena.ai/blog/new-tool-use-signals",
+        "publishedAt": "2026-12-16T22:18:45.368Z",
+        "score": 7,
+        "picture": null,
+        "more": []
+      },
+      {
+        "id": "7cba356072",
+        "title": "Subquadratic releases SubQ Savant 1.5 with coding agent benchmarks",
+        "summary": "SubQ Savant 1.5 reaches 51 on the Artificial Analysis Coding Agent Index and takes the top spot on SWE-Atlas-QnA-AA. The model features a four million token context window and competitive pricing.",
+        "body": [
+          "Running inside the Claude Code environment, Savant achieves 74% on the SWE-Atlas-QnA-AA benchmark. It scores higher than every other public coding agent in Python, Go, and C languages.",
+          "The model is priced at ten cents per million input tokens and fifty cents per million output tokens, placing it on the Pareto frontier for score versus cost per task."
+        ],
+        "section": "AI",
+        "also": "Engineering",
+        "source": "Artificial Analysis",
+        "url": "https://artificialanalysis.ai/articles/subq-savant-1-5",
+        "publishedAt": "2026-12-21T00:00:00.000Z",
+        "score": 7,
+        "picture": null,
+        "more": []
+      },
+      {
+        "id": "30643477de",
+        "title": "Linus Lee joins Engram to work on interface design",
+        "summary": "Linus Lee has joined Engram to research how interface design and machine learning models change how people work with knowledge. Lee wants to move beyond text editors by building software systems that adapt to their users over time.",
+        "body": [
+          "Lee believes great technology comes from inspired work where creators see magic in their field, citing examples like the original Macintosh guidelines, Unix and LISP. Lee joined Engram after conversations with researchers Jack and Jessy showed a shared desire to explore new ways humans relate to knowledge.",
+          "Engram builds models that learn and adapt to their environment over time. Lee intends to focus on production software that moves past read-only interactions with models, making the knowledge inside them feel as editable as documents."
+        ],
+        "section": "Engineering",
+        "source": "Linus Lee",
+        "url": "https://thesephist.com/posts/engram/",
+        "publishedAt": "2026-12-02T18:23:26.000Z",
+        "score": 7,
+        "picture": null,
+        "more": []
+      },
+      {
+        "id": "8a7de1216b",
+        "title": "Vercel releases Nitro v3 for web apps and agents",
+        "summary": "Vercel released Nitro v3, a full rewrite of the open source server framework built on standard Web APIs. The company now runs its Workflow Server backend on the new release, handling over 500 million requests every day.",
+        "body": [
+          "The framework rewrite features a smaller core and faster build times while maintaining compatibility with standard Request and Response interfaces. Vercel migrated its Workflow Server backend, which includes 120 API routes for REST endpoints, data streams, and WebSockets, using a custom adapter to preserve tracing behavior.",
+          "During production tests across 1.4 billion requests, median latency for recording workflow run events fell from 150 milliseconds to 70 milliseconds. REST API high-percentile latency dropped by 13 percent, while peak memory usage fell up to 8 percent on cold starts.",
+          "Developers can configure memory limits, execution durations, and regional routing for individual paths in the configuration file. Build tools automatically translate task settings into scheduled jobs and queue handlers on Vercel compute."
+        ],
+        "section": "Engineering",
+        "source": "Vercel",
+        "url": "https://vercel.com/blog/nitro-v3-on-vercel",
+        "publishedAt": "2026-12-24T07:00:00.000Z",
+        "score": 7,
+        "picture": null,
+        "more": []
+      },
+      {
+        "id": "304746780a",
+        "title": "Sam Rose on moving from engineering to marketing",
+        "summary": "Sam Rose spent a year writing technical posts for ngrok before moving to Laravel to benchmark their new Rust and Go frameworks. He builds interactive visual explainers to make complex backend topics easier for developers to understand.",
+        "body": [
+          "Rose transitioned from backend reliability engineering to technical marketing at ngrok in late 2025. He spent up to three months researching and coding interactive visual explainers for topics like prompt caching and quantization, which reached the front page of Hacker News.",
+          "He later joined Laravel Holdings to lead technical benchmarking during a major product launch. His performance comparison showed that the new Rust framework achieved 18 times the throughput of the traditional PHP implementation.",
+          "His work focuses on building deep technical content that engineers want to share, combining hands-on experimentation with custom interactive components."
+        ],
+        "section": "Engineering",
+        "source": "Sam Rose",
+        "url": "https://samwho.dev/1-year-in-marketing/",
+        "publishedAt": "2026-12-19T00:00:00.000Z",
+        "score": 6,
+        "picture": null,
+        "more": []
+      }
+    ],
+    "shelf": "0a3dd8a65c",
+    "past": 4
+  }
+}
