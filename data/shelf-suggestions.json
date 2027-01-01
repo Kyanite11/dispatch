@@ -64,5 +64,14 @@
     "year": 2026,
     "url": "https://lucumr.pocoo.org/2026/12/27/endings-and-beginnings/",
     "summary": "Armin Ronacher explains how AI models have shifted the primary bottleneck in software development away from human coders. Programming environments are increasingly designed for speed and agent consumption rather than human readability."
+  },
+  {
+    "id": "2723ec1746",
+    "group": "Interfaces",
+    "title": "When you prefer 72 to infinity",
+    "author": "Marcin Wichary",
+    "year": 2026,
+    "url": "https://unsung.aresluna.org/when-you-prefer-72-to-infinity",
+    "summary": "Marcin Wichary examines how typewriter habits like manual line breaks clash with responsive software and terminal output. Modern text editors and operating systems still offer little help when pasted lines collide with fluid frames."
   }
 ]
