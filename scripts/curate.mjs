@@ -193,6 +193,11 @@ export function faults(s, source) {
 const sentences = (t) => t.split(/(?<=[.?!]) +/);
 /** What's wrong with one sentence, whatever is around it. */
 const wrong = (t, source) => faults({ title: 'A title that is fine as it is', summary: 'x'.repeat(100), body: [t] }, source).some((f) => /is not in the article|never calls anyone|never to write|is copied from/.test(f));
+/** Names the way their owners write them, since a small model likes to lower them: "hackertube", "Ink and switch". From the original headline and the source, when it has more than one word. */
+export function named(text, { title = '', source = '' }) {
+  const names = [...(title.match(/\b(?:[A-Z][a-z]+|[a-z]{1,3})[A-Z][A-Za-z]*\b/g) ?? []), ...(/ /.test(source) ? [source] : [])];
+  return names.reduce((t, n) => t.replace(new RegExp(`(?<![\\w./@-])${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/ & /g, ' (?:&|and) ')}(?![\\w-]|\\.\\w)`, 'gi'), () => n), text);
+}
 /**
  * After three versions, a good story isn't thrown away for one bad sentence. The sentence goes, and a short last line too.
  * Null when too little is left, or when it's the title that is wrong.
@@ -280,7 +285,7 @@ async function write(todo, key) {
     const pictures = s.pictures.map((p) => ({ ...p, cover: covers(p, w.seen[p.number - 1] ?? {}, c.from, c.video), score: worth(p, c.from, c.video) })).filter((p) => p.score >= PASS && page.pictures[p.number - 1])
       .sort((a, b) => b.cover - a.cover || b.score - a.score || w.seen[b.number - 1].across - w.seen[a.number - 1].across).map((p) => ({ src: page.pictures[p.number - 1].src, buf: page.pictures[p.number - 1].buf, crop: crops[p.number - 1], score: p.score, kind: p.kind, cover: p.cover, look: { tone: w.seen[p.number - 1].tone, across: w.seen[p.number - 1].across, busy: w.seen[p.number - 1].print > 0.05, words: p.words !== 'none', kind: p.kind, score: p.score } }));
     console.log(`  "${s.title}"${s.pictures.length ? `, pictures: ${s.pictures.map((p) => `${p.kind} ${p.score}${p.words === 'none' ? '' : `, words ${p.words}`}`).join(', ')}, ${pictures.filter((p) => p.cover).length} for the page` : ', no pictures'}`);
-    done[c.id] = { title: s.title.trim(), summary: s.summary.trim(), body: s.body.map((p) => p.trim()).filter(Boolean), ...at, also: at.also, about: s.about, pictures, keep: s.keep, group: s.group };
+    done[c.id] = { title: named(s.title.trim(), c), summary: named(s.summary.trim(), c), body: s.body.map((p) => named(p.trim(), c)).filter(Boolean), ...at, also: at.also, about: s.about, pictures, keep: s.keep, group: s.group };
   }
   return done;
 }

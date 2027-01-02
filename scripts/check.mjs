@@ -40,7 +40,7 @@ const hush = async (f) => { hushed++; console.log = console.warn = () => {}; try
 const loud = { log: console.log, warn: console.warn }; let hushed = 0;
 const { give, isArt, PIECES } = await import('./art.mjs');
 const { arrange, choose, compose, isDeep } = await import('./page.mjs');
-const { covers, edit, faults, file, gaps, refile, mend, onTopic, SECTIONS, worth } = await import('./curate.mjs');
+const { covers, edit, faults, file, gaps, named, refile, mend, onTopic, SECTIONS, worth } = await import('./curate.mjs');
 const CHROME = process.env.CHROME ?? 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const edition = JSON.parse(await readFile('public/edition.json', 'utf8'));
 const shelf = JSON.parse(await readFile('public/shelf.json', 'utf8'));
@@ -302,6 +302,11 @@ const tests = {
     const page = (when) => `<meta property="og:title" content="A title">${when}`, pages = { '/': '<link href="/_next/a.woff2"><link href="/app.css"><a href="/annotating">a</a><a href="/2026/robot/">b</a><a href="/slow-work">c</a><a href="/undated">d</a>', '/annotating': page('<time>16 January, 2026</time>'), '/2026/robot': page('<p>2026-05-30</p>'), '/slow-work': page('<p>Mar 3, 2026</p>'), '/undated': page('') };
     globalThis.fetch = async (u) => new Response(pages[new URL(u).pathname] ?? '', { status: pages[new URL(u).pathname] ? 200 : 404 });
     try { const found = await readIndex({ index: 'https://a.test/' }); assert.deepEqual(found.map((i) => `${i.publishedAt.getFullYear()}-${i.publishedAt.getMonth() + 1}`), ['2026-1', '2026-5', '2026-3']); } finally { globalThis.fetch = was; }
+  },
+  async 'names are written the way their owners write them'() {
+    assert.equal(named('Andrej Karpathy builds hackertube using Opus', { title: 'HackerTube', source: 'Andrej Karpathy' }), 'Andrej Karpathy builds HackerTube using Opus');
+    assert.equal(named('Ink and switch presents rain diagrams', { title: 'Keyhive 08', source: 'Ink & Switch' }), 'Ink & Switch presents rain diagrams');
+    assert.equal(named('What every designer knows, on hackertube.com', { title: 'HackerTube', source: 'Every' }), 'What every designer knows, on hackertube.com');
   },
   async 'only stories about designing something are called design'() {
     const at = (o, never) => file({ about: 'design', design: 'not about design', section: 'Design', also: 'none', ...o }, never);
