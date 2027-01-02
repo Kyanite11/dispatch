@@ -3,7 +3,7 @@
   "publishedAt": "2027-01-01T12:00:00.000Z",
   "nextAt": "2027-01-05T12:00:00.000Z",
   "editor": "gemini-3.8-flash",
-  "scanned": 168,
+  "scanned": 340,
   "sources": [
     {
       "name": "Anthropic",
@@ -32,6 +32,10 @@
     {
       "name": "Mistral",
       "read": 0
+    },
+    {
+      "name": "SpaceX Super Intelligence",
+      "read": 1
     },
     {
       "name": "Thinking Machines",
@@ -63,7 +67,7 @@
     },
     {
       "name": "Fei-Fei Li",
-      "read": 0
+      "read": 2
     },
     {
       "name": "Dario Amodei",
@@ -107,7 +111,7 @@
     },
     {
       "name": "The Browser Company",
-      "read": 0
+      "read": 3
     },
     {
       "name": "Lux",
@@ -143,11 +147,11 @@
     },
     {
       "name": "Julie Zhuo",
-      "read": 0
+      "read": 15
     },
     {
       "name": "Paul Jun",
-      "read": 0
+      "read": 7
     },
     {
       "name": "Emil Kowalski",
@@ -163,7 +167,7 @@
     },
     {
       "name": "Thiago Costa",
-      "read": 0
+      "read": 2
     },
     {
       "name": "Rauno Freiberg",
@@ -184,6 +188,62 @@
     {
       "name": "Jason Fried",
       "read": 8
+    },
+    {
+      "name": "Raphael Salaja",
+      "read": 8
+    },
+    {
+      "name": "Gabriel Valdivia",
+      "read": 14
+    },
+    {
+      "name": "Matt Ström-Awn",
+      "read": 9
+    },
+    {
+      "name": "Mike Davidson",
+      "read": 2
+    },
+    {
+      "name": "Frank Chimero",
+      "read": 0
+    },
+    {
+      "name": "Interfaces",
+      "read": 7
+    },
+    {
+      "name": "David Hoang",
+      "read": 18
+    },
+    {
+      "name": "Scott Belsky",
+      "read": 6
+    },
+    {
+      "name": "Tommy Geoco",
+      "read": 7
+    },
+    {
+      "name": "Patrick Morgan",
+      "read": 5
+    },
+    {
+      "name": "Benji Taylor",
+      "read": 6
+    },
+    {
+      "name": "Sam Henri Gold",
+      "read": 5
+    },
+    {
+      "name": "Andy Allen",
+      "read": 1
+    },
+    {
+      "name": "Karl Koch",
+      "read": 24
     },
     {
       "name": "Jakub Krehel",
@@ -246,6 +306,62 @@
       "read": 0
     },
     {
+      "name": "Armin Ronacher",
+      "read": 6
+    },
+    {
+      "name": "Mario Zechner",
+      "read": 3
+    },
+    {
+      "name": "Josh Comeau",
+      "read": 1
+    },
+    {
+      "name": "Maxime Heckel",
+      "read": 2
+    },
+    {
+      "name": "Alex Harri",
+      "read": 1
+    },
+    {
+      "name": "Dan Abramov",
+      "read": 1
+    },
+    {
+      "name": "Hamel Husain",
+      "read": 1
+    },
+    {
+      "name": "Eugene Yan",
+      "read": 3
+    },
+    {
+      "name": "Peter Steinberger",
+      "read": 1
+    },
+    {
+      "name": "Addy Osmani",
+      "read": 1
+    },
+    {
+      "name": "Jason Liu",
+      "read": 0
+    },
+    {
+      "name": "Greg Brockman",
+      "read": 1
+    },
+    {
+      "name": "Latent Space",
+      "read": 10
+    },
+    {
+      "name": "shadcn",
+      "read": 0
+    },
+    {
       "name": "Mitchell Hashimoto",
       "read": 2
     },
@@ -271,14 +387,6 @@
     },
     {
       "name": "AI Engineer",
-      "read": 1
-    },
-    {
-      "name": "SpaceX Super Intelligence",
-      "read": 1
-    },
-    {
-      "name": "Raphael Salaja",
       "read": 1
     }
   ],
