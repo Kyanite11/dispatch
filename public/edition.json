@@ -432,88 +432,6 @@
   ],
   "items": [
     {
-      "id": "e096fd6c51",
-      "title": "iA Writer comes to Linux with native desktop support",
-      "summary": "iA Writer is bringing its minimalist Markdown editor to Linux desktop environments and tiling window managers. The application matches features from the Mac version while introducing interface updates built for Linux.",
-      "body": [
-        "Following requests from schools and Linux community members, iA is preparing a native release of iA Writer for Linux desktops.",
-        "The Linux version includes standard focus modes, syntax highlighting, and style checking. It integrates directly into desktop environments like GNOME and KDE Plasma, as well as tiling window managers such as i3.",
-        "The release also includes interface updates that will later arrive on the Mac, iOS, and Windows apps. A public beta is currently open for interested users."
-      ],
-      "section": "Design",
-      "source": "iA",
-      "url": "https://ia.net/topics/ia-writer-for-linux",
-      "publishedAt": "2026-12-16T08:20:00.000Z",
-      "score": 7,
-      "picture": {
-        "path": "pictures/e096fd6c51",
-        "source": "https://static.ia.net/2026/12/linux-kde-red-room-10ce46.webp"
-      },
-      "more": [
-        {
-          "path": "pictures/e096fd6c51-b",
-          "source": "https://static.ia.net/2026/12/linux-omarchy-aftershock-710c93.webp"
-        },
-        {
-          "path": "pictures/e096fd6c51-c",
-          "source": "https://static.ia.net/2026/12/screenshot-2026-12-17-at-1-13-37am-xqtn6k-og.jpg"
-        }
-      ]
-    },
-    {
-      "id": "8c2d566b26",
-      "title": "Kieran Klaassen on letting autonomous agents manage codebases",
-      "summary": "At Linear Orbit, Kieran Klaassen presented an experimental workflow that lets background agents write code, resolve issues and ship changes without waiting for human prompts. The developer steps back to guide taste and strategy.",
-      "body": [
-        "Klaassen created the Compound Engineering plugin, which records human corrections in text files so connected agents make fewer mistakes over time. While his initial setup ran manual loops on demand, managing dozens of active projects turned him into a bottleneck.",
-        "His experimental mode, called AFG, moves agents into an autonomous background loop. Repositories define a contract file setting permissions, paired with a token budget and a processor that pulls tasks from issue trackers, customer support tickets and performance logs.",
-        "Klaassen completed 528 commits and merges across 12 projects in a single week using the workflow. He says developers should hand off routine code maintenance so they can spend their time talking to customers and setting strategy."
-      ],
-      "section": "Engineering",
-      "also": "AI",
-      "source": "Linear",
-      "who": "A tool for planning and building software.",
-      "video": true,
-      "minutes": 15,
-      "url": "https://www.youtube.com/watch?v=TOfS5Uhj-tg",
-      "publishedAt": "2026-12-18T17:09:02.000Z",
-      "score": 8,
-      "picture": {
-        "path": "pictures/8c2d566b26",
-        "source": "https://i.ytimg.com/vi/TOfS5Uhj-tg/maxres3.jpg"
-      },
-      "more": []
-    },
-    {
-      "id": "db639adf00",
-      "title": "Why the QWERTY layout became standard for keyboards",
-      "summary": "The QWERTY layout survived past typewriter mechanical arms because touch typists trained on Remington machines. Early competitors tried ergonomic and shuttle layouts, but existing habits made changing the grid difficult.",
-      "body": [
-        "Early typewriter manufacturers tested multiple key arrangements, including James Hammond’s 1884 machine with a curved shuttle and George Blickensderfer’s 1892 typewheel that placed common letters on one row.",
-        "Christopher Latham Sholes developed QWERTY to keep frequent letter pairs apart so mechanical typebars would not collide. When Frank McGurrin won an 1888 speed contest using touch typing on a Remington typewriter, typing schools standardized on the layout.",
-        "Later designs like Dvorak and Colemak reduced finger movement, but QWERTY remained embedded in software and hardware, surviving the transition onto glass phone screens."
-      ],
-      "section": "Design",
-      "source": "Pangram Pangram",
-      "url": "https://pangrampangram.com/blogs/journal/qwerty-keyboard",
-      "publishedAt": "2026-11-19T13:33:13.000Z",
-      "score": 7,
-      "picture": {
-        "path": "pictures/db639adf00",
-        "source": "https://pangrampangram.com/cdn/shop/articles/image_54b8fe79-e28a-4e99-bbba-b21d70a4a887.png?v=1789404768&width=1920"
-      },
-      "more": [
-        {
-          "path": "pictures/db639adf00-b",
-          "source": "https://pangrampangram.com/cdn/shop/articles/6C5ILtgnTNuxs8dyYl1lKCUo_377246dc-0fc8-4643-bd5c-1e91e55c111f.webp?v=1791224818&width=2048"
-        },
-        {
-          "path": "pictures/db639adf00-c",
-          "source": "https://pangrampangram.com/cdn/shop/articles/Rennsport-Signifly-02-bc9e4.webp?v=1792419141&width=2000"
-        }
-      ]
-    },
-    {
       "id": "fefa852517",
       "title": "Emil Kowalski releases sixteen open source AI skills for UI design",
       "summary": "Emil Kowalski published a collection of prompt instructions that teach coding agents how to build interfaces with better craft. The skills focus on fluid transitions, mobile gestures and layout stability.",
@@ -540,23 +458,46 @@
       ]
     },
     {
-      "id": "b4fc1452b7",
-      "title": "Max Woolf tests Google's Nano Banana 3 image generator",
-      "summary": "Max Woolf evaluated Google's latest image generation model to see if it avoids synthetic artifacts. Experiments show notable gains in text rendering and prompt following, despite modest scores on public leaderboards.",
+      "id": "b41de37a95",
+      "title": "Nicole Weber on why optimization made apps look identical",
+      "summary": "In a talk at Hatch Conference, Mozilla designer Nicole Weber explains how designing strictly for effortless usability stripped interfaces of their distinct character. She shows how friction can make software memorable again.",
       "body": [
-        "Woolf tested Nano Banana 3 against difficult prompts that tripped up earlier systems, including partially eaten burritos and complex multi-object rooms specified in JSON. The model runs on Gemini 3.6 Flash and supports an input context of 131,072 tokens, letting users feed detailed composition instructions at a cost of five cents for a two-thousand-pixel image.",
-        "By extracting hidden system prompts, Woolf discovered explicit formatting rules that instruct the model to maintain flat compositions and avoid artificial drop shadows or frayed borders. While the model ranks eighth on Arena leaderboards, hands-on tests showed cleaner textures and fewer visual glitches compared to rival tools."
+        "Weber points to the spread of modular corporate illustrations, uniform sans-serif wordmarks and identical onboarding screens across modern apps. Applying Claude Shannon's information theory, she explains that an experience that is completely predictable contains zero surprise, leaving users with software that functions like white noise.",
+        "To break out of that pattern, interfaces need deliberate pauses that engage conscious thought. At Ableton, musicians actively pushed back against modernizing the interface because the acquired muscle memory made the tool feel like an instrument, creating deep loyalty through what Weber calls mastery friction.",
+        "At Firefox, the team brought character back into utility by adding playful moments, including an illustrated mascot named Kit and animated privacy controls that show trackers being swept away."
       ],
-      "section": "AI",
-      "also": "Design",
-      "source": "Max Woolf",
-      "who": "Data scientist in San Francisco who tests AI models on his own projects.",
-      "url": "https://minimaxir.com/2026/12/nano-banana-3/",
-      "publishedAt": "2026-12-20T21:15:00.000Z",
-      "score": 7,
+      "section": "Design",
+      "source": "Hatch Conference",
+      "who": "A conference in Berlin for experienced designers.",
+      "video": true,
+      "minutes": 23,
+      "url": "https://www.youtube.com/watch?v=1MsKEQGg7y0",
+      "publishedAt": "2026-12-14T04:42:28.000Z",
+      "score": 8,
       "picture": {
-        "path": "pictures/b4fc1452b7",
-        "source": "https://minimaxir.com/2026/12/nano-banana-3/featured.webp"
+        "path": "art/towers-sea-2"
+      },
+      "more": []
+    },
+    {
+      "id": "2a9680d6ef",
+      "title": "Michael Brooks Jr. on building Sunflower with code and procedural art",
+      "summary": "In an interview with Dive Club, Michael Brooks Jr. showed how he designs and codes the Sunflower email app. He explained how working directly in Swift with AI tools replaced traditional design handoffs.",
+      "body": [
+        "Brooks explained that his process inverted over the past eight months, moving between Figma explorations and production iOS code written alongside Claude and Codex. Working directly in the codebase allowed him to build dozens of tactile interface experiments that would have stalled in static mockups.",
+        "To ground the brand identity, Brooks mapped the math of sunflower seed heads to build a spinning 3D globe with 2,364 seeds that users tap to refresh their view. He also engineered dynamic sky gradients that shift across twenty-four hours, letting the interface catch up smoothly if someone opens the app after hours away.",
+        "Sunflower includes six procedural generators that draw unique cover artwork for a daily magazine view of newsletters, alongside custom Blender tools that render specialized app icons."
+      ],
+      "section": "Design",
+      "source": "Dive Club",
+      "who": "Interviews with product designers about how they work.",
+      "video": true,
+      "minutes": 60,
+      "url": "https://www.youtube.com/watch?v=PCOIcwcEtvQ",
+      "publishedAt": "2026-12-29T14:33:56.000Z",
+      "score": 8,
+      "picture": {
+        "path": "art/gradients-dusk-1"
       },
       "more": []
     },
@@ -580,26 +521,54 @@
       "more": []
     },
     {
-      "id": "b41de37a95",
-      "title": "Nicole Weber on why optimization made apps look identical",
-      "summary": "In a talk at Hatch Conference, Mozilla designer Nicole Weber explains how designing strictly for effortless usability stripped interfaces of their distinct character. She shows how friction can make software memorable again.",
+      "id": "8c2d566b26",
+      "title": "Kieran Klaassen on letting autonomous agents manage codebases",
+      "summary": "At Linear Orbit, Kieran Klaassen presented an experimental workflow that lets background agents write code, resolve issues and ship changes without waiting for human prompts. The developer steps back to guide taste and strategy.",
       "body": [
-        "Weber points to the spread of modular corporate illustrations, uniform sans-serif wordmarks and identical onboarding screens across modern apps. Applying Claude Shannon's information theory, she explains that an experience that is completely predictable contains zero surprise, leaving users with software that functions like white noise.",
-        "To break out of that pattern, interfaces need deliberate pauses that engage conscious thought. At Ableton, musicians actively pushed back against modernizing the interface because the acquired muscle memory made the tool feel like an instrument, creating deep loyalty through what Weber calls mastery friction.",
-        "At Firefox, the team brought character back into utility by adding playful moments, including an illustrated mascot named Kit and animated privacy controls that show trackers being swept away."
+        "Klaassen created the Compound Engineering plugin, which records human corrections in text files so connected agents make fewer mistakes over time. While his initial setup ran manual loops on demand, managing dozens of active projects turned him into a bottleneck.",
+        "His experimental mode, called AFG, moves agents into an autonomous background loop. Repositories define a contract file setting permissions, paired with a token budget and a processor that pulls tasks from issue trackers, customer support tickets and performance logs.",
+        "Klaassen completed 528 commits and merges across 12 projects in a single week using the workflow. He says developers should hand off routine code maintenance so they can spend their time talking to customers and setting strategy."
       ],
-      "section": "Design",
-      "source": "Hatch Conference",
-      "who": "A conference in Berlin for experienced designers.",
+      "section": "Engineering",
+      "also": "AI",
+      "source": "Linear",
+      "who": "A tool for planning and building software.",
       "video": true,
-      "minutes": 23,
-      "url": "https://www.youtube.com/watch?v=1MsKEQGg7y0",
-      "publishedAt": "2026-12-14T04:42:28.000Z",
+      "minutes": 15,
+      "url": "https://www.youtube.com/watch?v=TOfS5Uhj-tg",
+      "publishedAt": "2026-12-18T17:09:02.000Z",
       "score": 8,
       "picture": {
-        "path": "art/towers-sea-2"
+        "path": "pictures/8c2d566b26",
+        "source": "https://i.ytimg.com/vi/TOfS5Uhj-tg/maxres3.jpg"
       },
       "more": []
+    },
+    {
+      "id": "68fe281c32",
+      "title": "Linus Lee on loglines and treating interfaces as notation",
+      "summary": "Linus Lee proposes rethinking interface components as interactive notations that preserve understanding instead of hiding work behind simple forms. The loglines concept reimagines the scrollbar as an infinite timeline.",
+      "body": [
+        "Lee argues that standard software components like buttons and forms force people to trade deep understanding for speed, because delegating tasks hides how information connects. By treating interfaces as notations like sheet music or histograms, software can amplify human thinking while keeping people intimately involved in the work.",
+        "As a demonstration, Lee designed loglines, which replace the conventional content-scaled scrollbar with an infinite, consistent time scale. The interface plots continuous events, points in time, and persistent bookmarks along a vertical column, using position for linear time and color for periodic rhythms like days and weeks.",
+        "Because loglines can nest hierarchically, one column acts as the navigational scrollbar for another, allowing smooth transitions across hours, days, or months within a single view."
+      ],
+      "section": "Engineering",
+      "also": "Design",
+      "source": "Linus Lee",
+      "who": "Builds prototypes of interfaces for thinking and writing with the help of AI.",
+      "url": "https://thesephist.com/posts/loglines/",
+      "publishedAt": "2026-12-28T05:34:53.000Z",
+      "score": 8,
+      "picture": {
+        "path": "art/dawns-lichen-1"
+      },
+      "more": [
+        {
+          "path": "pictures/68fe281c32",
+          "source": "https://thesephist.com/img/loglines/open-notebook.png"
+        }
+      ]
     },
     {
       "id": "4356eac8f4",
@@ -632,28 +601,6 @@
       ]
     },
     {
-      "id": "2a9680d6ef",
-      "title": "Michael Brooks Jr. on building Sunflower with code and procedural art",
-      "summary": "In an interview with Dive Club, Michael Brooks Jr. showed how he designs and codes the Sunflower email app. He explained how working directly in Swift with AI tools replaced traditional design handoffs.",
-      "body": [
-        "Brooks explained that his process inverted over the past eight months, moving between Figma explorations and production iOS code written alongside Claude and Codex. Working directly in the codebase allowed him to build dozens of tactile interface experiments that would have stalled in static mockups.",
-        "To ground the brand identity, Brooks mapped the math of sunflower seed heads to build a spinning 3D globe with 2,364 seeds that users tap to refresh their view. He also engineered dynamic sky gradients that shift across twenty-four hours, letting the interface catch up smoothly if someone opens the app after hours away.",
-        "Sunflower includes six procedural generators that draw unique cover artwork for a daily magazine view of newsletters, alongside custom Blender tools that render specialized app icons."
-      ],
-      "section": "Design",
-      "source": "Dive Club",
-      "who": "Interviews with product designers about how they work.",
-      "video": true,
-      "minutes": 60,
-      "url": "https://www.youtube.com/watch?v=PCOIcwcEtvQ",
-      "publishedAt": "2026-12-29T14:33:56.000Z",
-      "score": 8,
-      "picture": {
-        "path": "art/gradients-dusk-1"
-      },
-      "more": []
-    },
-    {
       "id": "fb3e85e7db",
       "title": "Grok 5 reaches 60 on the Artificial Analysis Intelligence Index",
       "summary": "Artificial Analysis evaluated Grok 5 across its standard suite and placed it alongside Gemini 4 Neon. The model showed notable jumps in terminal tasks and agent knowledge work while lowering costs.",
@@ -680,33 +627,6 @@
           "source": "https://cdn.sanity.io/images/6vfeftx9/articles/eea4ef9143fcff2943d1383c103f3d9443b7f36f-2232x1036.png?w=1600&auto=format"
         }
       ]
-    },
-    {
-      "id": "68fe281c32",
-      "title": "Linus Lee on loglines and treating interfaces as notation",
-      "summary": "Linus Lee proposes rethinking interface components as interactive notations that preserve understanding instead of hiding work behind simple forms. The loglines concept reimagines the scrollbar as an infinite timeline.",
-      "body": [
-        "Lee argues that standard software components like buttons and forms force people to trade deep understanding for speed, because delegating tasks hides how information connects. By treating interfaces as notations like sheet music or histograms, software can amplify human thinking while keeping people intimately involved in the work.",
-        "As a demonstration, Lee designed loglines, which replace the conventional content-scaled scrollbar with an infinite, consistent time scale. The interface plots continuous events, points in time, and persistent bookmarks along a vertical column, using position for linear time and color for periodic rhythms like days and weeks.",
-        "Because loglines can nest hierarchically, one column acts as the navigational scrollbar for another, allowing smooth transitions across hours, days, or months within a single view."
-      ],
-      "section": "Engineering",
-      "also": "Design",
-      "source": "Linus Lee",
-      "who": "Builds prototypes of interfaces for thinking and writing with the help of AI.",
-      "url": "https://thesephist.com/posts/loglines/",
-      "publishedAt": "2026-12-28T05:34:53.000Z",
-      "score": 8,
-      "picture": {
-        "path": "art/dawns-lichen-1"
-      },
-      "more": [
-        {
-          "path": "pictures/68fe281c32",
-          "source": "https://thesephist.com/img/loglines/open-notebook.png"
-        }
-      ],
-      "front": false
     },
     {
       "id": "cdb4f5ec18",

@@ -48,7 +48,6 @@ export const SOURCES = [
   { name: 'Sebastian Raschka', section: 'AI', weight: 8, days: 21, person: true, who: 'AI engineer and former statistics professor who wrote Build a Large Language Model (From Scratch).', url: 'https://magazine.sebastianraschka.com/feed' },
   { name: 'Eugene Yan', section: 'AI', weight: 8, days: 30, person: true, who: 'Works on AI systems at Anthropic, and before that at Amazon, where he built features for Kindle.', url: 'https://eugeneyan.com/rss/' },
   { name: 'Hamel Husain', section: 'AI', weight: 8, days: 30, person: true, who: 'Works on testing AI products at OpenAI, and before that at GitHub and Airbnb.', url: 'https://hamel.dev/index.xml' },
-  { name: 'Max Woolf', section: 'AI', weight: 8, days: 21, person: true, who: 'Data scientist in San Francisco who tests AI models on his own projects.', url: 'https://minimaxir.com/index.xml' },
   { name: 'Matt Webb', section: 'AI', weight: 8, days: 21, person: true, least: 300, who: 'Co-founder of Inanimate, which makes AI devices, and of the design studio BERG before that.', url: 'https://interconnected.org/home/feed' },
   { name: 'Every', art: true, section: 'AI', weight: 7, days: 21, url: 'https://every.to/source-code/feed' },
 
@@ -71,7 +70,6 @@ export const SOURCES = [
   { name: 'Granola', art: true, section: 'Design', weight: 7, days: 30, index: 'https://www.granola.ai/blog' },
   { name: 'Apple', art: true, section: 'Design', weight: 8, days: 14, url: 'https://www.apple.com/newsroom/rss-feed.rss', skip: /Apple (TV|Music|Arcade|Podcasts|Fitness|Card|Pay)|MLS|F1|Formula|store|partnership|manufactur|assembly|award|research study|\(RED\)/i },
   { name: 'Google Fonts', art: true, section: 'Design', weight: 6, days: 30, url: 'https://fonts.googleblog.com/feeds/posts/default' },
-  { name: 'Pangram Pangram', art: true, section: 'Design', weight: 7, days: 45, index: 'https://pangrampangram.com/blogs/journal' },
   // Design: magazines, for brands, type and products, with pictures someone chose. They cover much more than our subject,
   // and the guide says what stays out.
   { name: 'Dezeen', art: true, section: 'Design', weight: 8, days: 21, url: 'https://www.dezeen.com/technology/feed/', only: ABOUT_SCREENS },
