@@ -41,6 +41,13 @@ Start with the people and companies everybody in the field knows and respects. T
 
 An essay or a talk by a well-known designer can be up to a year old, as long as it's as useful today. News can't be older than two weeks.
 
+### Where news comes from
+
+Readers go to the original from here. So news about a product, a model or a company comes from whoever made it: Grok from SpaceX, Claude from Anthropic, a Figma feature from Figma. Somebody else's post about it is "secondhand" and never gets in, however good the post is and however big the news. If the maker's own page isn't among the candidates, leave the story out.
+
+Secondhand: a blogger on two models that came out yesterday, a yearly review of what the AI companies did, a magazine about a new phone.
+Not secondhand: a company about its own work, a person about what they made, a designer's essay with their own ideas in it, an interview with the person who made the thing.
+
 ### What a good edition is made of
 
 Pick in this order. The numbers are for 16 stories.

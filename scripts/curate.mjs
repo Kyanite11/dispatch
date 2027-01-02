@@ -98,7 +98,8 @@ const image = (buf) => ({ inlineData: { mimeType: 'image/jpeg', data: buf.toStri
  * Where a story goes. Nothing is in Design unless it's about designing something, whatever the editor wrote under section.
  * Null when it's about nothing we print.
  */
-export function file({ about, design, section, also }, never) {
+export function file({ about, design, section, also, secondhand }, never) {
+  if (secondhand) return null; // a link to news has to open the announcement, and never somebody's post about it
   const can = isDesign(design) && never !== 'Design', home = { AI: 'AI', 'software engineering': 'Engineering' }[about];
   if (!onTopic(about)) return null;
   const first = section === 'Design' && !can ? home : section;
@@ -129,15 +130,15 @@ async function pick(candidates, key, spare) {
   const parts = [{ text: JSON.stringify(candidates.map(forEditor)) }];
   for (const c of candidates) if (c.thumb) parts.push({ text: `Picture for ${c.id}` }, image(c.thumb));
   const byId = new Map(candidates.map((c) => [c.id, c]));
-  const task = `Today is ${new Date().toISOString().slice(0, 10)}. Choose 16 stories for the next edition from these candidates, best first, following "What a good edition is made of". Choose for the subject, the quality of the thinking and the person behind it, never for the picture. "about" is what the story is really about. "design" says what it teaches or shows about designing, as "What counts as design" describes, and it's "not about design" for most stories. "known" says whether its maker is one of the most respected names in the field. Take those first. Anybody else needs a 9 to get in. "why" is one plain sentence on why a reader would want it, before you score it. "points" on a candidate is how much people are talking about it. "appeal" is how much a designer flipping through would want to open it, from 1 to 10, as "What makes people open a story" describes. "technical" is true when it's mostly for people who build AI systems or write code for a living. "picture" is your score for its picture as "Pictures" describes, and 0 when it has none. Only when two stories are equally good, take the one with the better picture.`;
-  const schema = obj({ items: list(obj({ id: S, about: { type: 'string', enum: ABOUT }, design: { type: 'string', enum: [...DESIGN, NOT] }, kind: { type: 'string', enum: KINDS }, why: S, section: { type: 'string', enum: SECTIONS }, also: { type: 'string', enum: [...SECTIONS, 'none'] }, score: N, appeal: N, technical: B, picture: N })) });
+  const task = `Today is ${new Date().toISOString().slice(0, 10)}. Choose 16 stories for the next edition from these candidates, best first, following "What a good edition is made of". Choose for the subject, the quality of the thinking and the person behind it, never for the picture. "about" is what the story is really about. "design" says what it teaches or shows about designing, as "What counts as design" describes, and it's "not about design" for most stories. "secondhand" is true when it reports or sums up news about somebody else's product, model or company, as "Where news comes from" describes. "known" says whether its maker is one of the most respected names in the field. Take those first. Anybody else needs a 9 to get in. "why" is one plain sentence on why a reader would want it, before you score it. "points" on a candidate is how much people are talking about it. "appeal" is how much a designer flipping through would want to open it, from 1 to 10, as "What makes people open a story" describes. "technical" is true when it's mostly for people who build AI systems or write code for a living. "picture" is your score for its picture as "Pictures" describes, and 0 when it has none. Only when two stories are equally good, take the one with the better picture.`;
+  const schema = obj({ items: list(obj({ id: S, about: { type: 'string', enum: ABOUT }, design: { type: 'string', enum: [...DESIGN, NOT] }, kind: { type: 'string', enum: KINDS }, secondhand: B, why: S, section: { type: 'string', enum: SECTIONS }, also: { type: 'string', enum: [...SECTIONS, 'none'] }, score: N, appeal: N, technical: B, picture: N })) });
   const usable = (items) => {
     const seen = new Set(), from = {}, of = {}; let videos = 0;
     const placed = items.map(({ also, ...i }) => { const at = file({ ...i, also }, byId.get(i.id)?.never); return at && { ...i, ...at, score: Math.min(10, i.score) }; }).filter(Boolean);
     const known = (i) => byId.get(i.id)?.top, least = placed.filter((i) => known(i) && i.score >= BAR[0]).length >= ENOUGH ? EXCEPTIONAL : EXCEPTIONAL - 1;
     return placed.sort((a, b) => !!known(b) - !!known(a)).filter((i) => {
       const c = byId.get(i.id);
-      if (!c || (!c.top && i.score < least) || i.kind === 'small news' || i.score < 6 || seen.has(i.id) || (from[c.source] ?? 0) >= 2 || (of[i.section] ?? 0) >= MOST[i.section] || (c.video && videos >= VIDEOS)) return false;
+      if (!c || (c.person && i.kind === 'big news') || (!c.top && i.score < least) || i.kind === 'small news' || i.score < 6 || seen.has(i.id) || (from[c.source] ?? 0) >= 2 || (of[i.section] ?? 0) >= MOST[i.section] || (c.video && videos >= VIDEOS)) return false;
       if (c.video) videos++;
       seen.add(i.id); from[c.source] = (from[c.source] ?? 0) + 1; of[i.section] = (of[i.section] ?? 0) + 1;
       return true;
@@ -206,7 +207,7 @@ export function mend(s, source) {
   return bad.length ? null : out;
 }
 
-const STORY = obj({ id: S, about: { type: 'string', enum: ABOUT }, design: { type: 'string', enum: [...DESIGN, NOT] }, keep: B, group: { type: 'string', enum: GROUPS }, title: S, summary: S, body: list(S), pictures: list(obj({ number: N, kind: { type: 'string', enum: ['photo', 'illustration', 'render', 'product', 'title card', 'video thumbnail', 'portrait', 'screenshot', 'chart', 'logo', 'other'] }, words: { type: 'string', enum: ['none', 'whole', 'cut off'] }, zoomed: B, score: N })) });
+const STORY = obj({ id: S, secondhand: B, about: { type: 'string', enum: ABOUT }, design: { type: 'string', enum: [...DESIGN, NOT] }, keep: B, group: { type: 'string', enum: GROUPS }, title: S, summary: S, body: list(S), pictures: list(obj({ number: N, kind: { type: 'string', enum: ['photo', 'illustration', 'render', 'product', 'title card', 'video thumbnail', 'portrait', 'screenshot', 'chart', 'logo', 'other'] }, words: { type: 'string', enum: ['none', 'whole', 'cut off'] }, zoomed: B, score: N })) });
 
 const CAREFUL = new Set(SOURCES.filter((s) => s.art || s.video).map((s) => s.name));
 /** What a picture counts for, out of 10. Nothing for the kinds that are never used, whatever the editor thought of it. */
@@ -271,7 +272,7 @@ async function write(todo, key) {
     if (w.bad.length) { console.warn(`  Dropped "${s.title}": ${w.bad[0]}`); continue; }
     // Asked again now that it has read the whole article. A headline can sound like design and not be.
     const at = file({ ...s, section: w.p.section, also: w.p.also }, c.never);
-    if (!at) { console.warn(`  Dropped "${s.title}": not about AI, design or software`); continue; }
+    if (!at) { console.warn(`  Dropped "${s.title}": ${s.secondhand ? 'somebody else’s news' : 'not about AI, design or software'}`); continue; }
     if (at.section !== w.p.section) console.log(`  "${s.title}" isn't about design after all, so it goes under ${at.section}`);
     // The second check on pictures. The score decides in edit(), and whose picture it is counts for as much as the editor's eye.
     // It sometimes numbers the pictures of all the stories in one go, so with the right count the order decides.

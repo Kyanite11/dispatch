@@ -287,22 +287,33 @@ const tests = {
     assert.deepEqual((await readStory({ url: 'https://article.test/' })).pictures.map((p) => p.src), ['https://picture.test/x']);
     assert(!strayed);
   },
+  async 'no blogs: news comes from whoever made it, and every person is known for their work'() {
+    const { KNOWN, barred, broken } = await import('./rules.mjs'), { SOURCES } = await import('./sources.mjs'), at = (name) => SOURCES.find((s) => s.name === name);
+    const spacex = at('SpaceX Super Intelligence'), emil = at('Emil Kowalski');
+    assert(broken({ url: 'https://simonwillison.net/2026/Dec/31/grok-5-river-1/', kind: 'big news' }, spacex)); assert(!broken({ url: 'https://spacexsi.com/news/grok-5', kind: 'big news' }, spacex));
+    assert(broken({ url: 'https://emilkowal.ski/x', kind: 'big news' }, emil)); assert(!broken({ url: 'https://emilkowal.ski/x', kind: 'person' }, emil));
+    assert(broken({ url: 'https://somebody.substack.com/p/x' }, spacex)); assert(!broken({ url: 'https://pauljun.substack.com/p/x' }, at('Paul Jun'))); assert(broken({ url: 'https://a.test/' }, undefined)); assert(broken({ url: 'https://a.test/' }, { name: 'Somebody', person: true }));
+    for (const s of SOURCES) assert(!(s.person && !KNOWN[s.name]) && ![s.url, s.index, s.under].some((u) => /^https/.test(u ?? '') && barred(u)), s.name);
+    for (const e of shelf) assert(KNOWN[e.author] && !barred(e.url), `on the shelf: ${e.author}`);
+    if (edition.number > 6) for (const i of edition.items) { const why = broken(i, at(i.source)); assert(!why, `${i.title}: ${why}`); }
+  },
   async 'only stories about designing something are called design'() {
     const at = (o, never) => file({ about: 'design', design: 'not about design', section: 'Design', also: 'none', ...o }, never);
     assert.equal(at({}), null, 'the history of a keyboard'); assert.equal(at({ about: 'something else', design: 'how to design better' }), null);
     assert.deepEqual(at({ about: 'software engineering' }), { section: 'Engineering' }); assert.deepEqual(at({ about: 'AI', section: 'AI', also: 'Design' }), { section: 'AI' });
     assert.deepEqual(at({ about: 'AI', design: 'a tool for designing', also: 'AI' }, 'Design'), { section: 'AI' }, 'a source that is never design');
     assert.deepEqual(at({ design: 'how something was designed', also: 'AI' }), { section: 'Design', also: 'AI' });
+    assert.equal(at({ about: 'AI', section: 'AI', secondhand: true }), null, 'news has to come from whoever made it');
     const filed = { section: 'Design', also: 'Engineering' };
     assert.deepEqual(refile(filed, { design: false, belongs: 'Engineering' }), { section: 'Engineering' }); assert.equal(refile(filed, { design: false, belongs: 'nowhere' }), null);
     assert.equal(refile(filed, { design: true, belongs: 'Design' }), filed); assert.equal(refile(filed, undefined), filed); assert.equal(refile({ section: 'Design' }, { design: false, belongs: 'Design' }), null);
     assert.deepEqual(refile({ section: 'AI' }, { design: true, belongs: 'Design' }), { section: 'AI' }, 'never puts one into Design');
     // All the way through, with an editor that calls everything design.
     const candidates = Array.from({ length: 16 }, (_, i) => ({ id: `x${i}`, source: `Any ${i}`, top: i < 14, section: 'Design', title: `Story ${i}`, excerpt: 'What it says', publishedAt: '2026-12-23', person: true, ...(i === 5 && { never: 'Design' }) }));
-    gemini.loose = ({ step, ids }) => step === 'pick' ? { items: candidates.map((c, i) => ({ id: c.id, about: i === 2 ? 'design' : 'software engineering', design: i === 2 || i === 3 ? 'not about design' : 'how to design better', kind: 'person', why: 'It is good.', section: i > 9 ? 'AI' : 'Design', also: 'none', score: 8 })) } : step === 'page' ? { remove: [] } : { stories: ids.map((id) => ({ ...pretendStory(id), about: 'software engineering', design: id === 'x4' ? 'not about design' : 'how to design better' })) };
+    gemini.loose = ({ step, ids }) => step === 'pick' ? { items: candidates.map((c, i) => ({ id: c.id, about: i === 2 ? 'design' : 'software engineering', design: i === 2 || i === 3 ? 'not about design' : 'how to design better', kind: i === 8 ? 'big news' : 'person', why: 'It is good.', section: i > 9 ? 'AI' : 'Design', also: 'none', score: 8 })) } : step === 'page' ? { remove: [] } : { stories: ids.map((id) => ({ ...pretendStory(id), about: 'software engineering', design: id === 'x4' ? 'not about design' : 'how to design better', secondhand: id === 'x9' })) };
     gemini.desk = { loose: ({ told }) => ({ stories: JSON.parse(told).map(({ id }) => ({ id, why: 'Because.', design: !['x6', 'x7'].includes(id), belongs: id === 'x6' ? 'Engineering' : id === 'x7' ? 'nowhere' : 'Design' })) }) };
     const made = await hush(() => edit(candidates, 'loose', pretendPage)), by = new Map(made.items.map((i) => [i.id, i.section]));
-    assert(!by.has('x2') && !by.has('x7'), 'about nothing we print'); for (const id of ['x3', 'x4', 'x5', 'x6']) assert.equal(by.get(id), 'Engineering', id);
+    assert(!by.has('x2') && !by.has('x7'), 'about nothing we print'); assert(!by.has('x8'), 'news told by a person'); assert(!by.has('x9'), 'secondhand, found out after reading'); for (const id of ['x3', 'x4', 'x5', 'x6']) assert.equal(by.get(id), 'Engineering', id);
     assert.equal(by.get('x0'), 'Design'); assert(!by.has('x14'), 'an 8 from somebody nobody knows');
   },
   async 'a story never shows the same picture twice'() {
@@ -362,7 +373,7 @@ const tests = {
   async 'the editor keeps to what an edition is made of, even when Gemini gets it wrong'() {
     // A pretend Gemini that makes mistakes first: off the subject, small news, no people, a made-up story.
     const candidates = Array.from({ length: 30 }, (_, i) => ({ id: `c${i}`, source: `Source ${i}`, section: SECTIONS[i % 3], title: `Story number ${i} about something`, excerpt: 'What it says', publishedAt: '2026-12-23', person: i % 3 === 0, ...(i === 7 && { points: 1200 }) }));
-    const one = (i, more) => ({ id: `c${i}`, about: 'AI', kind: 'big news', why: 'It is good.', section: SECTIONS[i % 3], also: 'none', score: 8, ...more });
+    const one = (i, more) => ({ id: `c${i}`, about: 'AI', kind: i % 3 ? 'big news' : 'person', why: 'It is good.', section: SECTIONS[i % 3], also: 'none', score: 8, ...more });
     const wrong = [one(1), one(2, { about: 'something else' }), one(4, { kind: 'small news' }), one(5, { score: 3 }), one(1), one(99)];
     const right = [7, 0, 3, 6, 9, 12, 1, 2, 4, 5, 8, 10, 11, 13, 14, 16].map((i) => one(i, { also: i === 7 ? 'AI' : 'Design' }));
     const asked = [];

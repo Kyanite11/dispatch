@@ -7,6 +7,7 @@ import { appendFile, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { readAll } from './feeds.mjs';
 import { SOURCES } from './sources.mjs';
 import { idOf, pool } from './lib.mjs';
+import { broken } from './rules.mjs';
 import { crop, keepShot, load, picturesOf, prune, readStory, store } from './pictures.mjs';
 import { isArt } from './art.mjs';
 import { compose } from './page.mjs';
@@ -49,6 +50,8 @@ async function collect() {
 /** Stories somebody took out of an edition by hand. Making it again doesn't bring them back. */
 const takenOff = (h, edition) => [...new Set([...(h?.off ?? []), ...(h?.ids ?? []).filter((id) => !edition.items.some((i) => i.id === id))])];
 
+const sourceOf = (i) => SOURCES.find((s) => s.name === (i.from ?? i.source));
+
 async function shortlist() {
   const all = await collect();
   const history = await json('data/history.json', []);
@@ -62,7 +65,7 @@ async function shortlist() {
     if (twin && it.person && !twin.person) Object.assign(twin, { source: it.source, from: it.from, person: true, section: it.section, publishedAt: it.publishedAt, weight: Math.max(it.weight, twin.weight) }); // the writer's own page knows best
     if (twin) { twin.points ??= it.points; twin.also = (twin.also ?? 0) + 1; if (it.excerpt.length > twin.excerpt.length) twin.excerpt = it.excerpt; } else byKey.set(it.key, it);
   }
-  const titles = new Set(), scored = [...byKey.values()].filter((i) => !printed.has(i.id) && !titles.has(i.from + i.title) && titles.add(i.from + i.title)).map((i) => {
+  const titles = new Set(), scored = [...byKey.values()].filter((i) => !broken(i, sourceOf(i)) && !printed.has(i.id) && !titles.has(i.from + i.title) && titles.add(i.from + i.title)).map((i) => {
     // Old means old for its source: a two-week-old essay is fresher than a two-day-old changelog.
     const age = (now - i.publishedAt) / 864e5 / i.days;
     return { ...i, rank: i.weight + (i.top ? 3 : 0) + (i.section === 'Design' ? (CRAFT.test(i.title) ? 4 : CRAFT.test(i.excerpt) ? 2 : 0) : 0) + (i.also ?? 0) * 2 + Math.min(3, Math.log10((i.points ?? 0) / 40 + 1) * 2.5) - age * 2 };
@@ -155,7 +158,10 @@ async function print(p, id) {
   await store(id, buf);
   return { path: `pictures/${id}`, source };
 }
-const stories = await Promise.all(choice.items.filter((i) => byId.has(i.id)).map(async (i) => {
+// The last word, whoever edited it (rules.mjs).
+const fine = choice.items.filter((i) => { const c = byId.get(i.id), why = c && broken({ ...c, kind: i.kind }, sourceOf(c)); if (why) console.warn(`  Not printed: "${i.title}", ${why}`); return c && !why; });
+if (fine.length < 8) { console.warn(`Keeping the current edition: only ${fine.length} stories keep to the rules`); process.exit(); }
+const stories = await Promise.all(fine.map(async (i) => {
   const c = byId.get(i.id);
   const own = (i.pictures ?? []).filter((p, n) => typeof p === 'string' || (n < 3 && !!p));
   const printed = (await Promise.all(own.map((p, n) => print(p, n ? `${c.id}-${'bc'[n - 1]}` : c.id).then((at) => ({ at, p }), () => null)))).filter(Boolean);

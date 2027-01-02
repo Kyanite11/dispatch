@@ -3,7 +3,7 @@
   "publishedAt": "2027-01-01T12:00:00.000Z",
   "nextAt": "2027-01-05T12:00:00.000Z",
   "editor": "gemini-3.8-flash",
-  "scanned": 189,
+  "scanned": 168,
   "sources": [
     {
       "name": "Anthropic",
@@ -46,10 +46,6 @@
       "read": 0
     },
     {
-      "name": "Artificial Analysis",
-      "read": 1
-    },
-    {
       "name": "Ethan Mollick",
       "read": 3
     },
@@ -76,10 +72,6 @@
     {
       "name": "Lilian Weng",
       "read": 0
-    },
-    {
-      "name": "Simon Willison",
-      "read": 5
     },
     {
       "name": "Dwarkesh Patel",
@@ -118,10 +110,6 @@
       "read": 0
     },
     {
-      "name": "iA",
-      "read": 11
-    },
-    {
       "name": "Lux",
       "read": 1
     },
@@ -150,20 +138,12 @@
       "read": 5
     },
     {
-      "name": "Dezeen",
-      "read": 1
-    },
-    {
       "name": "It’s Nice That",
       "read": 2
     },
     {
       "name": "Julie Zhuo",
       "read": 0
-    },
-    {
-      "name": "Mike Davidson",
-      "read": 2
     },
     {
       "name": "Paul Jun",
@@ -219,10 +199,6 @@
     },
     {
       "name": "Steph Ango",
-      "read": 0
-    },
-    {
-      "name": "Frank Chimero",
       "read": 0
     },
     {
@@ -286,10 +262,6 @@
       "read": 1
     },
     {
-      "name": "Readymag",
-      "read": 1
-    },
-    {
       "name": "Google Design",
       "read": 0
     },
@@ -298,11 +270,11 @@
       "read": 2
     },
     {
-      "name": "3Blue1Brown",
+      "name": "AI Engineer",
       "read": 1
     },
     {
-      "name": "AI Engineer",
+      "name": "SpaceX Super Intelligence",
       "read": 1
     }
   ],
@@ -471,25 +443,29 @@
       "more": []
     },
     {
-      "id": "11c5f12e5f",
-      "title": "SpaceX Super Intelligence releases Grok 5",
-      "summary": "SpaceX Super Intelligence and River both released new frontier AI models on the final day of the year. SpaceX trained Grok 5 on 220,000 graphics chips in 11 days, while River published an open model built by four people.",
+      "id": "c00eb5695d",
+      "title": "SpaceX releases Grok 5 in beta",
+      "summary": "Grok 5 is a new model for coding, engineering and knowledge work from SpaceX Super Intelligence, which used to be xAI. You can apply for the beta now, and the API costs half as much while it lasts.",
       "body": [
-        "SpaceX Super Intelligence announced Grok 5, a 1.8 trillion parameter looped transformer trained on 100 trillion tokens. The team trained the model in 11 days using 220,000 Nvidia GPUs running on a new C++ stack, with median power usage reaching 86 percent of rated rack capacity.",
-        "On the same day, a startup named River released River-1-Base under an open weight license. A team of four built the 2.66 trillion parameter model in about 60 days, consuming roughly 1.38 million GPU hours on Nvidia hardware."
+        "SpaceX tested Grok 5 on problems its own rocket guidance engineers had to solve, and on the code that runs in Tesla cars. It says the model beat every other public one. Those are the company’s own tests.",
+        "The model has 1.8 trillion parameters and was trained on 100 trillion tokens. That took 11 days on 220,000 Nvidia GPUs.",
+        "In Grok Bot, one Grok 5 model plans the work and hands parts of it to helpers. SpaceX says the first answer arrives about 60 percent sooner than before, and that people who use it prefer how it writes."
       ],
       "section": "AI",
       "also": "Engineering",
-      "source": "Simon Willison",
-      "who": "Developer who co-created Django and writes about AI tools almost every day.",
-      "url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/",
-      "publishedAt": "2026-12-31T23:33:36.000Z",
+      "source": "SpaceX Super Intelligence",
+      "url": "https://spacexsi.com/news/grok-5",
+      "publishedAt": "2026-12-31T00:00:00.000Z",
       "score": 9,
       "picture": {
-        "path": "pictures/11c5f12e5f",
-        "source": "https://static.simonwillison.net/static/2026/grok-5-pelican.webp"
+        "path": "art/glass-ice-1"
       },
-      "more": []
+      "more": [
+        {
+          "path": "pictures/c00eb5695d-b",
+          "source": "https://spacexsi.com/images/news-covers/cards/grok-5.png"
+        }
+      ]
     },
     {
       "id": "e86ea6b70d",
@@ -535,27 +511,6 @@
         "path": "art/forms-brass-2"
       },
       "more": []
-    },
-    {
-      "id": "7ff41439e8",
-      "title": "Simon Willison on how tools in a loop changed software in 2026",
-      "summary": "Simon Willison reviews how autonomous agents transformed software development over the past year. Models evolved from simple tool runners to goal-oriented systems that solve complex engineering tasks.",
-      "body": [
-        "Willison tracks model progression from agent-class systems in late 2025 to imagination-class models like Claude Opus 5.6 and GPT-6.3 Astra. These newer models take under-specified requests and design technical solutions, including spatial elevation visualizations.",
-        "Coding agents drove major commercial growth, helping Anthropic reach an 81 billion dollar run-rate revenue. The shift also split developers between those focused on solving end-user problems and those missing the craft of writing manual code."
-      ],
-      "section": "AI",
-      "also": "Engineering",
-      "source": "Simon Willison",
-      "who": "Developer who co-created Django and writes about AI tools almost every day.",
-      "url": "https://simonwillison.net/2027/Jan/1/2026-in-llms/",
-      "publishedAt": "2027-01-01T23:58:18.000Z",
-      "score": 9,
-      "picture": {
-        "path": "art/blocks-cobalt-1"
-      },
-      "more": [],
-      "front": false
     },
     {
       "id": "74071b2af5",

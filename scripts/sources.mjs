@@ -1,8 +1,9 @@
 // Every place an edition reads from. A short list, on purpose: people and labs we would name to a friend.
 // `top` marks the ones everybody in the field knows and respects. They come first, always. Anybody else only gets in with
 // something exceptional (EXCEPTIONAL in curate.mjs).
-// A person is only here when they were asked for by name or when they're a big name in AI or on design Twitter, which means at
-// least 25,000 followers on X (looked up January 2, 2027). Nobody gets in for having a good blog.
+// Who may be here is in rules.mjs, with the work each person is known for. Nobody gets in for having a good blog.
+// News comes from whoever made the thing. A new lab or tool worth following gets a line of its own here, because somebody
+// else's post about it never gets in (`secondhand` in curate.mjs).
 // The test for adding one: would someone like Emil Kowalski or Karri Saarinen send its best piece to a colleague?
 // Never because it has nice pictures, a lot of followers or a lot of posts. No link collections, no
 // news sites that cover everything, nobody whose subject is their own audience, nobody who mostly writes about politics.
@@ -31,11 +32,11 @@ export const SOURCES = [
   { name: 'Google DeepMind', art: true, top: true, section: 'AI', weight: 10, days: 7, url: 'https://deepmind.google/blog/rss.xml' },
   { name: 'Google Labs', art: true, top: true, section: 'AI', weight: 7, days: 10, url: 'https://blog.google/technology/google-labs/rss/' },
   { name: 'Mistral', art: true, section: 'AI', weight: 7, days: 7, url: 'https://mistral.ai/news/rss' },
+  { name: 'SpaceX Super Intelligence', art: true, top: true, section: 'AI', weight: 10, days: 14, index: 'https://spacexsi.com/news', skip: /partner|government|onegov|bedrock|foundry|copilot|vertex|databricks/i }, // makes Grok, and was xAI
   { name: 'Thinking Machines', art: true, top: true, section: 'AI', weight: 8, days: 21, index: 'https://thinkingmachines.ai/blog/' },
   { name: 'World Labs', art: true, top: true, section: 'AI', weight: 8, days: 21, index: 'https://www.worldlabs.ai/blog' },
   { name: 'Black Forest Labs', art: true, top: true, section: 'AI', weight: 8, days: 21, index: 'https://bfl.ai/blog' },
   // AI: the people who measure it
-  { name: 'Artificial Analysis', section: 'AI', weight: 8, days: 7, index: 'https://artificialanalysis.ai/articles' },
   // AI: people who use it and think about it
   { name: 'Ethan Mollick', art: true, top: true, section: 'AI', weight: 10, days: 60, person: true, who: 'Professor at Wharton who studies how people work with AI, and wrote Co-Intelligence.', url: 'https://www.oneusefulthing.org/feed' },
   { name: 'Andrej Karpathy', top: true, section: 'AI', weight: 11, days: 120, person: true, url: 'https://karpathy.bearblog.dev/feed/' },
@@ -44,7 +45,6 @@ export const SOURCES = [
   { name: 'Fei-Fei Li', top: true, section: 'AI', weight: 9, days: 120, person: true, who: 'Computer scientist at Stanford who co-founded World Labs, and is now chief scientist of AMD.', url: 'https://drfeifei.substack.com/feed' },
   { name: 'Dario Amodei', top: true, section: 'AI', weight: 10, days: 90, person: true, index: 'https://www.darioamodei.com', under: '/post/' },
   { name: 'Lilian Weng', top: true, section: 'AI', weight: 10, days: 120, person: true, who: 'AI researcher who has kept a public notebook of long explanations since 2017.', url: 'https://lilianweng.github.io/index.xml' },
-  { name: 'Simon Willison', top: true, section: 'AI', weight: 7, days: 5, least: 400, person: true, who: 'Developer who co-created Django and writes about AI tools almost every day.', url: 'https://simonwillison.net/atom/everything/' },
   { name: 'Dwarkesh Patel', top: true, section: 'AI', weight: 7, days: 21, person: true, who: 'Host of a podcast with long interviews about AI, science and history.', url: 'https://www.dwarkesh.com/feed' },
   { name: 'Every', art: true, section: 'AI', weight: 7, days: 45, url: 'https://every.to/source-code/feed' },
 
@@ -56,7 +56,6 @@ export const SOURCES = [
   { name: 'Flora', art: true, top: true, section: 'Design', weight: 9, days: 30, index: 'https://flora.ai/blog' },
   { name: 'Raycast', art: true, top: true, section: 'Design', weight: 7, days: 10, url: 'https://www.raycast.com/rss/feed.xml' },
   { name: 'The Browser Company', top: true, section: 'Design', weight: 8, days: 180, url: 'https://browsercompany.substack.com/feed' },
-  { name: 'iA', art: true, section: 'Design', weight: 7, days: 365, least: 250, url: 'https://ia.net/feed', topic: /^Design$/i },
   { name: 'Lux', art: true, section: 'Design', weight: 8, days: 21, url: 'https://www.lux.camera/rss/' },
   { name: 'Microsoft Design', art: true, top: true, section: 'Design', weight: 7, days: 180, url: 'https://microsoft.design/feed/' },
   { name: 'Runway', art: true, top: true, section: 'Design', weight: 8, days: 30, index: 'https://runwayml.com/news' },
@@ -68,11 +67,9 @@ export const SOURCES = [
   { name: 'Pentagram', top: true, art: true, section: 'Design', weight: 8, days: 30, who: 'Design studio owned by its partners, known for some of the best-known logos there are.', url: 'https://www.pentagram.com/feed', skip: /Interview|Journal|Magazine|Award|Chosen|Podcast|Panel|Lecture|Talk|Jury|Year in Review|Asks|Exhibition|Parade/i },
   // Design: magazines, for brands, type and products, with pictures someone chose. They cover much more than our subject,
   // and the guide says what stays out.
-  { name: 'Dezeen', art: true, section: 'Design', weight: 8, days: 21, url: 'https://www.dezeen.com/technology/feed/', only: ABOUT_SCREENS },
   { name: 'It’s Nice That', art: true, top: true, section: 'Design', weight: 7, days: 21, url: 'https://feeds2.feedburner.com/itsnicethat/SlXC', only: ABOUT_SCREENS },
   // Design: people
   { name: 'Julie Zhuo', top: true, section: 'Design', weight: 9, days: 365, person: true, who: 'Founder of Sundial who led design at Facebook and wrote The Making of a Manager.', url: 'https://lg.substack.com/feed' },
-  { name: 'Mike Davidson', top: true, section: 'Design', weight: 9, days: 365, person: true, who: 'Design executive at Microsoft who has kept a blog for more than twenty years.', url: 'https://mikeindustries.com/blog/feed' },
   { name: 'Paul Jun', top: true, section: 'Design', weight: 11, days: 365, person: true, url: 'https://pauljun.substack.com/feed' },
   { name: 'Emil Kowalski', top: true, section: 'Design', weight: 11, days: 365, person: true, index: 'https://emilkowal.ski', under: 'https://aiforui.dev/' },
   { name: 'Karri Saarinen', art: true, top: true, section: 'Design', weight: 11, days: 365, person: true, url: 'https://karrisaarinen.com/rss.xml' },
@@ -87,7 +84,6 @@ export const SOURCES = [
   { name: 'Maggie Appleton', art: true, top: true, section: 'Design', weight: 10, days: 365, person: true, url: 'https://maggieappleton.com/rss.xml' },
   { name: 'Tobias van Schneider', art: true, top: true, section: 'Design', weight: 9, days: 365, person: true, who: 'Designer who founded the studio HOVS and makes mymind.', url: 'https://vanschneider.com/feed' },
   { name: 'Steph Ango', top: true, section: 'Design', weight: 9, days: 365, person: true, url: 'https://stephango.com/feed.xml' },
-  { name: 'Frank Chimero', art: true, top: true, section: 'Design', weight: 10, days: 365, person: true, url: 'https://frankchimero.com/feed.xml' },
   { name: 'Brian Lovin', top: true, section: 'Design', weight: 8, days: 180, person: true, who: 'Software designer who works on AI products at Notion.', url: 'https://brianlovin.com/writing/rss.xml' },
   { name: 'Luke Wroblewski', top: true, section: 'Design', weight: 8, days: 180, least: 250, person: true, who: 'Designer of AI products at Sutter Hill Ventures, and a product director at Google before that.', url: 'https://www.lukew.com/rss' },
 
@@ -112,13 +108,11 @@ export const SOURCES = [
   { name: 'Figma', top: true, section: 'Design', weight: 7, days: 14, who: 'A tool for designing software together.', video: 'UCQsVmhSa4X-G3lHlUtejzLA' },
   { name: 'Paper', top: true, section: 'Design', weight: 7, days: 21, who: 'A design tool built on the code of the web.', video: 'UCcP5eVhyXKkCYI0Qo548XsA' },
   { name: 'beyond tellerrand', top: true, section: 'Design', weight: 9, days: 365, who: 'A conference in Düsseldorf and Berlin about design and technology.', video: 'UCTmgiUv2MGSFy7Wt-cMDpOw' },
-  { name: 'Readymag', section: 'Design', weight: 7, days: 45, who: 'A tool for designing websites.', video: 'UCz3Ylsb-JuM76cS1nsfyCLw' },
   { name: 'Google Design', top: true, section: 'Design', weight: 8, days: 365, who: 'The design teams at Google.', video: 'UClKO7be7O9cUGL94PHnAeOA' },
   { name: 'Michał Malewicz', top: true, section: 'Design', weight: 8, days: 180, person: true, who: 'Designer with more than 25 years of experience who teaches interface design.', video: 'UC_Dq0oUEi7uXhdUX8prunbw' },
   { name: 'Anthropic', top: true, section: 'AI', weight: 8, days: 10, video: 'UCrDwWp7EBBv4NwvScIpBDOA' },
   { name: 'Claude', top: true, section: 'AI', weight: 7, days: 10, video: 'UCV03SRZXJEz-hchIAogeJOg' },
   { name: 'Google DeepMind', top: true, section: 'AI', weight: 8, days: 10, video: 'UCP7jMXSY2xbc3KCAE0MHQ-A' },
-  { name: '3Blue1Brown', section: 'AI', weight: 8, days: 30, who: 'Animated explanations of math by Grant Sanderson.', video: 'UCYO_jab_esuFRV4b17AJtAw' },
   { name: 'AI Engineer', section: 'Engineering', weight: 6, days: 10, who: 'A conference for people who build with AI.', video: 'UCLKPca3kwwd-B59HNr-_lvA' },
   { name: 'Ink & Switch', top: true, section: 'Engineering', weight: 8, days: 90, video: 'UCvqZRozEv2J5Cpjpqjta_Nw' },
 ];

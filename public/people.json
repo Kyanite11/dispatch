@@ -20,16 +20,6 @@
     "url": "https://worrydream.com"
   },
   {
-    "name": "Craig Mod",
-    "about": "Writer, photographer and walker who has lived in Japan for more than 25 years and makes books about it.",
-    "url": "https://craigmod.com"
-  },
-  {
-    "name": "Dan McKinley",
-    "about": "Engineer who worked at Etsy in its early years and gives talks about keeping software simple.",
-    "url": "https://mcfunley.com"
-  },
-  {
     "name": "Dario Amodei",
     "about": "CEO of Anthropic, who led research at OpenAI before that.",
     "url": "https://www.darioamodei.com"
@@ -43,16 +33,6 @@
     "name": "Emil Kowalski",
     "about": "Design engineer who worked at Linear and Vercel, made the Sonner and Vaul components, and teaches animation and AI for interfaces.",
     "url": "https://emilkowal.ski"
-  },
-  {
-    "name": "Frank Chimero",
-    "about": "Brand designer who founded Studio Frank and wrote The Shape of Design.",
-    "url": "https://frankchimero.com"
-  },
-  {
-    "name": "Gabriel Valdivia",
-    "about": "Designer who founded Valdivia Works, which leads design at young startups.",
-    "url": "https://www.gabrielvaldivia.com"
   },
   {
     "name": "Geoffrey Litt",
@@ -75,11 +55,6 @@
     "url": "https://jennywen.ca"
   },
   {
-    "name": "Julian Lehr",
-    "about": "Writes about technology and products, and works at Linear in Berlin.",
-    "url": "https://julian.digital"
-  },
-  {
     "name": "Karri Saarinen",
     "about": "Designer from Finland, and the co-founder and CEO of Linear.",
     "url": "https://karrisaarinen.com"
@@ -100,11 +75,6 @@
     "url": "https://mitchellh.com"
   },
   {
-    "name": "Nikita Prokopov",
-    "about": "Software engineer who made Fira Code, a typeface for programmers, and writes about how interfaces should behave.",
-    "url": "https://tonsky.me"
-  },
-  {
     "name": "Paul Graham",
     "about": "Programmer and essayist who co-founded Y Combinator and studied painting.",
     "url": "https://www.paulgraham.com"
@@ -123,11 +93,6 @@
     "name": "Rich Sutton",
     "about": "Professor at the University of Alberta who shared the 2024 Turing Award for reinforcement learning.",
     "url": "http://www.incompleteideas.net"
-  },
-  {
-    "name": "Robin Sloan",
-    "about": "Novelist who wrote Mr. Penumbra’s 24-Hour Bookstore and makes small apps for family and friends.",
-    "url": "https://www.robinsloan.com"
   },
   {
     "name": "Steph Ango",

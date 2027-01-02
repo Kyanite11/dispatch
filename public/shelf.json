@@ -45,15 +45,6 @@
     "summary": "The thinking behind Family, a crypto wallet that’s easy to use and nice to look at, with demos of how its screens move from one to the next."
   },
   {
-    "id": "6eb36c1bd6",
-    "group": "Craft",
-    "title": "Every Frame Perfect",
-    "author": "Nikita Prokopov",
-    "year": 2026,
-    "url": "https://tonsky.me/blog/every-frame-perfect/",
-    "summary": "If you take a screenshot of an app in the middle of an animation, it should still make sense. This post slows some animations down to show how often it doesn’t."
-  },
-  {
     "id": "11e762471d",
     "group": "Craft",
     "title": "Details That Make Interfaces Feel Better",
@@ -70,15 +61,6 @@
     "year": null,
     "url": "https://emilkowal.ski/ui/you-dont-need-animations",
     "summary": "When an animation helps and when it gets in the way, especially in things people use hundreds of times a day."
-  },
-  {
-    "id": "ce02c84421",
-    "group": "Craft",
-    "title": "Iteration vs Variation",
-    "author": "Gabriel Valdivia",
-    "year": 2026,
-    "url": "https://www.gabrielvaldivia.com/notes/iteration-vs-variation",
-    "summary": "Gabriel Valdivia starts each new design in an empty frame instead of duplicating the last one, and explains why that gives you better options."
   },
   {
     "id": "78661285b0",
@@ -116,15 +98,6 @@
     "year": 2006,
     "url": "https://worrydream.com/MagicInk/",
     "summary": "A long essay from 2006 arguing that most software is there to be read, so it should be designed more like a good chart or a page in a book."
-  },
-  {
-    "id": "a230f3ba6b",
-    "group": "Interfaces",
-    "title": "The Case Against Conversational Interfaces",
-    "author": "Julian Lehr",
-    "year": 2025,
-    "url": "https://julian.digital/2025/03/27/the-case-against-conversational-interfaces/",
-    "summary": "Why talking to a computer is slower than it sounds, and why chat should work alongside the tools we already use."
   },
   {
     "id": "0ffa2d8e08",
@@ -199,15 +172,6 @@
     "summary": "Practical ways to keep understanding a codebase that agents are writing, including explainer docs, quizzes and little simulations."
   },
   {
-    "id": "06954a8336",
-    "group": "Working with AI",
-    "title": "Beyond the Machine",
-    "author": "Frank Chimero",
-    "year": 2025,
-    "url": "https://frankchimero.com/blog/2025/beyond-the-machine/",
-    "summary": "A talk by a designer who’s tired of hearing about AI and tries using it the way a musician uses an instrument."
-  },
-  {
     "id": "89576a36d0",
     "group": "Working with AI",
     "title": "My AI Adoption Journey",
@@ -254,24 +218,6 @@
     "added": "2026-12-23"
   },
   {
-    "id": "793e86e6d5",
-    "group": "Making software",
-    "title": "An App Can Be a Home-Cooked Meal",
-    "author": "Robin Sloan",
-    "year": 2020,
-    "url": "https://www.robinsloan.com/notes/home-cooked-app/",
-    "summary": "Robin Sloan made a messaging app for a family of four and never plans to release it. It’s about how good it feels to make software that way."
-  },
-  {
-    "id": "93754dc146",
-    "group": "Making software",
-    "title": "Fast Software, the Best Software",
-    "author": "Craig Mod",
-    "year": 2019,
-    "url": "https://craigmod.com/essays/fast_software/",
-    "summary": "Why speed makes people trust an app, with examples of writing and photo tools that got slower as they grew."
-  },
-  {
     "id": "b56c62e35c",
     "group": "Making software",
     "title": "Learnable Programming",
@@ -288,14 +234,5 @@
     "year": 2023,
     "url": "https://stephango.com/file-over-app",
     "summary": "Steph Ango, who runs Obsidian, on keeping your work in plain files you own, so they still open long after the app is gone."
-  },
-  {
-    "id": "0a21859f9c",
-    "group": "Making software",
-    "title": "Choose Boring Technology",
-    "author": "Dan McKinley",
-    "year": 2015,
-    "url": "https://mcfunley.com/choose-boring-technology",
-    "summary": "Advice for software teams picking what to build with. Use what’s already proven for almost everything, and save anything new for the few places it matters."
   }
 ]
