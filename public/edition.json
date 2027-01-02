@@ -3,7 +3,7 @@
   "publishedAt": "2027-01-01T12:00:00.000Z",
   "nextAt": "2027-01-05T12:00:00.000Z",
   "editor": "gemini-3.8-flash",
-  "scanned": 397,
+  "scanned": 189,
   "sources": [
     {
       "name": "Anthropic",
@@ -86,14 +86,6 @@
       "read": 1
     },
     {
-      "name": "Max Woolf",
-      "read": 1
-    },
-    {
-      "name": "Matt Webb",
-      "read": 4
-    },
-    {
       "name": "Every",
       "read": 1
     },
@@ -174,10 +166,6 @@
       "read": 2
     },
     {
-      "name": "Ahmad Shadeed",
-      "read": 9
-    },
-    {
       "name": "Paul Jun",
       "read": 0
     },
@@ -196,10 +184,6 @@
     {
       "name": "Thiago Costa",
       "read": 0
-    },
-    {
-      "name": "Raphael Salaja",
-      "read": 8
     },
     {
       "name": "Rauno Freiberg",
@@ -230,20 +214,8 @@
       "read": 7
     },
     {
-      "name": "Matt Ström-Awn",
-      "read": 9
-    },
-    {
-      "name": "Gabriel Valdivia",
-      "read": 14
-    },
-    {
       "name": "Tobias van Schneider",
       "read": 5
-    },
-    {
-      "name": "Marcin Wichary",
-      "read": 140
     },
     {
       "name": "Steph Ango",
@@ -252,10 +224,6 @@
     {
       "name": "Frank Chimero",
       "read": 0
-    },
-    {
-      "name": "Sam Henri Gold",
-      "read": 3
     },
     {
       "name": "Brian Lovin",
@@ -298,36 +266,12 @@
       "read": 3
     },
     {
-      "name": "Robin Sloan",
-      "read": 15
-    },
-    {
       "name": "Shu Ding",
       "read": 0
     },
     {
       "name": "Mitchell Hashimoto",
       "read": 2
-    },
-    {
-      "name": "Nikita Prokopov",
-      "read": 0
-    },
-    {
-      "name": "Dan Abramov",
-      "read": 1
-    },
-    {
-      "name": "Josh Comeau",
-      "read": 2
-    },
-    {
-      "name": "Maxime Heckel",
-      "read": 2
-    },
-    {
-      "name": "Alex Harri",
-      "read": 0
     },
     {
       "name": "Hatch Conference",
