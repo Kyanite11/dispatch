@@ -33,7 +33,7 @@ npm run check      # opens the built page in Chrome and tries everything
 ## How an edition is made
 
 1. `scripts/feeds.mjs` reads every source in `scripts/sources.mjs` at once. One that fails is skipped.
-2. Repeats and stories from earlier editions drop out. The rest are scored into a shortlist of about 90, balanced between sources. Pages buried in ads are left out, because readers go to them from here.
+2. Repeats and stories from earlier editions drop out. The rest are scored into a shortlist of up to 80, balanced between sources. Pages buried in ads are left out, because readers go to them from here.
 3. `scripts/pictures.mjs` reads each page for its text and pictures, and throws out pictures that are small, flat or made by a template. It also reads the pages of videos.
    Stories without a good one get a piece from `public/art`, drawn by `scripts/art.mjs`.
 4. `scripts/curate.mjs` runs the editing with Gemini in three steps: pick the stories (code checks the choice against the guide and sends it back once), go through the videos it chose and take notes, write each story from its article and score its pictures (anything that turns out not to be about AI, design or software is dropped here), then look at all the pictures together and take out the weak ones. Each picture is measured as well, and white, blurry or small ones never go on the page. `scripts/page.mjs` then puts the front page together, with design first. The house rules are in [scripts/editor.md](scripts/editor.md). Code checks the writing for invented numbers, copied phrases and stock AI words, and sends it back once.
@@ -45,7 +45,7 @@ npm run check      # opens the built page in Chrome and tries everything
 
 The free version runs on Gemini, and any AI agent that can read files and run commands, like Claude Code or Codex, can be the editor instead. It doesn't need a key:
 
-1. `npm run edition -- --shortlist` reads the sources and saves about 90 stories in `.work/shortlist.json`, with small pictures of them in `.work/thumbs`.
+1. `npm run edition -- --shortlist` reads the sources and saves up to 80 stories in `.work/shortlist.json`, with small pictures of them in `.work/thumbs`.
 2. Ask your agent to be the editor: *Read scripts/editor.md, choose the stories from .work/shortlist.json, read each article, and write your edition to .work/choices.json.*
 3. `npm run edition -- --edit .work/choices.json` gets the pictures and makes the edition.
 

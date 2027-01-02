@@ -3,7 +3,7 @@
   "publishedAt": "2027-01-01T12:00:00.000Z",
   "nextAt": "2027-01-05T12:00:00.000Z",
   "editor": "gemini-3.8-flash",
-  "scanned": 112,
+  "scanned": 397,
   "sources": [
     {
       "name": "Anthropic",
@@ -19,7 +19,7 @@
     },
     {
       "name": "Claude",
-      "read": 4
+      "read": 1
     },
     {
       "name": "Google DeepMind",
@@ -50,24 +50,12 @@
       "read": 1
     },
     {
-      "name": "Arena",
-      "read": 0
-    },
-    {
-      "name": "Epoch AI",
-      "read": 5
-    },
-    {
-      "name": "METR",
-      "read": 4
-    },
-    {
       "name": "Ethan Mollick",
-      "read": 1
+      "read": 3
     },
     {
       "name": "Andrej Karpathy",
-      "read": 0
+      "read": 1
     },
     {
       "name": "Demis Hassabis",
@@ -83,42 +71,18 @@
     },
     {
       "name": "Dario Amodei",
-      "read": 0
+      "read": 1
     },
     {
       "name": "Lilian Weng",
       "read": 0
     },
     {
-      "name": "Drew Breunig",
-      "read": 1
-    },
-    {
       "name": "Simon Willison",
       "read": 5
     },
     {
-      "name": "Nathan Lambert",
-      "read": 1
-    },
-    {
       "name": "Dwarkesh Patel",
-      "read": 1
-    },
-    {
-      "name": "Timothy B. Lee",
-      "read": 2
-    },
-    {
-      "name": "Sebastian Raschka",
-      "read": 5
-    },
-    {
-      "name": "Eugene Yan",
-      "read": 2
-    },
-    {
-      "name": "Hamel Husain",
       "read": 1
     },
     {
@@ -127,11 +91,11 @@
     },
     {
       "name": "Matt Webb",
-      "read": 3
+      "read": 4
     },
     {
       "name": "Every",
-      "read": 0
+      "read": 1
     },
     {
       "name": "Figma",
@@ -143,7 +107,7 @@
     },
     {
       "name": "Linear",
-      "read": 4
+      "read": 5
     },
     {
       "name": "Paper",
@@ -151,11 +115,7 @@
     },
     {
       "name": "Flora",
-      "read": 8
-    },
-    {
-      "name": "Krea",
-      "read": 1
+      "read": 5
     },
     {
       "name": "Raycast",
@@ -167,7 +127,7 @@
     },
     {
       "name": "iA",
-      "read": 5
+      "read": 11
     },
     {
       "name": "Lux",
@@ -175,7 +135,7 @@
     },
     {
       "name": "Microsoft Design",
-      "read": 0
+      "read": 10
     },
     {
       "name": "Runway",
@@ -186,28 +146,16 @@
       "read": 1
     },
     {
-      "name": "Rive",
-      "read": 0
-    },
-    {
       "name": "Notion",
       "read": 0
-    },
-    {
-      "name": "Granola",
-      "read": 1
     },
     {
       "name": "Apple",
       "read": 0
     },
     {
-      "name": "Google Fonts",
-      "read": 0
-    },
-    {
-      "name": "Pangram Pangram",
-      "read": 1
+      "name": "Pentagram",
+      "read": 5
     },
     {
       "name": "Dezeen",
@@ -223,11 +171,11 @@
     },
     {
       "name": "Mike Davidson",
-      "read": 0
+      "read": 2
     },
     {
       "name": "Ahmad Shadeed",
-      "read": 1
+      "read": 9
     },
     {
       "name": "Paul Jun",
@@ -235,15 +183,15 @@
     },
     {
       "name": "Emil Kowalski",
-      "read": 2
+      "read": 3
     },
     {
       "name": "Karri Saarinen",
-      "read": 1
+      "read": 17
     },
     {
       "name": "Ryo Lu",
-      "read": 1
+      "read": 25
     },
     {
       "name": "Thiago Costa",
@@ -251,7 +199,7 @@
     },
     {
       "name": "Raphael Salaja",
-      "read": 0
+      "read": 8
     },
     {
       "name": "Rauno Freiberg",
@@ -259,35 +207,43 @@
     },
     {
       "name": "Jenny Wen",
-      "read": 0
+      "read": 1
     },
     {
       "name": "Amelia Wattenberger",
-      "read": 0
+      "read": 2
+    },
+    {
+      "name": "John Maeda",
+      "read": 5
+    },
+    {
+      "name": "Jason Fried",
+      "read": 8
     },
     {
       "name": "Jakub Krehel",
-      "read": 0
+      "read": 6
     },
     {
       "name": "Maggie Appleton",
-      "read": 1
+      "read": 7
     },
     {
       "name": "Matt Ström-Awn",
-      "read": 1
+      "read": 9
     },
     {
       "name": "Gabriel Valdivia",
-      "read": 0
+      "read": 14
     },
     {
       "name": "Tobias van Schneider",
-      "read": 0
+      "read": 5
     },
     {
       "name": "Marcin Wichary",
-      "read": 2
+      "read": 140
     },
     {
       "name": "Steph Ango",
@@ -299,15 +255,15 @@
     },
     {
       "name": "Sam Henri Gold",
-      "read": 2
+      "read": 3
     },
     {
       "name": "Brian Lovin",
-      "read": 0
+      "read": 2
     },
     {
       "name": "Luke Wroblewski",
-      "read": 1
+      "read": 15
     },
     {
       "name": "Cursor",
@@ -315,15 +271,7 @@
     },
     {
       "name": "Anthropic Engineering",
-      "read": 0
-    },
-    {
-      "name": "Zed",
-      "read": 1
-    },
-    {
-      "name": "Amp",
-      "read": 1
+      "read": 3
     },
     {
       "name": "Vercel",
@@ -335,15 +283,7 @@
     },
     {
       "name": "Ink & Switch",
-      "read": 1
-    },
-    {
-      "name": "Sean Goedecke",
-      "read": 3
-    },
-    {
-      "name": "Mario Zechner",
-      "read": 0
+      "read": 5
     },
     {
       "name": "Boris Cherny",
@@ -355,23 +295,19 @@
     },
     {
       "name": "Linus Lee",
-      "read": 2
+      "read": 3
     },
     {
       "name": "Robin Sloan",
-      "read": 4
+      "read": 15
     },
     {
       "name": "Shu Ding",
-      "read": 1
-    },
-    {
-      "name": "Mitchell Hashimoto",
       "read": 0
     },
     {
-      "name": "Armin Ronacher",
-      "read": 1
+      "name": "Mitchell Hashimoto",
+      "read": 2
     },
     {
       "name": "Nikita Prokopov",
@@ -379,19 +315,15 @@
     },
     {
       "name": "Dan Abramov",
-      "read": 0
+      "read": 1
     },
     {
       "name": "Josh Comeau",
-      "read": 0
+      "read": 2
     },
     {
       "name": "Maxime Heckel",
-      "read": 1
-    },
-    {
-      "name": "Sam Rose",
-      "read": 1
+      "read": 2
     },
     {
       "name": "Alex Harri",
@@ -403,7 +335,7 @@
     },
     {
       "name": "Dive Club",
-      "read": 3
+      "read": 4
     },
     {
       "name": "beyond tellerrand",
@@ -433,60 +365,79 @@
   "items": [
     {
       "id": "fefa852517",
-      "title": "Emil Kowalski releases sixteen open source AI skills for UI design",
-      "summary": "Emil Kowalski published a collection of prompt instructions that teach coding agents how to build interfaces with better craft. The skills focus on fluid transitions, mobile gestures and layout stability.",
+      "title": "Emil Kowalski releases open source AI skills for UI design",
+      "summary": "Emil Kowalski released a collection of 17 prompts and skills to help AI agents build better user interfaces. The tools cover motion design, gestures, layout shifts and mobile details.",
       "body": [
-        "The project organizes sixteen distinct skills into a sequence that matches how software gets made. Designers and engineers can invoke skills like Apple Design to configure physics springs, Gestures to tune swipeable bottom sheets, or Choreograph to coordinate moving interface elements.",
-        "Other skills audit existing software directly. Break UI stresses components with abnormal text and long lists, while Fix Layout Shift detects elements that jump during page rendering.",
-        "Kowalski also provides packaged workflows that link tasks together, moving from prototyping through code audits to performance reviews. The repository has accumulated over 69,681 stars on GitHub and 5.4M installs on skills.sh."
+        "The repository organizes skills by project stages, starting with vocabulary and UI research before moving into implementation and testing. Individual skills address specific tasks like smooth spring animations, swipeable cards and layout shift fixes.",
+        "Kowalski also includes workflows that combine multiple skills in order. The package has logged five million installs on skills.sh and includes integrations with Expo and Sonner."
       ],
       "section": "Design",
       "also": "AI",
       "source": "Emil Kowalski",
       "who": "Design engineer who worked at Linear and Vercel, made the Sonner and Vaul components, and teaches animation and AI for interfaces.",
       "url": "https://aiforui.dev/skills",
-      "publishedAt": "2026-12-25T00:00:00.000Z",
+      "publishedAt": "2027-01-01T00:00:00.000Z",
       "score": 9,
       "picture": {
-        "path": "art/dawns-night-4"
+        "path": "pictures/fefa852517",
+        "source": "https://aiforui.dev/_next/static/immutable/media/aiforui-card-light.2kpi83ubxz5oq.webp"
+      },
+      "more": []
+    },
+    {
+      "id": "0719c92745",
+      "title": "Maggie Appleton on building thicker interfaces for agents",
+      "summary": "Current agent interfaces force humans to read endless text and make plans in isolation. Designing shared spaces with direct manipulation helps both sides stay aligned through unexpected changes.",
+      "body": [
+        "Appleton contrasts European navigation, which relies on rigid upfront plans, with Chuukese navigation that responds directly to ocean conditions as they arise. Software planning with agents currently follows the European model, forcing humans to approve long text outlines before execution begins.",
+        "Because language models write nineteen times faster than people can read, text prompts quickly create cognitive exhaustion. Human intent gets lost when agents must make independent decisions alone, without shared visual workspaces or continuous feedback from the people directing them."
+      ],
+      "section": "Design",
+      "also": "AI",
+      "source": "Maggie Appleton",
+      "who": "Designer and anthropologist who writes illustrated essays about programming, AI and small software.",
+      "url": "https://maggieappleton.com/planning-agents",
+      "publishedAt": "2026-09-14T00:00:00.000Z",
+      "score": 9,
+      "picture": {
+        "path": "pictures/0719c92745",
+        "source": "https://maggieappleton.com/_astro/planning-agents.004.DD7iVArP_ZCcE5D.jpg"
       },
       "more": [
         {
-          "path": "pictures/fefa852517",
-          "source": "https://aiforui.dev/_next/static/immutable/media/aiforui-card-light.2kpi83ubxz5oq.webp"
+          "path": "pictures/0719c92745-b",
+          "source": "https://maggieappleton.com/_astro/planning-agents.003.BrdFustt_1be3Ji.jpg"
         }
       ]
     },
     {
-      "id": "b41de37a95",
-      "title": "Nicole Weber on why optimization made apps look identical",
-      "summary": "In a talk at Hatch Conference, Mozilla designer Nicole Weber explains how designing strictly for effortless usability stripped interfaces of their distinct character. She shows how friction can make software memorable again.",
+      "id": "1eb1f204a9",
+      "title": "Luke Wroblewski on building disposable design playgrounds",
+      "summary": "Designers are using AI coding agents to create throwaway tools that test edge cases and animations in running code. These single-purpose playgrounds replace static mockups with live data.",
       "body": [
-        "Weber points to the spread of modular corporate illustrations, uniform sans-serif wordmarks and identical onboarding screens across modern apps. Applying Claude Shannon's information theory, she explains that an experience that is completely predictable contains zero surprise, leaving users with software that functions like white noise.",
-        "To break out of that pattern, interfaces need deliberate pauses that engage conscious thought. At Ableton, musicians actively pushed back against modernizing the interface because the acquired muscle memory made the tool feel like an instrument, creating deep loyalty through what Weber calls mastery friction.",
-        "At Firefox, the team brought character back into utility by adding playful moments, including an illustrated mascot named Kit and animated privacy controls that show trackers being swept away."
+        "Static design mockups struggle to show how interfaces handle awkward edge cases like long strings, missing images and transition timings. While building custom test environments used to take too much engineering time, AI coding models now assemble tailored sandboxes within minutes.",
+        "Wroblewski notes that testing inside live web and mobile runtimes exposes native font rendering and touch behaviors that canvas tools cannot replicate. Once values like animation curves or layouts are settled, designers can export them straight into production tokens for software engineers."
       ],
       "section": "Design",
-      "source": "Hatch Conference",
-      "who": "A conference in Berlin for experienced designers.",
-      "video": true,
-      "minutes": 23,
-      "url": "https://www.youtube.com/watch?v=1MsKEQGg7y0",
-      "publishedAt": "2026-12-14T04:42:28.000Z",
-      "score": 8,
+      "also": "AI",
+      "source": "Luke Wroblewski",
+      "who": "Designer of AI products at Sutter Hill Ventures, and a product director at Google before that.",
+      "url": "https://www.lukew.com/ff/2172/design-by-playground",
+      "publishedAt": "2026-11-19T14:00:00.000Z",
+      "score": 9,
       "picture": {
-        "path": "art/towers-sea-2"
+        "path": "pictures/1eb1f204a9",
+        "source": "https://static.lukew.com/figma_pdf_exporter_001.png"
       },
       "more": []
     },
     {
       "id": "2a9680d6ef",
-      "title": "Michael Brooks Jr. on building Sunflower with code and procedural art",
-      "summary": "In an interview with Dive Club, Michael Brooks Jr. showed how he designs and codes the Sunflower email app. He explained how working directly in Swift with AI tools replaced traditional design handoffs.",
+      "title": "Michael Brooks Jr. on the details that make an app feel cared for",
+      "summary": "Michael Brooks Jr. shares how Sunflower built its calm email interface using generative art, custom motion libraries and SwiftUI. The project focuses on subtle interactions to reduce inbox anxiety.",
       "body": [
-        "Brooks explained that his process inverted over the past eight months, moving between Figma explorations and production iOS code written alongside Claude and Codex. Working directly in the codebase allowed him to build dozens of tactile interface experiments that would have stalled in static mockups.",
-        "To ground the brand identity, Brooks mapped the math of sunflower seed heads to build a spinning 3D globe with 2,364 seeds that users tap to refresh their view. He also engineered dynamic sky gradients that shift across twenty-four hours, letting the interface catch up smoothly if someone opens the app after hours away.",
-        "Sunflower includes six procedural generators that draw unique cover artwork for a daily magazine view of newsletters, alongside custom Blender tools that render specialized app icons."
+        "Brooks spent months prototyping concepts in Figma and SwiftUI before landing on a split interface with a calm main view and a traditional inbox. A 3D sunflower globe acts as a visual status indicator for processing incoming mail.",
+        "The app uses generative art algorithms for daily newsletter digests and a gradient background system that morphs based on missed time. Brooks also configured Blender tools to render 3D app icons and built a video library of every motion interaction."
       ],
       "section": "Design",
       "source": "Dive Club",
@@ -495,980 +446,231 @@
       "minutes": 60,
       "url": "https://www.youtube.com/watch?v=PCOIcwcEtvQ",
       "publishedAt": "2026-12-29T14:33:56.000Z",
-      "score": 8,
+      "score": 9,
       "picture": {
-        "path": "art/gradients-dusk-1"
-      },
-      "more": []
-    },
-    {
-      "id": "2723ec1746",
-      "title": "Marcin Wichary on the trouble with automatic text wrapping",
-      "summary": "Marcin Wichary examines how typewriter habits like manual line breaks clash with responsive software and terminal output. Modern text editors and operating systems still offer little help when pasted lines collide with fluid frames.",
-      "body": [
-        "Wichary looks back at the shift from typewriter carriage returns to fluid paragraph wrapping in early computers, and notes that conventions like email's 72-character limit never quite disappeared. Copying text out of modern terminals or coding agents often pulls those hard line breaks directly into reflowing frames, leaving broken lines that require tedious manual cleanup.",
-        "Wichary points to similar compromises across design history, such as shifting from fixed web widths to responsive CSS, or switching to auto layout in Figma. Each time software abstracts away manual control, users lose subtle adjustments while gaining convenience, which demands its own layer of craft to handle smoothly."
-      ],
-      "section": "Design",
-      "source": "Marcin Wichary",
-      "who": "Designer and typographer who wrote Shift Happens, a book about the history of keyboards.",
-      "url": "https://unsung.aresluna.org/when-you-prefer-72-to-infinity",
-      "publishedAt": "2026-12-21T21:26:09.392Z",
-      "score": 8,
-      "picture": {
-        "path": "art/monuments-sand-1"
-      },
-      "more": []
-    },
-    {
-      "id": "8c2d566b26",
-      "title": "Kieran Klaassen on letting autonomous agents manage codebases",
-      "summary": "At Linear Orbit, Kieran Klaassen presented an experimental workflow that lets background agents write code, resolve issues and ship changes without waiting for human prompts. The developer steps back to guide taste and strategy.",
-      "body": [
-        "Klaassen created the Compound Engineering plugin, which records human corrections in text files so connected agents make fewer mistakes over time. While his initial setup ran manual loops on demand, managing dozens of active projects turned him into a bottleneck.",
-        "His experimental mode, called AFG, moves agents into an autonomous background loop. Repositories define a contract file setting permissions, paired with a token budget and a processor that pulls tasks from issue trackers, customer support tickets and performance logs.",
-        "Klaassen completed 528 commits and merges across 12 projects in a single week using the workflow. He says developers should hand off routine code maintenance so they can spend their time talking to customers and setting strategy."
-      ],
-      "section": "Engineering",
-      "also": "AI",
-      "source": "Linear",
-      "who": "A tool for planning and building software.",
-      "video": true,
-      "minutes": 15,
-      "url": "https://www.youtube.com/watch?v=TOfS5Uhj-tg",
-      "publishedAt": "2026-12-18T17:09:02.000Z",
-      "score": 8,
-      "picture": {
-        "path": "pictures/8c2d566b26",
-        "source": "https://i.ytimg.com/vi/TOfS5Uhj-tg/maxres3.jpg"
-      },
-      "more": []
-    },
-    {
-      "id": "68fe281c32",
-      "title": "Linus Lee on loglines and treating interfaces as notation",
-      "summary": "Linus Lee proposes rethinking interface components as interactive notations that preserve understanding instead of hiding work behind simple forms. The loglines concept reimagines the scrollbar as an infinite timeline.",
-      "body": [
-        "Lee argues that standard software components like buttons and forms force people to trade deep understanding for speed, because delegating tasks hides how information connects. By treating interfaces as notations like sheet music or histograms, software can amplify human thinking while keeping people intimately involved in the work.",
-        "As a demonstration, Lee designed loglines, which replace the conventional content-scaled scrollbar with an infinite, consistent time scale. The interface plots continuous events, points in time, and persistent bookmarks along a vertical column, using position for linear time and color for periodic rhythms like days and weeks.",
-        "Because loglines can nest hierarchically, one column acts as the navigational scrollbar for another, allowing smooth transitions across hours, days, or months within a single view."
-      ],
-      "section": "Engineering",
-      "also": "Design",
-      "source": "Linus Lee",
-      "who": "Builds prototypes of interfaces for thinking and writing with the help of AI.",
-      "url": "https://thesephist.com/posts/loglines/",
-      "publishedAt": "2026-12-28T05:34:53.000Z",
-      "score": 8,
-      "picture": {
-        "path": "art/dawns-lichen-1"
+        "path": "art/gradients-moss-1"
       },
       "more": [
         {
-          "path": "pictures/68fe281c32",
-          "source": "https://thesephist.com/img/loglines/open-notebook.png"
+          "path": "pictures/2a9680d6ef",
+          "source": "https://i.ytimg.com/vi/PCOIcwcEtvQ/maxres3.jpg"
         }
       ]
     },
     {
-      "id": "4356eac8f4",
-      "title": "Ahmad Shadeed on building responsive browser navigation",
-      "summary": "Ahmad Shadeed explains how modern CSS features like container queries, fit-content, and target padding refine web navigation. Using visual layout examples, Shadeed details flexible spacing and dynamic header structures.",
+      "id": "ea4525d82e",
+      "title": "Tobias van Schneider on teaching people how to see good taste",
+      "summary": "Tobias van Schneider argues that having personal taste matters less than being able to transfer it to other people. Developing taste requires learning why something works through comparison and detailed reasoning.",
       "body": [
-        "Ahmad Shadeed outlines how web navigation design requires evaluating container placement, link counts, and interaction areas rather than relying on default horizontal header bars.",
-        "To improve usability, horizontal padding belongs on individual inline-flex links rather than outer wrappers, ensuring larger tap targets on mobile and touch screens.",
-        "Using CSS style container queries with the has pseudo-class allows headers to adjust layout rules based on link volume, while clamp functions maintain fluid font sizes and logo dimensions across viewports."
+        "Van Schneider divides people into three groups: those who do not care about taste, those who borrow it by following tastemakers, and those who embody it by understanding every decision down to the details.",
+        "To pass taste along, Van Schneider suggests exposing people to better examples, comparing options side by side, explaining the exact reasons behind choices, and letting others form their own judgment before giving an opinion."
+      ],
+      "section": "Design",
+      "source": "Tobias van Schneider",
+      "who": "Designer who founded the studio HOVS and makes mymind.",
+      "url": "https://vanschneider.com/blog/nobody-learns-good-taste-by-being-told-from-the-desk-of-van-schneider-edition-280/",
+      "publishedAt": "2026-11-02T15:45:07.000Z",
+      "score": 8,
+      "picture": {
+        "path": "pictures/ea4525d82e",
+        "source": "https://storage.ghost.io/c/be/f2/bef2fe50-a0a2-464d-b3e5-1c155fe25c68/content/images/size/w2400/2026/10/clouds.jpg"
+      },
+      "more": []
+    },
+    {
+      "id": "b17bb2a44a",
+      "title": "Amelia Wattenberger on moving past chat interfaces for AI",
+      "summary": "Chat gives rough direction but falls short when tweaking details or exploring ideas. Interfaces should let people manipulate work directly while models update connected pieces.",
+      "body": [
+        "Wattenberger points back to computing milestones like Sketchpad, VisiCalc and Xerox Star to show how direct manipulation changed the way people think. In each case, seeing relationships on screen let people test assumptions and make adjustments without starting over from scratch.",
+        "Current AI tools still treat chat like a command line where every change requires another written instruction. Building spaces where models help organize schedules or routes visually lets people stay in control of the finished result."
+      ],
+      "section": "Design",
+      "also": "AI",
+      "source": "Amelia Wattenberger",
+      "who": "Research engineer at GitHub who tries out new kinds of interfaces, many of them for working with AI.",
+      "url": "https://wattenberger.com/thoughts/ai-is-still-in-its-terminal-era",
+      "publishedAt": "2026-09-27T00:00:00.000Z",
+      "score": 9,
+      "picture": {
+        "path": "pictures/b17bb2a44a",
+        "source": "https://wattenberger.com/thoughts/command-line/taipei/blossom.png"
+      },
+      "more": [
+        {
+          "path": "pictures/b17bb2a44a-b",
+          "source": "https://wattenberger.com/thoughts/command-line/taipei/tea-leaves.png"
+        },
+        {
+          "path": "pictures/b17bb2a44a-c",
+          "source": "https://wattenberger.com/thoughts/command-line/taipei/rice-cutout.png"
+        }
+      ]
+    },
+    {
+      "id": "bd397e36ab",
+      "title": "Karri Saarinen on why brand is who you are",
+      "summary": "Karri Saarinen writes that logos and website designs are visual expressions of a company's underlying beliefs. True brand identity comes from how those internal values shape everyday choices, hiring standards and product details.",
+      "body": [
+        "Saarinen argues that hiring a studio to design a visual identity produces hollow results if a company has not established clear principles. Customers pick up on craftsmanship and conviction through interactions with the product rather than reading values listed on a homepage.",
+        "They caution young startups against copying established corporate sites, which hides their specific focus and perspective. In Linear's early days, describing the product as issue tracking gave people something concrete while the team expressed its values through the work. Visual identities then naturally mature as building products and serving customers sharpens what the team values over time."
+      ],
+      "section": "Design",
+      "source": "Karri Saarinen",
+      "who": "Designer from Finland, and the co-founder and CEO of Linear.",
+      "url": "https://karrisaarinen.com/posts/brand-is-who-you-are/",
+      "publishedAt": "2026-10-13T12:00:00.000Z",
+      "score": 9,
+      "picture": {
+        "path": "art/orbits-dusk-2"
+      },
+      "more": []
+    },
+    {
+      "id": "11c5f12e5f",
+      "title": "SpaceX Super Intelligence releases Grok 5",
+      "summary": "SpaceX Super Intelligence and River both released new frontier AI models on the final day of the year. SpaceX trained Grok 5 on 220,000 graphics chips in 11 days, while River published an open model built by four people.",
+      "body": [
+        "SpaceX Super Intelligence announced Grok 5, a 1.8 trillion parameter looped transformer trained on 100 trillion tokens. The team trained the model in 11 days using 220,000 Nvidia GPUs running on a new C++ stack, with median power usage reaching 86 percent of rated rack capacity.",
+        "On the same day, a startup named River released River-1-Base under an open weight license. A team of four built the 2.66 trillion parameter model in about 60 days, consuming roughly 1.38 million GPU hours on Nvidia hardware."
+      ],
+      "section": "AI",
+      "also": "Engineering",
+      "source": "Simon Willison",
+      "who": "Developer who co-created Django and writes about AI tools almost every day.",
+      "url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/",
+      "publishedAt": "2026-12-31T23:33:36.000Z",
+      "score": 9,
+      "picture": {
+        "path": "pictures/11c5f12e5f",
+        "source": "https://static.simonwillison.net/static/2026/grok-5-pelican.webp"
+      },
+      "more": []
+    },
+    {
+      "id": "e86ea6b70d",
+      "title": "Paper releases agent native UI components in public beta",
+      "summary": "Paper released a public beta of components designed to sync between visual canvases and software codebases using AI agents. Designers can define props, create slots for custom content and import existing component libraries into the editor.",
+      "body": [
+        "Harcourt demonstrates how designers use Paper to build reusable elements alongside design tokens. AI agents connected via Model Context Protocol can inspect a project directory, convert code components into visual Paper nodes and preserve links back to the original source files.",
+        "In the beta, modifying main components requires sending override node identifiers to an agent. The platform also supports slots that accept flexible nested content, allowing designers to replace default cards or generate multi-screen user interface flows automatically."
       ],
       "section": "Design",
       "also": "Engineering",
-      "source": "Ahmad Shadeed",
-      "who": "Designer who codes and wrote a book about debugging CSS.",
-      "url": "https://ishadeed.com/article/navigation-in-the-browser/",
-      "publishedAt": "2026-12-21T00:00:00.000Z",
-      "score": 7,
-      "picture": {
-        "path": "art/instruments-ice-1"
-      },
-      "more": [
-        {
-          "path": "pictures/4356eac8f4",
-          "source": "https://ishadeed.com/assets/design-in-the-browser-nav/thumb.jpg"
-        },
-        {
-          "path": "pictures/4356eac8f4-b",
-          "source": "https://ishadeed.com/_astro/kids-website-01.IHCGYHzC_Z1swH2w.jpg"
-        }
-      ]
-    },
-    {
-      "id": "fb3e85e7db",
-      "title": "Grok 5 reaches 60 on the Artificial Analysis Intelligence Index",
-      "summary": "Artificial Analysis evaluated Grok 5 across its standard suite and placed it alongside Gemini 4 Neon. The model showed notable jumps in terminal tasks and agent knowledge work while lowering costs.",
-      "body": [
-        "In evaluations published by Artificial Analysis, Grok 5 gained 25 points on the Intelligence Index compared to Grok 4.7. The top configuration reached 1822 Elo on the AA-Briefcase test for knowledge work, which places it slightly above Claude Sonnet 5.5.",
-        "The largest performance gains appeared in coding environments. In evaluations for terminal reasoning and scientific workflows, Grok 5 answered roughly seven to eight out of ten tasks correctly, rising from around a quarter or less on the earlier Grok 4.7.",
-        "Artificial Analysis notes that the high effort level achieved the same index score of 60 as the max setting while reducing cost per task by 57%. Grok 5 supports a 500K token context window and is available upon request on the SpaceXSI platform."
-      ],
-      "section": "AI",
-      "source": "Artificial Analysis",
-      "url": "https://artificialanalysis.ai/articles/grok-5",
-      "publishedAt": "2026-12-31T00:00:00.000Z",
+      "source": "Paper",
+      "who": "A design tool built on the code of the web.",
+      "video": true,
+      "minutes": 16,
+      "url": "https://www.youtube.com/watch?v=IJvi3uWt5jw",
+      "publishedAt": "2026-12-16T17:22:17.000Z",
       "score": 9,
       "picture": {
-        "path": "art/glass-mineral-1"
+        "path": "art/towers-signal-1"
       },
-      "more": [
-        {
-          "path": "pictures/fb3e85e7db",
-          "source": "https://cdn.sanity.io/images/6vfeftx9/articles/2048b9006ef88d9217229fdbbc70fd2cfe573d1a-2224x2212.png?w=1600&auto=format"
-        },
-        {
-          "path": "pictures/fb3e85e7db-b",
-          "source": "https://cdn.sanity.io/images/6vfeftx9/articles/eea4ef9143fcff2943d1383c103f3d9443b7f36f-2232x1036.png?w=1600&auto=format"
-        }
-      ]
+      "more": []
     },
     {
-      "id": "cdb4f5ec18",
-      "title": "Hamel Husain reveals major flaws across popular AI benchmarks",
-      "summary": "Hamel Husain analyzed public AI benchmarks and found frequent errors in answer keys, graders, and test setups. Reading raw agent traces showed that many published scores fail to reflect model performance on practical engineering tasks.",
+      "id": "79ef9a25f2",
+      "title": "Alex Cornell on designing Meta's Muse AI app",
+      "summary": "Alex Cornell walks through the Figma files behind Meta's Muse AI app to explain how an early prototype turned into a native interface. He shows how the mascot was drawn and why he kept the bottom tab bar.",
       "body": [
-        "Husain reviewed studies and inspected agent logs across multiple evaluation suites, showing how minor prompt changes or hidden judge rules distort reported numbers. On Terminal-Bench 4, adding unstated requirements raised a model's score from 63% to 89%, while repeated runs on LiveMCPBench swung results between 58% and 77% under identical settings.",
-        "Rather than trusting aggregate leaderboards to guide procurement budgets, Husain recommends building lightweight viewers to inspect raw task trajectories directly. Examining failed attempts and high-variance tasks quickly reveals when benchmarks penalize correct code or test for accidental prompt details instead of intended capability."
+        "Cornell built the first working prototype in Xcode over three weeks to test a dedicated mobile experience for AI agents. The early layout used a temporal structure with a feed for future topics, chat for the present, and an activity tab for past actions.",
+        "Over seven months of iteration, the team removed background cards and interior borders to reclaim space on mobile screens. Cornell also replaced illustrative goal cards with a dense checklist, and kept an adaptable tab bar that lets people drag spaces directly into navigation.",
+        "Cornell now builds SwiftUI prototypes directly in Xcode rather than handing static mockups to engineers. Designing non-deterministic software becomes scaffolding where designers build structures for personal software to grow."
       ],
-      "section": "AI",
-      "source": "Hamel Husain",
-      "who": "Works on testing AI products at OpenAI, and before that at GitHub and Airbnb.",
-      "url": "https://hamel.dev/blog/posts/benchmarks/",
-      "publishedAt": "2026-12-17T08:00:00.000Z",
-      "score": 8,
+      "section": "Design",
+      "also": "AI",
+      "source": "Dive Club",
+      "who": "Interviews with product designers about how they work.",
+      "video": true,
+      "minutes": 60,
+      "url": "https://www.youtube.com/watch?v=2SXW5PuvoiU",
+      "publishedAt": "2026-12-16T15:55:50.000Z",
+      "score": 9,
       "picture": {
-        "path": "art/blocks-rust-1"
+        "path": "art/forms-brass-2"
       },
-      "more": [
-        {
-          "path": "pictures/cdb4f5ec18",
-          "source": "https://hamel.dev/blog/posts/benchmarks/images/cover-v2.png"
-        }
-      ],
-      "front": false
+      "more": []
     },
     {
-      "id": "071e9c9d43",
-      "title": "Sebastian Raschka summarizes open-weight model progress in 2026",
-      "summary": "Sebastian Raschka counted 98 major open-weight language model releases across 2026, with activity peaking during December. The analysis shows open-weight models trailing leading proprietary systems by roughly three to six months.",
+      "id": "7ff41439e8",
+      "title": "Simon Willison on how tools in a loop changed software in 2026",
+      "summary": "Simon Willison reviews how autonomous agents transformed software development over the past year. Models evolved from simple tool runners to goal-oriented systems that solve complex engineering tasks.",
       "body": [
-        "Raschka cataloged new architectures throughout the year to measure how open-weight models compete against proprietary alternatives. Raschka found that top performers like Kimi K3.1 Pro score close to commercial systems, while lightweight options like DeepSeek V4.1 Flash deliver comparable coding agent results at roughly a seventh of the operating cost.",
-        "Hardware demands also improved across the year. Researchers at Epoch AI determined that models capable of matching earlier frontier releases now reach consumer laptops within about eleven months, allowing systems like Qwen3.8 27B and Muse Glimmer 1.5 to run locally inside 48 gigabytes of memory."
+        "Willison tracks model progression from agent-class systems in late 2025 to imagination-class models like Claude Opus 5.6 and GPT-6.3 Astra. These newer models take under-specified requests and design technical solutions, including spatial elevation visualizations.",
+        "Coding agents drove major commercial growth, helping Anthropic reach an 81 billion dollar run-rate revenue. The shift also split developers between those focused on solving end-user problems and those missing the craft of writing manual code."
       ],
       "section": "AI",
-      "source": "Sebastian Raschka",
-      "who": "AI engineer and former statistics professor who wrote Build a Large Language Model (From Scratch).",
-      "url": "https://magazine.sebastianraschka.com/p/the-state-of-llms-2026",
-      "publishedAt": "2026-12-31T12:06:14.000Z",
-      "score": 8,
+      "also": "Engineering",
+      "source": "Simon Willison",
+      "who": "Developer who co-created Django and writes about AI tools almost every day.",
+      "url": "https://simonwillison.net/2027/Jan/1/2026-in-llms/",
+      "publishedAt": "2027-01-01T23:58:18.000Z",
+      "score": 9,
       "picture": {
-        "path": "art/glass-brass-1"
+        "path": "art/blocks-cobalt-1"
       },
       "more": [],
       "front": false
     },
     {
-      "id": "f5988b1649",
-      "title": "Drew Breunig on how Claude Code compaction changed",
-      "summary": "Drew Breunig analyzed traces from Claude Code to see why long sessions felt different. Anthropic removed an internal analysis step from compaction, cutting context cleanup times by half while shortening code notes.",
+      "id": "74071b2af5",
+      "title": "Karri Saarinen on designing Linear Documents",
+      "summary": "Linear has expanded its document editor to cover private drafts, team resources and company handbook pages. The editor opens documents in under a second and uses plain text so AI agents can read and write files through MCP.",
       "body": [
-        "Breunig examined log files and public source code after noticing Opus 5.6 handled long sessions with unexpected edits. The agent was changing variables simultaneously without explaining its choices.",
-        "Trace data showed Anthropic removed the analysis prompt instructions on December 9. The original prompt instructed the model to draft chronological notes on user requests, file changes, and errors before generating a summary.",
-        "Removing the scratchpad reduced median compaction times from 62 seconds down to 33 seconds on Opus 5.6. However, average character counts for file and code summaries dropped by 47 percent."
+        "Karri Saarinen writes that traditional block editors interrupt thinking, so Linear built its document editor around continuous sentences and paragraphs. Instead of forcing teams to maintain a complex wiki hierarchy, documents sit directly alongside projects, team homepages or workspace settings.",
+        "Every document uses Markdown and tracks a full version history so teams can inspect past changes. AI agents can read, create and update documents using Model Context Protocol, while built-in automations can keep ownership lists current or gather daily briefings."
       ],
-      "section": "AI",
-      "source": "Drew Breunig",
-      "who": "Co-founder of Cmpnd, which works on DSPy, a tool for building with language models.",
-      "url": "https://www.dbreunig.com/2026/12/29/can-you-master-a-tool-you-can-t-understand.html",
-      "publishedAt": "2026-12-29T20:12:00.000Z",
-      "score": 7,
+      "section": "Engineering",
+      "also": "Design",
+      "source": "Linear",
+      "who": "A tool for planning and building software.",
+      "url": "https://linear.app/now/documents",
+      "publishedAt": "2026-12-03T16:50:29.000Z",
+      "score": 8,
       "picture": {
-        "path": "art/gradients-deep-1"
-      },
-      "more": [],
-      "front": false
-    },
-    {
-      "id": "6d27f35830",
-      "title": "Epoch AI estimates Nvidia shipped 200,000 Rubin GPUs",
-      "summary": "Epoch AI analyzed early sales and benchmark data for Nvidia’s Rubin architecture after its August launch. Early shipments equal nearly 1.8 million H100 chips, though practical training gains fall behind specs.",
-      "body": [
-        "Josh You calculated that Rubin accounted for nearly $20 billion of Nvidia’s quarterly revenue, which translates to around 210,000 GPUs shipped mostly in NVL72 racks. Each chip delivers up to 17.5 petaflops in 8-bit precision, matching the output of 3.5 Blackwell GB300 chips.",
-        "Benchmark tests show a smaller gap in everyday workloads because memory capacity remains unchanged at 288 gigabytes. In MLPerf runs pre-training DeepSeek-V3, Rubin ran twice as fast as the GB300 per chip, while inference tests delivered roughly 20% more performance per dollar.",
-        "You expects Rubin volumes to increase fivefold as production replaces Blackwell, which could push quarterly shipments past 10 million H100 equivalents."
-      ],
-      "section": "AI",
-      "source": "Epoch AI",
-      "url": "https://epoch.ai/latest/nvidia-rubin-ai-compute-buildout",
-      "publishedAt": "2026-12-23T00:00:00.000Z",
-      "score": 7,
-      "picture": {
-        "path": "art/instruments-lunar-1"
+        "path": "art/monuments-rust-1"
       },
       "more": [
         {
-          "path": "pictures/6d27f35830",
-          "source": "https://epoch.ai/assets/images/posts/2026/nvidia-rubin-ai-compute-buildout/figure-7.png"
+          "path": "pictures/74071b2af5",
+          "source": "https://webassets.linear.app/images/ornj730p/production/8d6d8adeb4b282abd5852f30512c0a033482a451-1622x768.png?q=95&auto=format&dpr=2"
         },
         {
-          "path": "pictures/6d27f35830-b",
-          "source": "https://epoch.ai/assets/images/posts/2026/nvidia-rubin-ai-compute-buildout/figure-1.png"
+          "path": "pictures/74071b2af5-b",
+          "source": "https://webassets.linear.app/images/ornj730p/production/fc93cbfd18b26e4f23ee6d229f70f996d1b59945-2136x1260.png?q=95&auto=format&dpr=2"
+        }
+      ],
+      "front": false
+    },
+    {
+      "id": "d696d50b58",
+      "title": "Andrej Karpathy builds a video site using Opus 5.5",
+      "summary": "Andrej Karpathy used Claude Opus 5.5 to build HackerTube, a custom interface that streams YouTube videos recommended on Hacker News. The project took two hours to prompt, deploy and launch without writing code.",
+      "body": [
+        "Frustrated by noisy recommendations on YouTube, Karpathy instructed Opus 5.5 through Claude Code to find video links inside Hacker News comments. The automated workflow filtered spam and collected 6,454 recommended videos across 150 topics dating back to 2007.",
+        "Opus wrote the frontend interface, formatted the layout, and configured a virtual private server with security settings. Karpathy created a Google Cloud API key for video metadata, booted the server, and registered the domain name.",
+        "The site stores recommendations in local browser sessions and supports keyboard shortcuts without requiring user accounts. Karpathy explains that traditional engineering has turned into managing models through natural language prompts."
+      ],
+      "section": "Engineering",
+      "also": "AI",
+      "source": "Andrej Karpathy",
+      "who": "AI researcher who was part of the team that started OpenAI, led AI at Tesla, and now teaches how neural networks work.",
+      "url": "https://karpathy.bearblog.dev/hacker-tube/",
+      "publishedAt": "2026-10-31T17:00:00.000Z",
+      "score": 8,
+      "picture": {
+        "path": "art/dawns-lichen-3"
+      },
+      "more": [
+        {
+          "path": "pictures/d696d50b58",
+          "source": "https://bear-images.sfo2.cdn.digitaloceanspaces.com/karpathy/image-2.webp"
         }
       ],
       "front": false
     }
   ],
   "shelf": "11e762471d",
-  "past": 6,
-  "before": {
-    "number": 6,
-    "publishedAt": "2026-12-29T12:00:00.000Z",
-    "nextAt": "2027-01-01T12:00:00.000Z",
-    "editor": "gemini-3.5-flash-lite",
-    "scanned": 150,
-    "sources": [
-      {
-        "name": "Anthropic",
-        "read": 0
-      },
-      {
-        "name": "OpenAI",
-        "read": 0
-      },
-      {
-        "name": "Anthropic Research",
-        "read": 1
-      },
-      {
-        "name": "Claude",
-        "read": 5
-      },
-      {
-        "name": "Google DeepMind",
-        "read": 2
-      },
-      {
-        "name": "Google Labs",
-        "read": 0
-      },
-      {
-        "name": "Mistral",
-        "read": 1
-      },
-      {
-        "name": "Thinking Machines",
-        "read": 1
-      },
-      {
-        "name": "World Labs",
-        "read": 1
-      },
-      {
-        "name": "Black Forest Labs",
-        "read": 2
-      },
-      {
-        "name": "Artificial Analysis",
-        "read": 1
-      },
-      {
-        "name": "Arena",
-        "read": 0
-      },
-      {
-        "name": "Epoch AI",
-        "read": 7
-      },
-      {
-        "name": "METR",
-        "read": 6
-      },
-      {
-        "name": "Ethan Mollick",
-        "read": 1
-      },
-      {
-        "name": "Andrej Karpathy",
-        "read": 0
-      },
-      {
-        "name": "Demis Hassabis",
-        "read": 0
-      },
-      {
-        "name": "Sam Altman",
-        "read": 0
-      },
-      {
-        "name": "Fei-Fei Li",
-        "read": 0
-      },
-      {
-        "name": "Dario Amodei",
-        "read": 1
-      },
-      {
-        "name": "Lilian Weng",
-        "read": 0
-      },
-      {
-        "name": "Drew Breunig",
-        "read": 0
-      },
-      {
-        "name": "Simon Willison",
-        "read": 7
-      },
-      {
-        "name": "Nathan Lambert",
-        "read": 0
-      },
-      {
-        "name": "Dwarkesh Patel",
-        "read": 1
-      },
-      {
-        "name": "Timothy B. Lee",
-        "read": 0
-      },
-      {
-        "name": "Sebastian Raschka",
-        "read": 4
-      },
-      {
-        "name": "Eugene Yan",
-        "read": 2
-      },
-      {
-        "name": "Hamel Husain",
-        "read": 1
-      },
-      {
-        "name": "Max Woolf",
-        "read": 1
-      },
-      {
-        "name": "Matt Webb",
-        "read": 3
-      },
-      {
-        "name": "Every",
-        "read": 1
-      },
-      {
-        "name": "Figma",
-        "read": 3
-      },
-      {
-        "name": "Framer",
-        "read": 1
-      },
-      {
-        "name": "Linear",
-        "read": 5
-      },
-      {
-        "name": "Paper",
-        "read": 2
-      },
-      {
-        "name": "Flora",
-        "read": 11
-      },
-      {
-        "name": "Krea",
-        "read": 2
-      },
-      {
-        "name": "Raycast",
-        "read": 0
-      },
-      {
-        "name": "The Browser Company",
-        "read": 0
-      },
-      {
-        "name": "iA",
-        "read": 5
-      },
-      {
-        "name": "Lux",
-        "read": 1
-      },
-      {
-        "name": "Microsoft Design",
-        "read": 1
-      },
-      {
-        "name": "Runway",
-        "read": 0
-      },
-      {
-        "name": "Spline",
-        "read": 1
-      },
-      {
-        "name": "Rive",
-        "read": 0
-      },
-      {
-        "name": "Notion",
-        "read": 2
-      },
-      {
-        "name": "Granola",
-        "read": 2
-      },
-      {
-        "name": "Apple",
-        "read": 1
-      },
-      {
-        "name": "Google Fonts",
-        "read": 0
-      },
-      {
-        "name": "Pangram Pangram",
-        "read": 1
-      },
-      {
-        "name": "Dezeen",
-        "read": 4
-      },
-      {
-        "name": "It’s Nice That",
-        "read": 4
-      },
-      {
-        "name": "Julie Zhuo",
-        "read": 0
-      },
-      {
-        "name": "Mike Davidson",
-        "read": 0
-      },
-      {
-        "name": "Ahmad Shadeed",
-        "read": 1
-      },
-      {
-        "name": "Paul Jun",
-        "read": 0
-      },
-      {
-        "name": "Emil Kowalski",
-        "read": 1
-      },
-      {
-        "name": "Karri Saarinen",
-        "read": 2
-      },
-      {
-        "name": "Ryo Lu",
-        "read": 1
-      },
-      {
-        "name": "Thiago Costa",
-        "read": 0
-      },
-      {
-        "name": "Raphael Salaja",
-        "read": 0
-      },
-      {
-        "name": "Rauno Freiberg",
-        "read": 0
-      },
-      {
-        "name": "Jenny Wen",
-        "read": 0
-      },
-      {
-        "name": "Amelia Wattenberger",
-        "read": 0
-      },
-      {
-        "name": "Jakub Krehel",
-        "read": 0
-      },
-      {
-        "name": "Maggie Appleton",
-        "read": 1
-      },
-      {
-        "name": "Matt Ström-Awn",
-        "read": 1
-      },
-      {
-        "name": "Gabriel Valdivia",
-        "read": 1
-      },
-      {
-        "name": "Tobias van Schneider",
-        "read": 0
-      },
-      {
-        "name": "Marcin Wichary",
-        "read": 2
-      },
-      {
-        "name": "Steph Ango",
-        "read": 0
-      },
-      {
-        "name": "Frank Chimero",
-        "read": 0
-      },
-      {
-        "name": "Sam Henri Gold",
-        "read": 2
-      },
-      {
-        "name": "Brian Lovin",
-        "read": 0
-      },
-      {
-        "name": "Luke Wroblewski",
-        "read": 2
-      },
-      {
-        "name": "Cursor",
-        "read": 0
-      },
-      {
-        "name": "Anthropic Engineering",
-        "read": 0
-      },
-      {
-        "name": "Zed",
-        "read": 2
-      },
-      {
-        "name": "Amp",
-        "read": 1
-      },
-      {
-        "name": "Vercel",
-        "read": 6
-      },
-      {
-        "name": "tldraw",
-        "read": 1
-      },
-      {
-        "name": "Ink & Switch",
-        "read": 2
-      },
-      {
-        "name": "Sean Goedecke",
-        "read": 3
-      },
-      {
-        "name": "Mario Zechner",
-        "read": 0
-      },
-      {
-        "name": "Boris Cherny",
-        "read": 1
-      },
-      {
-        "name": "Geoffrey Litt",
-        "read": 0
-      },
-      {
-        "name": "Linus Lee",
-        "read": 2
-      },
-      {
-        "name": "Robin Sloan",
-        "read": 5
-      },
-      {
-        "name": "Shu Ding",
-        "read": 1
-      },
-      {
-        "name": "Mitchell Hashimoto",
-        "read": 0
-      },
-      {
-        "name": "Armin Ronacher",
-        "read": 1
-      },
-      {
-        "name": "Nikita Prokopov",
-        "read": 0
-      },
-      {
-        "name": "Dan Abramov",
-        "read": 0
-      },
-      {
-        "name": "Josh Comeau",
-        "read": 2
-      },
-      {
-        "name": "Maxime Heckel",
-        "read": 1
-      },
-      {
-        "name": "Sam Rose",
-        "read": 1
-      },
-      {
-        "name": "Alex Harri",
-        "read": 0
-      },
-      {
-        "name": "Hatch Conference",
-        "read": 3
-      },
-      {
-        "name": "Dive Club",
-        "read": 3
-      },
-      {
-        "name": "beyond tellerrand",
-        "read": 1
-      },
-      {
-        "name": "Readymag",
-        "read": 1
-      },
-      {
-        "name": "Google Design",
-        "read": 0
-      },
-      {
-        "name": "Michał Malewicz",
-        "read": 2
-      },
-      {
-        "name": "3Blue1Brown",
-        "read": 1
-      },
-      {
-        "name": "AI Engineer",
-        "read": 1
-      }
-    ],
-    "items": [
-      {
-        "id": "7e705ad2b1",
-        "title": "Spline 2.5 adds a real time path tracer and agentic workflows",
-        "summary": "The new update renders 3D scenes in the browser with physical light, soft shadows and reflections. You can keep editing your objects while the render updates around you.",
-        "body": [
-          "Spline RT uses WebGPU to calculate physical lighting, soft shadows, glass dispersion and subsurface scattering directly inside the design tool without exporting.",
-          "Selecting and moving objects or changing materials updates the path-traced view instantly, and an integrated assistant can use the tool to recreate 3D scenes from photographs.",
-          "Renders export as high-resolution stills or MP4 videos, and every completed render is saved automatically within the file for easy access later."
-        ],
-        "section": "Design",
-        "source": "Spline",
-        "url": "https://spline.design/blog/introducing-spline-2-5",
-        "publishedAt": "2026-12-09T00:00:00.000Z",
-        "score": 9,
-        "picture": {
-          "path": "pictures/7e705ad2b1",
-          "source": "https://cdn.spline.design/_assets/_blog/introducing-path-traced-rendering/refine-16-v2.webp"
-        },
-        "more": [
-          {
-            "path": "pictures/7e705ad2b1-b",
-            "source": "https://cdn.spline.design/_assets/_blog/introducing-path-traced-rendering/street-og.webp"
-          },
-          {
-            "path": "pictures/7e705ad2b1-c",
-            "source": "https://cdn.spline.design/_assets/_blog/introducing-path-traced-rendering/room.webp"
-          }
-        ]
-      },
-      {
-        "id": "a584901827",
-        "title": "Carl Pei and Karri Saarinen on building hardware with a point of view",
-        "summary": "The Nothing CEO discusses why physical devices need more distinctive design and how consumer hardware is entering its early palm pilot days.",
-        "body": [
-          "Carl Pei talks about founding Nothing to make technology fun again and creating a world-building strategy that focuses on a small group of loyal users rather than trying to please everyone.",
-          "Reflecting on hardware development, Pei notes that supply chains and certifications create a strong moat compared to software companies.",
-          "The conversation covers tactile details in packaging and how iterative quality remains an ongoing journey rather than a static goal."
-        ],
-        "section": "Design",
-        "source": "Linear",
-        "who": "A tool for planning and building software.",
-        "video": true,
-        "minutes": 30,
-        "url": "https://www.youtube.com/watch?v=Su4UWYGBe5M",
-        "publishedAt": "2026-12-18T17:08:59.000Z",
-        "score": 9,
-        "picture": {
-          "path": "pictures/a584901827",
-          "source": "https://i.ytimg.com/vi/Su4UWYGBe5M/maxres2.jpg"
-        },
-        "more": []
-      },
-      {
-        "id": "5e4ef56ebd",
-        "title": "iPhone 18 Pro review brings variable aperture to Antarctica",
-        "summary": "Halide co-creator tests the iPhone 18 Pro alongside standalone cameras in Antarctica. The new device introduces a variable aperture and Pro Controls directly inside Apple's camera app.",
-        "body": [
-          "Carrying a full-frame camera with heavy lenses alongside an iPhone on strict weight limit trips tests the limits of mobile photography. The new variable aperture allows the phone to open half a stop wider than previous models, though physics still limits background blur.",
-          "Apple's camera app now includes shutter speed and aperture adjustments, while Halide continues to offer manual ISO controls and RAW processing pipelines for mobile photographers."
-        ],
-        "section": "Design",
-        "source": "Lux",
-        "url": "https://www.lux.camera/iphone-18-pro-review/",
-        "publishedAt": "2026-12-16T18:13:13.000Z",
-        "score": 8,
-        "picture": {
-          "path": "pictures/5e4ef56ebd",
-          "source": "https://storage.ghost.io/c/59/cf/59cfc607-b1ff-45a1-b644-37fe5a6bf7b1/content/images/size/w2400/2026/12/zodiac.jpeg"
-        },
-        "more": [
-          {
-            "path": "pictures/5e4ef56ebd-b",
-            "source": "https://storage.ghost.io/c/59/cf/59cfc607-b1ff-45a1-b644-37fe5a6bf7b1/content/images/size/w2400/2026/12/2026-12-05_04-58-08.jpeg"
-          },
-          {
-            "path": "pictures/5e4ef56ebd-c",
-            "source": "https://storage.ghost.io/c/59/cf/59cfc607-b1ff-45a1-b644-37fe5a6bf7b1/content/images/size/w2400/2026/12/2026-12-10_08-04-49.jpeg"
-          }
-        ]
-      },
-      {
-        "id": "b35f0cb0f8",
-        "title": "Jessica Zhang on how Coordinators and Builders shape AI at work",
-        "summary": "Notion research reveals that AI adoption is led by employees closest to daily workflows. Coordinators build shared context in apps while Builders connect external systems via MCP.",
-        "body": [
-          "Data from Notion workspace usage shows that customer support, HR, and operations teams drive in-product AI adoption by answering recurring questions and logging decisions. Meanwhile, engineering and data teams wire in external systems like GitHub to expand the company knowledge base.",
-          "While executives often set AI strategy, employees in coordinating roles tend the garden of daily context. Successful AI integration requires designing systems that serve both internal tool users and external system builders."
-        ],
-        "section": "Design",
-        "also": "AI",
-        "source": "Notion",
-        "url": "https://www.notion.com/blog/research-on-the-shape-of-ai-at-work",
-        "publishedAt": "2026-12-09T17:00:00.000Z",
-        "score": 8,
-        "picture": {
-          "path": "pictures/b35f0cb0f8",
-          "source": "https://images.ctfassets.net/spoqsaf9291f/TaYQLewwghFDlsR5rkEjy/e83cce1db770d808fc5d95ccffce910e/Background_Purple_200__1_.png"
-        },
-        "more": []
-      },
-      {
-        "id": "0af1f71ddb",
-        "title": "Kyle Alexander on why most product designers should not be builders",
-        "summary": "A design leader reflects on a year of shipping AI products and the growing friction between rapid building and long-term maintenance.",
-        "body": [
-          "Kyle Alexander shares insights from his roles at Credit Karma and Block, noting that venture investments have surged while the majority of AI products fail to deliver returns.",
-          "Drawing parallels to a historic solo sailing race, he examines how easy it has become to generate features quickly using AI agents compared to the heavy cost of maintaining them.",
-          "He concludes that many designers might be better suited as maintainers who understand the long-term consequences of the software they create."
-        ],
-        "section": "Design",
-        "also": "AI",
-        "source": "Hatch Conference",
-        "who": "A conference in Berlin for experienced designers.",
-        "video": true,
-        "minutes": 20,
-        "url": "https://www.youtube.com/watch?v=6YX5ngjW6Ok",
-        "publishedAt": "2026-12-24T15:38:30.000Z",
-        "score": 9,
-        "picture": {
-          "path": "art/orbits-brass-1"
-        },
-        "more": [
-          {
-            "path": "pictures/0af1f71ddb",
-            "source": "https://i.ytimg.com/vi/6YX5ngjW6Ok/maxres1.jpg"
-          }
-        ]
-      },
-      {
-        "id": "aa77e5b9ab",
-        "title": "Si Daniels on moving OpenType to the Unicode Consortium",
-        "summary": "Microsoft, Apple, and Adobe shaped OpenType after years of competing font formats. Moving the standard to the Unicode Consortium unites typography with character encoding.",
-        "body": [
-          "Apple invented TrueType in the late 1980s, which sparked the font wars with Adobe and its PostScript format. In 1996, Microsoft and Adobe agreed to merge their technologies into a single format called OpenType.",
-          "The format was later standardized through the Motion Picture Expert's Group for digital video before its recent move to Unicode, where font developers and character encoding experts already collaborate."
-        ],
-        "section": "Design",
-        "source": "Microsoft Design",
-        "url": "https://microsoft.design/articles/opentype-to-unicode/",
-        "publishedAt": "2026-12-10T17:00:00.000Z",
-        "score": 8,
-        "picture": {
-          "path": "pictures/aa77e5b9ab",
-          "source": "https://microsoft.design/wp-content/uploads/2026/10/docs-1920x1079.webp"
-        },
-        "more": [
-          {
-            "path": "pictures/aa77e5b9ab-b",
-            "source": "https://microsoft.design/wp-content/uploads/2026/10/image-2065419533.webp + https://microsoft.design/wp-content/uploads/2026/10/image-2065419506.webp"
-          },
-          {
-            "path": "pictures/aa77e5b9ab-c",
-            "source": "https://microsoft.design/wp-content/uploads/2026/10/Box2-1920x1920.webp"
-          }
-        ]
-      },
-      {
-        "id": "4f3a8c4b8e",
-        "title": "Joel Califa on turning his design portfolio into a SaaS product",
-        "summary": "Joel Califa built his new website as a deadpan parody of an enterprise software company, complete with fake pricing tiers, an acquisition press release, and an interactive head scan.",
-        "body": [
-          "Califa spent roughly three hundred hours trying to use artificial intelligence to generate assets before deciding to design them manually. The site includes holographic product cards with custom shaders and oklch color palettes built using an internal parameter tool.",
-          "Visitors can chat with a virtual assistant trained on Joel's tweets and Slack messages, which allows Joel to intercept messages and reply directly in real time via Telegram.",
-          "The site also features a shape sorter module where every shape is forced into the square hole, along with status pages and whitepapers formatted as technical documentation."
-        ],
-        "section": "Design",
-        "also": "Engineering",
-        "source": "Dive Club",
-        "who": "Interviews with product designers about how they work.",
-        "video": true,
-        "minutes": 56,
-        "url": "https://www.youtube.com/watch?v=oh9Wr8w1WWA",
-        "publishedAt": "2026-12-22T13:42:51.000Z",
-        "score": 10,
-        "picture": {
-          "path": "art/forms-ice-2"
-        },
-        "more": [
-          {
-            "path": "pictures/4f3a8c4b8e",
-            "source": "https://i.ytimg.com/vi/oh9Wr8w1WWA/maxres2.jpg"
-          }
-        ]
-      },
-      {
-        "id": "22dd54712f",
-        "title": "Marcin Wichary on why the iPhone X gesture system still feels great",
-        "summary": "Nine years after Apple replaced the physical home button with edge swipes and fluid physics, the navigation model remains remarkably polished and bug-free.",
-        "body": [
-          "Wichary notes that the gesture controls arrived fully formed rather than as an unfinished promise, which points to extensive prototyping ahead of release.",
-          "The interface lets users flick home, pause for multitasking, or switch between apps with continuous physical feedback that responds gracefully even if you change your mind mid-swipe.",
-          "The only major downside is that it can present accessibility hurdles for users whose motor faculties make precise touch gestures difficult to handle."
-        ],
-        "section": "Design",
-        "source": "Marcin Wichary",
-        "who": "Designer and typographer who wrote Shift Happens, a book about the history of keyboards.",
-        "url": "https://unsung.aresluna.org/unsung-heroes-iphone-xs-gestural-system",
-        "publishedAt": "2026-12-22T20:02:47.111Z",
-        "score": 8,
-        "picture": {
-          "path": "art/blocks-ember-1"
-        },
-        "more": [
-          {
-            "path": "pictures/22dd54712f",
-            "source": "https://unsung.aresluna.org/_media/unsung-heroes-iphone-xs-gestural-system/ogimage.jpg"
-          }
-        ]
-      },
-      {
-        "id": "cf53333a6b",
-        "title": "Open models small enough to run on a laptop match frontier performance",
-        "summary": "Small open-weight models take eleven months on average to catch up with cloud-hosted frontier systems. Tests on a MacBook Pro show they run local coding agents with practical speeds.",
-        "body": [
-          "Models under 40 billion parameters have improved steadily, with Meta releasing Muse Glimmer 1.5 in December 2026 to set a new category record near earlier frontier models.",
-          "Benchmarks show these small models perform close to the best systems on programming tasks and technical reasoning, while lagging significantly behind on offline factual recall.",
-          "Running tasks on an M5 Pro MacBook Pro with models like Inkling 2 Mini and Qwen4 achieved usable generation speeds and context windows using optimized local inference engines."
-        ],
-        "section": "AI",
-        "source": "Epoch AI",
-        "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
-        "publishedAt": "2026-12-22T00:00:00.000Z",
-        "score": 9,
-        "picture": {
-          "path": "art/monuments-lichen-1"
-        },
-        "more": [
-          {
-            "path": "pictures/cf53333a6b",
-            "source": "https://epoch.ai/assets/images/data-insights/laptop-open-models-eci-gap/laptop-open-models-eci-gap.png"
-          },
-          {
-            "path": "pictures/cf53333a6b-b",
-            "source": "https://epoch.ai/assets/images/data-insights/consumer-gpu-model-gap/consumer-gpu-model-gap-gpqa-diamond.png"
-          }
-        ]
-      },
-      {
-        "id": "09d9b9dec2",
-        "title": "Amp adds a new Files pane to review code changes by folder",
-        "summary": "Amp's updated interface organizes modified files in a hierarchical tree, sortable by importance, so you can dive into raw text without scrolling through endless diffs.",
-        "body": [
-          "The Files pane lets developers jump to any file using keyboard shortcuts and edit working tree changes directly inside the diff view.",
-          "It supports the language server protocol, which enables hover tooltips, go-to-definition lookups, and symbol tree navigation across desktop and mobile clients.",
-          "You can also highlight any section of code and ask Amp to explain the logic when a specific hunk proves confusing."
-        ],
-        "section": "Engineering",
-        "source": "Amp",
-        "url": "https://ampcode.com/news/one-file-at-a-time",
-        "publishedAt": "2026-12-28T00:00:00.000Z",
-        "score": 8,
-        "picture": {
-          "path": "art/flutes-mineral-1"
-        },
-        "more": [
-          {
-            "path": "pictures/09d9b9dec2",
-            "source": "https://static.ampcode.com/news/ah-files-symbols-desktop.avif?v=2"
-          }
-        ],
-        "front": false
-      },
-      {
-        "id": "1db8a12f3f",
-        "title": "Armin Ronacher on crossing the event horizon of agentic coding",
-        "summary": "After spending the year building entire languages and operating systems with AI agents, Ronacher argues that software engineering has permanently moved past human-readable source code.",
-        "body": [
-          "Developers are increasingly moving away from local machines toward cloud environments and languages generated specifically for agent consumption rather than human review.",
-          "Projects can now be cloned and rewritten from scratch in days, rendering traditional metrics of human creative effort obsolete as software abundance takes over.",
-          "While this shift raises urgent moral questions and risks alienating open-source communities, Ronacher believes engineers must engage with the changes rather than opt out."
-        ],
-        "section": "Engineering",
-        "also": "AI",
-        "source": "Armin Ronacher",
-        "who": "Software developer who made Flask and founded Earendil.",
-        "url": "https://lucumr.pocoo.org/2026/12/27/endings-and-beginnings/",
-        "publishedAt": "2026-12-27T00:00:00.000Z",
-        "score": 8,
-        "picture": {
-          "path": "art/orbits-rust-1"
-        },
-        "more": [
-          {
-            "path": "pictures/1db8a12f3f",
-            "source": "https://lucumr.pocoo.org/social/2026-12-27-endings-and-beginnings-social.png"
-          }
-        ],
-        "front": false
-      },
-      {
-        "id": "02c38fd544",
-        "title": "Nvidia AI chips use 6 to 9% of world EUV capacity",
-        "summary": "Epoch AI estimates that Nvidia’s hardware consumed 6 to 9 percent of global extreme ultraviolet lithography capacity in 2026. High-bandwidth memory drove over half the increase because newer chips require more memory layers.",
-        "body": [
-          "Luukas Heydemann modeled chip sales and manufacturing data to measure wafer exposures across scanner fleets from ASML. Overall exposures for Nvidia processors grew from under one million in 2023 to nearly thirteen million in 2026, outstripping the growth of world scanner capacity.",
-          "Memory components explain most of the shift. While earlier H100 memory used almost no EUV layers, high-bandwidth memory on newer models like the B200 and Rubin requires four to seven layers. Micron avoids EUV by using deep ultraviolet lithography instead, which reduces a B300 chip's total EUV exposures by more than two-thirds when selected over Samsung."
-        ],
-        "section": "AI",
-        "source": "Epoch AI",
-        "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
-        "publishedAt": "2026-12-22T00:00:00.000Z",
-        "score": 8,
-        "picture": {
-          "path": "art/monuments-night-2"
-        },
-        "more": [],
-        "front": false
-      }
-    ],
-    "shelf": "0ffa2d8e08",
-    "past": 5
-  }
+  "past": 6
 }

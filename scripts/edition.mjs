@@ -6,7 +6,7 @@
 import { appendFile, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { readAll } from './feeds.mjs';
 import { SOURCES } from './sources.mjs';
-import { pool } from './lib.mjs';
+import { idOf, pool } from './lib.mjs';
 import { crop, keepShot, load, picturesOf, prune, readStory, store } from './pictures.mjs';
 import { isArt } from './art.mjs';
 import { compose } from './page.mjs';
@@ -14,6 +14,9 @@ import { asked as questions, edit } from './curate.mjs';
 import { fromShelf, suggest } from './shelf.mjs';
 import { nextAfter, slotOf } from './when.mjs';
 
+/** Designers write about all kinds of things. What says it's about designing is read first. */
+const CRAFT = /\b(design\w*|redesign\w*|rebrand\w*|brand\w*|interfaces?|UI|UX|craft\w*|typefaces?|typography|fonts?|logos?|icons?|identity|animations?|motion|prototyp\w+|pixels?|visual|colou?rs?|layouts?|taste|details?|gestures?|figma)\b/i;
+const ROOM = { Design: 46, AI: 20, Engineering: 14 }; // places on the shortlist
 const PAST = 36; // earlier editions that can still be read, about four months of them
 
 const args = process.argv.slice(2);
@@ -33,7 +36,9 @@ const POOL = '.work/pool.json';
 async function collect() {
   const report = await readAll(now), kept = await json(POOL, { items: [], read: {} });
   for (const s of report) if (!s.ok) console.warn(`  ${s.name}: ${s.error}`);
-  const items = new Map(kept.items.filter((i) => now - new Date(i.publishedAt) < i.days * 864e5).map((i) => [`${i.from}${i.id}`, { ...i, publishedAt: new Date(i.publishedAt) }]));
+  // What came from a source that's off the list goes with it, and the rest follows the list as it is today.
+  const listed = kept.items.flatMap((i) => { const s = SOURCES.find((x) => x.name === i.from && !x.video === !i.video); return s ? [{ ...i, section: s.section, weight: s.weight, days: s.days, top: s.top, never: s.never }] : []; });
+  const items = new Map(listed.filter((i) => now - new Date(i.publishedAt) < i.days * 864e5).map((i) => [`${i.from}${i.id}`, { ...i, publishedAt: new Date(i.publishedAt) }]));
   const before = items.size;
   for (const i of report.flatMap((s) => s.items)) items.set(`${i.from}${i.id}`, i);
   await writeFile(POOL, JSON.stringify({ ...kept, at: now.toISOString(), items: [...items.values()] }));
@@ -41,11 +46,15 @@ async function collect() {
   return [...items.values()];
 }
 
+/** Stories somebody took out of an edition by hand. Making it again doesn't bring them back. */
+const takenOff = (h, edition) => [...new Set([...(h?.off ?? []), ...(h?.ids ?? []).filter((id) => !edition.items.some((i) => i.id === id))])];
+
 async function shortlist() {
   const all = await collect();
   const history = await json('data/history.json', []);
-  const redoing = args.includes('--redo') ? (await json('public/edition.json', null))?.number : null; // an edition made again may keep its own stories
-  const printed = new Set(history.filter((h) => h.number !== redoing).flatMap((h) => h.ids));
+  const current = args.includes('--redo') ? await json('public/edition.json', null) : null, redoing = current?.number; // an edition made again may keep its own stories
+  const shelf = await json('public/shelf.json', []); // an essay on the shelf is already in Dispatch
+  const printed = new Set([...history.flatMap((h) => h.number === redoing ? takenOff(h, current) : [...h.ids, ...(h.off ?? [])]), ...shelf.map((e) => idOf(e.url))]);
 
   const byKey = new Map();
   for (const it of all) {
@@ -56,14 +65,14 @@ async function shortlist() {
   const titles = new Set(), scored = [...byKey.values()].filter((i) => !printed.has(i.id) && !titles.has(i.from + i.title) && titles.add(i.from + i.title)).map((i) => {
     // Old means old for its source: a two-week-old essay is fresher than a two-day-old changelog.
     const age = (now - i.publishedAt) / 864e5 / i.days;
-    return { ...i, rank: i.weight + (i.also ?? 0) * 2 + Math.min(3, Math.log10((i.points ?? 0) / 40 + 1) * 2.5) - age * 2 };
+    return { ...i, rank: i.weight + (i.top ? 3 : 0) + (i.section === 'Design' ? (CRAFT.test(i.title) ? 4 : CRAFT.test(i.excerpt) ? 2 : 0) : 0) + (i.also ?? 0) * 2 + Math.min(3, Math.log10((i.points ?? 0) / 40 + 1) * 2.5) - age * 2 };
   }).sort((a, b) => b.rank - a.rank);
   // Every source and every section gets a fair number of places on the shortlist.
   const perSource = {}, perSection = {};
   // The best from each source goes first, so a busy one never crowds out someone who writes once a month.
   const met = new Set(), best = scored.filter((i) => !met.has(i.from) && met.add(i.from));
   const picked = [...best, ...scored.filter((i) => !best.includes(i))].filter((i) => {
-    if ((perSource[i.from] ?? 0) >= 3 || (perSection[i.section] ?? 0) >= 34) return false;
+    if ((perSource[i.from] ?? 0) >= (i.top && i.section === 'Design' ? 4 : 3) || (perSection[i.section] ?? 0) >= ROOM[i.section]) return false;
     perSource[i.from] = (perSource[i.from] ?? 0) + 1;
     perSection[i.section] = (perSection[i.section] ?? 0) + 1;
     return true;
@@ -152,7 +161,7 @@ const stories = await Promise.all(choice.items.filter((i) => byId.has(i.id)).map
   const printed = (await Promise.all(own.map((p, n) => print(p, n ? `${c.id}-${'bc'[n - 1]}` : c.id).then((at) => ({ at, p }), () => null)))).filter(Boolean);
   // Only a picture that can stand on the page goes there. The others are inside the story.
   const main = printed.find(({ p }) => typeof p === 'string' || p.cover), picture = main?.at ?? null, more = printed.filter((x) => x !== main).map((x) => x.at).slice(0, 2);
-  return { id: c.id, title: i.title, summary: i.summary, body: i.body, section: i.section, ...(i.also && i.also !== i.section && { also: i.also }), source: i.source ?? c.source, ...(whoIs(c) && { who: whoIs(c) }), ...(c.video && { video: true, ...(i.minutes && { minutes: i.minutes }) }), url: c.url, publishedAt: i.publishedAt ?? c.publishedAt, score: i.score, picture, more, kind: i.kind, appeal: i.appeal, technical: i.technical, ...(main?.p.look && { look: main.p.look }) };
+  return { id: c.id, title: i.title, summary: i.summary, body: i.body, section: i.section, ...(i.also && i.also !== i.section && { also: i.also }), source: i.source ?? c.source, ...(whoIs(c) && { who: whoIs(c) }), ...(c.video && { video: true, ...(i.minutes && { minutes: i.minutes }) }), ...(c.top && { top: true }), url: c.url, publishedAt: i.publishedAt ?? c.publishedAt, score: i.score, picture, more, kind: i.kind, appeal: i.appeal, technical: i.technical, ...(main?.p.look && { look: main.p.look }) };
 }));
 
 const history = await json('data/history.json', []);
@@ -165,7 +174,8 @@ const past = await json('public/past.json', []);
 if (previous && !redo) past.unshift({ number: previous.number, publishedAt: previous.publishedAt, items: previous.items.map(({ more, ...s }) => ({ ...s, picture: null })) });
 past.splice(PAST);
 // On a schedule it opens on Tuesday or Friday morning, or at once when it's late. Until then readers see the one before it.
-const slot = slotOf(now), opens = process.env.SCHEDULED === 'true' && slot > now ? slot : now;
+const slot = slotOf(now), again = redo && previous && previous.publishedAt >= slot.toISOString(); // the same edition made again keeps its date
+const opens = again ? new Date(previous.publishedAt) : process.env.SCHEDULED === 'true' && slot > now ? slot : now;
 const { before, ...current } = previous ?? {};
 const edition = {
   number: redo ? previous.number : (previous?.number ?? 0) + 1,
@@ -183,8 +193,9 @@ const edition = {
 await writeFile('public/edition.json', `${JSON.stringify(edition, null, 2)}\n`);
 if (past.length) await writeFile('public/past.json', `${JSON.stringify(past)}\n`);
 await mkdir('data', { recursive: true });
-const rest = history.filter((h) => h.number !== edition.number && now - new Date(h.at) < 120 * 864e5); // longer than any source reaches back, so nothing runs twice
-await writeFile('data/history.json', `${JSON.stringify([...rest, { number: edition.number, at: edition.publishedAt, ids: items.map((i) => i.id), shelf: edition.shelf, art: items.map((i) => i.picture).filter(isArt).map((p) => p.path.slice(4)) }])}\n`);
+const off = redo ? takenOff(history.find((h) => h.number === previous.number), previous) : [];
+const rest = history.filter((h) => h.number !== edition.number && now - new Date(h.at) < 400 * 864e5); // longer than any source reaches back, so nothing runs twice
+await writeFile('data/history.json', `${JSON.stringify([...rest, { number: edition.number, at: edition.publishedAt, ids: items.map((i) => i.id), ...(off.length && { off }), shelf: edition.shelf, art: items.map((i) => i.picture).filter(isArt).map((p) => p.path.slice(4)) }])}\n`);
 await prune([...items, ...(edition.before?.items ?? [])]);
 const asked = await suggest(choice.items.filter((i) => i.keep && byId.get(i.id)?.person).map((i) => { const c = byId.get(i.id); return { id: c.id, group: i.group, title: c.title, author: c.source, year: new Date(c.publishedAt).getFullYear(), url: c.url, summary: i.summary }; }));
 for (const e of asked) console.log(`  Suggested for the shelf: ${e.title}, ${e.author}`);

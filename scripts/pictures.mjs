@@ -37,7 +37,10 @@ async function readPage(pageUrl) {
   const words = (part) => plain(part.replace(/<(nav|header|footer|aside|form|button)[\s\S]*?<\/\1>/gi, ' '));
   const at = Math.max(0, html.search(/<(article|main)[\s>]/i)), h1 = html.search(/<h1[\s>]/i);
   const above = h1 >= 0 && at > h1 ? html.slice(h1, at) : '';
-  const body = words(above).length > words(html.slice(at)).length ? above : html.slice(at);
+  const whole = words(above).length > words(html.slice(at)).length ? above : html.slice(at);
+  // What's under "Related articles" belongs to other stories, and so do its pictures.
+  const end = whole.search(/<h[2-5][^>]*>(\s|<[^>]+>)*(related|more (from|articles|stories|posts|reading)|read (next|more)|keep reading|you (may|might) also|up next|latest (posts|articles|stories))/i);
+  const body = end > 0 && words(whole.slice(0, end)).length > 600 ? whole.slice(0, end) : whole;
   for (const [tag] of body.matchAll(/<img\s[^>]*>/gi)) {
     const at = (n) => tag.match(new RegExp(`\\s${n}=(["'])(.*?)\\1`, 'i'))?.[2];
     if (/^\d+(px)?$/.test(at('width') ?? '') && parseInt(at('width')) < 400) continue;

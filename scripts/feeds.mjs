@@ -24,6 +24,7 @@ function parseFeed(body) {
       ...(full.length > 1200 && { content: full.slice(0, 12_000) }),
       feedPictures,
       title: plain(text(e.title)),
+      topics: list(e.category).map((t) => plain(text(t) || t?.['@term'] || '')),
       url: decode(link).trim(),
       excerpt: e['media:group'] ? decode(text(e['media:group']['media:description'])).trim().slice(0, 4000) : plain(text(e.description) || text(e.summary) || text(e['content:encoded']) || text(e.content)).slice(0, 700),
       publishedAt: new Date(text(e.pubDate) || text(e.published) || text(e.updated) || text(e['dc:date'])),
@@ -74,8 +75,8 @@ export async function readAll(now = new Date()) {
       const all = s.index ? await readIndex(s) : parseFeed(await get(s.video ? `https://www.youtube.com/feeds/videos.xml?channel_id=${s.video}` : s.url));
       const since = now - s.days * 864e5;
       const found = all
-        .filter((i) => i.title && /^https?:/.test(i.url) && !LINKED.test(i.title) && !NEVER.test(i.title) && !s.skip?.test(i.title) && (!s.only || s.only.test(i.title)) && !CLIP.test(i.url + i.title) && (s.index || !s.under || i.url.startsWith(s.under)) && +i.publishedAt > since && +i.publishedAt <= +now + 36e5);
-      const items = found.map((i) => ({ ...i, id: idOf(i.url), key: canonical(i.url), source: s.name, ...(s.person && { person: true }), ...(s.video && { video: true, feedPictures: [] }), from: s.name, section: s.section, weight: s.weight, days: s.days, ...(s.least && { least: s.least }) }));
+        .filter((i) => i.title && /^https?:/.test(i.url) && !LINKED.test(i.title) && !NEVER.test(i.title) && !s.skip?.test(i.title) && (!s.only || s.only.test(i.title)) && (!s.topic || i.topics?.some((t) => s.topic.test(t))) && !CLIP.test(i.url + i.title) && (s.index || !s.under || i.url.startsWith(s.under)) && +i.publishedAt > since && +i.publishedAt <= +now + 36e5);
+      const items = found.map(({ topics, ...i }) => ({ ...i, id: idOf(i.url), key: canonical(i.url), source: s.name, ...(s.person && { person: true }), ...(s.top && { top: true }), ...(s.never && { never: s.never }), ...(s.video && { video: true, feedPictures: [] }), from: s.name, section: s.section, weight: s.weight, days: s.days, ...(s.least && { least: s.least }) }));
       return { name: s.name, ok: true, items };
     } catch (e) {
       return { name: s.name, ok: false, items: [], error: e.message };

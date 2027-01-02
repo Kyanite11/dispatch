@@ -10,15 +10,21 @@ import { GROUPS, onSubject, suggest } from './shelf.mjs';
 
 process.env.BUSY = '0'; // no waiting for a pretend Gemini
 /** Pretend Geminis, by the key they are asked with. Nothing in these checks ever reaches Google. */
+let strayed = false; // whether a picture of another story was asked for
 const gemini = {}, get = globalThis.fetch;
 globalThis.fetch = async (u, o) => {
   if (String(u).startsWith('https://www.youtube.com/watch')) return new Response('"lengthSeconds":"1860"');
   if (/ytimg\.com\/vi\/abcdefghijk/.test(u)) return new Response(await readFile('public/art/monuments-rust-1-1600.webp'));
   if (String(u) === 'https://picture.test/x') return new Response(picture);
+  if (String(u) === 'https://article.test/') return new Response(`<html><body><article><h1>A story</h1><p>${'Words about the story. '.repeat(60)}</p><img src="https://picture.test/x"><h3><span>Related articles</span></h3><img src="https://other.test/x"></article></body></html>`);
+  if (String(u) === 'https://other.test/x') { strayed = true; return new Response(picture); }
   if (!String(u).includes('generativelanguage')) return get(u, o);
   const { contents: [{ parts }], generationConfig: { responseJsonSchema: s } } = JSON.parse(o.body), task = parts[0].text;
   const ids = parts.map((p) => p.text?.match(/^=== Story (\S+) ===/)?.[1]).filter(Boolean);
-  const answer = gemini[o.headers['x-goog-api-key']]({ model: String(u).match(/models\/([^:]+)/)[1], step: s.properties.items ? 'pick' : s.properties.remove ? 'page' : 'write', task, ids });
+  const step = s.properties.items ? 'pick' : s.properties.remove ? 'page' : s.properties.stories?.items.properties.belongs ? 'desk' : 'write';
+  const answer = step === 'desk' && !gemini.desk?.[o.headers['x-goog-api-key']] ? { stories: [] } : (step === 'desk' ? gemini.desk : gemini)[o.headers['x-goog-api-key']]({ model: String(u).match(/models\/([^:]+)/)[1], step, task, ids, told: parts[1]?.text });
+  // Most checks aren't about design, so what they call design counts as design.
+  for (const x of [...(answer?.items ?? []), ...(step === 'write' ? answer?.stories ?? [] : [])]) x.design ??= 'how to design better';
   if (answer === 'closed') return new Response(JSON.stringify({ error: { message: 'This video is private' } }), { status: 403 });
   if (answer === 'slow down') return new Response(JSON.stringify({ error: { message: 'You exceeded your quota', details: [{ quotaId: 'GenerateContentInputTokensPerModelPerMinute' }, { retryDelay: '31s' }] } }), { status: 429 });
   if (answer === 'spent') return new Response(JSON.stringify({ error: { message: 'You exceeded your quota', details: [{ quotaId: 'GenerateRequestsPerDayPerProject', quotaValue: '20' }] } }), { status: 429 });
@@ -34,7 +40,7 @@ const hush = async (f) => { hushed++; console.log = console.warn = () => {}; try
 const loud = { log: console.log, warn: console.warn }; let hushed = 0;
 const { give, isArt, PIECES } = await import('./art.mjs');
 const { arrange, choose, compose, isDeep } = await import('./page.mjs');
-const { covers, edit, faults, gaps, mend, onTopic, SECTIONS, worth } = await import('./curate.mjs');
+const { covers, edit, faults, file, gaps, refile, mend, onTopic, SECTIONS, worth } = await import('./curate.mjs');
 const CHROME = process.env.CHROME ?? 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const edition = JSON.parse(await readFile('public/edition.json', 'utf8'));
 const shelf = JSON.parse(await readFile('public/shelf.json', 'utf8'));
@@ -218,7 +224,9 @@ const tests = {
     }
   },
   async 'every source is there for a reason, and nobody is listed twice'() {
-    const { SOURCES } = await import('./sources.mjs'); assert(SOURCES.length >= 90);
+    const { SOURCES } = await import('./sources.mjs'); assert(SOURCES.length >= 75);
+    assert.deepEqual(SOURCES.filter((s) => s.person && !s.top).map((s) => s.name), [], 'every person is a name everybody knows');
+    const top = SOURCES.filter((s) => s.top); assert(top.length > SOURCES.length * 0.6, 'mostly names everybody knows'); assert(SOURCES.filter((s) => s.section === 'Design' && s.top).length >= 30);
     const at = SOURCES.map((s) => s.video ?? s.url ?? s.feed ?? s.page).filter(Boolean); assert.equal(new Set(at).size, at.length);
     for (const s of SOURCES) { assert(SECTIONS.includes(s.section), s.name); assert(!s.who || s.who.length < 130, `a long line about ${s.name}`); assert(!s.video || /^UC[\w-]{22}$/.test(s.video), s.name); }
   },
@@ -258,12 +266,44 @@ const tests = {
       assert(front.length >= 7 && front.length <= 10, `${front.length} in front, ${what}`); assert(page.slice(front.length).every((x) => x.front === false));
       assert(front.slice(0, 6).filter((x) => x.section === 'Design').length >= Math.min(4, d), `design first, ${what}`);
       if (front.length > 7) assert(front.every((x) => !list.find((y) => y.id === x.id).technical), `nothing technical, ${what}`);
-      if (front.some((x) => x.section === 'Design' && !isArt(x.picture))) assert(!isArt(front[0].picture), `an article's picture leads, ${what}`);
+      assert.equal(front[0].section, 'Design', `design leads, ${what}`);
     }
     for (const title of ['METR tests a new benchmark', 'Nvidia chips need nine percent of EUV capacity', 'A proof in quantum topology', 'David Jordan on building a golden library of mathematics in Lean', 'Open models small enough to run on a laptop']) for (const kind of ['person', 'big news']) assert(isDeep(s(1, 'AI', { title, kind: /tests|chips/.test(title) ? 'person' : kind })), title);
     assert.equal(choose(Array.from({ length: 15 }, (_, i) => s(i, i < 8 ? 'Design' : i < 12 ? 'AI' : 'Engineering', { appeal: i < 8 ? 5 : 9 }))).front.filter((x) => x.section !== 'Design').length, 3, 'at most three of the ten are about AI or engineering');
     assert(!isDeep(s(1, 'AI', { title: 'OpenAI releases a new API model', kind: 'big news', technical: true }))); assert(!isDeep(s(1, 'Design', { title: 'A typeface for the Figma API' })));
     assert.equal(arrange(choose([s(1, 'AI'), s(2, 'Design')]).front).length, 2);
+  },
+  async 'the best story leads, and a weak one with a photo never does'() {
+    const s = (i, more) => ({ id: `d${i}x`, title: `Story ${i}`, section: 'Design', source: `S${i}`, score: 8, appeal: 8, top: true, picture: null, more: [], ...more });
+    const photo = (i) => ({ picture: { path: `pictures/d${i}x`, source: 'x' }, look: { tone: [90, 90, 90], across: 2000, kind: 'product', score: 10 } });
+    // January 1, 2027: the two weakest stories had the only photos, and were first and third.
+    const page = await compose([s(1, { score: 9, appeal: 9 }), s(2), s(3), s(4), s(5), s(6, { score: 7, appeal: 7, top: false, ...photo(6) }), s(7, { score: 7, appeal: 7, top: false, ...photo(7) }), s(8, { section: 'AI', score: 10, appeal: 10 })]);
+    for (const x of page.slice(0, 3)) assert(!['d6x', 'd7x'].includes(x.id), `${x.id} is too high`);
+    assert.equal(page[0].id, 'd1x'); assert(page.every((x) => !('top' in x)));
+    assert.equal((await compose([s(1), s(2, photo(2)), s(3)]))[0].id, 'd2x', 'between equals the one with a photo leads');
+  },
+  async 'pictures of related articles are never used'() {
+    const { readStory } = await import('./pictures.mjs');
+    assert.deepEqual((await readStory({ url: 'https://article.test/' })).pictures.map((p) => p.src), ['https://picture.test/x']);
+    assert(!strayed);
+  },
+  async 'only stories about designing something are called design'() {
+    const at = (o, never) => file({ about: 'design', design: 'not about design', section: 'Design', also: 'none', ...o }, never);
+    assert.equal(at({}), null, 'the history of a keyboard'); assert.equal(at({ about: 'something else', design: 'how to design better' }), null);
+    assert.deepEqual(at({ about: 'software engineering' }), { section: 'Engineering' }); assert.deepEqual(at({ about: 'AI', section: 'AI', also: 'Design' }), { section: 'AI' });
+    assert.deepEqual(at({ about: 'AI', design: 'a tool for designing', also: 'AI' }, 'Design'), { section: 'AI' }, 'a source that is never design');
+    assert.deepEqual(at({ design: 'how something was designed', also: 'AI' }), { section: 'Design', also: 'AI' });
+    const filed = { section: 'Design', also: 'Engineering' };
+    assert.deepEqual(refile(filed, { design: false, belongs: 'Engineering' }), { section: 'Engineering' }); assert.equal(refile(filed, { design: false, belongs: 'nowhere' }), null);
+    assert.equal(refile(filed, { design: true, belongs: 'Design' }), filed); assert.equal(refile(filed, undefined), filed); assert.equal(refile({ section: 'Design' }, { design: false, belongs: 'Design' }), null);
+    assert.deepEqual(refile({ section: 'AI' }, { design: true, belongs: 'Design' }), { section: 'AI' }, 'never puts one into Design');
+    // All the way through, with an editor that calls everything design.
+    const candidates = Array.from({ length: 16 }, (_, i) => ({ id: `x${i}`, source: `Any ${i}`, top: i < 14, section: 'Design', title: `Story ${i}`, excerpt: 'What it says', publishedAt: '2026-12-23', person: true, ...(i === 5 && { never: 'Design' }) }));
+    gemini.loose = ({ step, ids }) => step === 'pick' ? { items: candidates.map((c, i) => ({ id: c.id, about: i === 2 ? 'design' : 'software engineering', design: i === 2 || i === 3 ? 'not about design' : 'how to design better', kind: 'person', why: 'It is good.', section: i > 9 ? 'AI' : 'Design', also: 'none', score: 8 })) } : step === 'page' ? { remove: [] } : { stories: ids.map((id) => ({ ...pretendStory(id), about: 'software engineering', design: id === 'x4' ? 'not about design' : 'how to design better' })) };
+    gemini.desk = { loose: ({ told }) => ({ stories: JSON.parse(told).map(({ id }) => ({ id, why: 'Because.', design: !['x6', 'x7'].includes(id), belongs: id === 'x6' ? 'Engineering' : id === 'x7' ? 'nowhere' : 'Design' })) }) };
+    const made = await hush(() => edit(candidates, 'loose', pretendPage)), by = new Map(made.items.map((i) => [i.id, i.section]));
+    assert(!by.has('x2') && !by.has('x7'), 'about nothing we print'); for (const id of ['x3', 'x4', 'x5', 'x6']) assert.equal(by.get(id), 'Engineering', id);
+    assert.equal(by.get('x0'), 'Design'); assert(!by.has('x14'), 'an 8 from somebody nobody knows');
   },
   async 'a story never shows the same picture twice'() {
     const { once, small } = await import('./pictures.mjs');

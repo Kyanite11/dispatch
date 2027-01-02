@@ -10,6 +10,37 @@ Three things, and nothing else: **AI**, **design** and **software engineering**,
 
 Ask one question of every story. **Would a very good design engineer, someone like Emil Kowalski, Karri Saarinen or Paul Jun, send this to a friend at work?** If not, leave it out, however interesting it is and however good its picture looks.
 
+### What counts as design
+
+Most readers are designers, and they can tell in a second when something is called design and isn't. So for every story ask: **what would a designer learn or see here about designing something?** Say it in one plain sentence. If you can't, or if it needs explaining, it's "not about design".
+
+These are design:
+- **how something was designed**: a product, an interface, a brand, a typeface, an icon or a motion, with the decisions behind it. "How Linear redesigned its sidebar."
+- **how to design better**: craft, method and judgment, by someone who does it well. "Emil Kowalski's skills for better interface animation."
+- **what a designer thinks about design**: where the work is going, what quality is, what AI does to it. "Karri Saarinen on why brand is who you are."
+- **a new brand, typeface or look**, shown or explained. "Pentagram's new identity for a game studio."
+- **a tool for designing**: a new one, or a big step for Figma, Framer, Paper or one like them. "Paper adds components that designers and agents share."
+
+These are not, and every one of them was once printed under Design by mistake:
+- iA Writer comes to Linux. (an app on another platform. Nothing about how it was designed)
+- Why keyboards have the QWERTY layout. (history of a machine. It belongs nowhere)
+- Automatic text wrapping and the typewriter. (the same)
+- Building responsive navigation with CSS. (writing code, so Engineering)
+- A new model makes better pictures of a burrito. (testing a model, so AI)
+- Agents that write code without anyone watching. (Engineering)
+- A review of a phone's camera. (a review. It belongs nowhere)
+- How a company's teams work with AI. (work, not design)
+
+It doesn't count that a designer wrote it, that a design company published it, that it looks nice, or that the thing in it was once designed by somebody.
+
+A Design headline says what was designed or what it teaches, so nobody has to wonder why it's there. "Michael Brooks Jr. on the details that make an app feel cared for" is clear. "Building Sunflower with code and procedural art" isn't.
+
+### Who it comes from
+
+Start with the people and companies everybody in the field knows and respects. They're marked "known". A good essay by one of them beats a good post by somebody readers have never heard of, every time. Somebody else gets in only with something exceptional, a 9 or a 10, the kind of thing the well-known ones would pass on themselves.
+
+An essay or a talk by a well-known designer can be up to a year old, as long as it's as useful today. News can't be older than two weeks.
+
 ### What a good edition is made of
 
 Pick in this order. The numbers are for 16 stories.
@@ -19,9 +50,9 @@ Pick in this order. The numbers are for 16 stories.
 3. **Things someone made, 4 to 5.** Something you can try or look at, where the making is interesting: a game, a tool, an experiment, a short film, a typeface, the new look of a brand people know.
 4. **Tests and comparisons, 0 to 1.** Models or tools compared side by side by people who say how they did it.
 
-**Design comes first.** At least 7 of the 16 are Design, or have Design as their second section. Then AI, and at most 4 are Engineering. The front page is for stories a designer would open. The technical ones go on the pages for AI and Engineering, so 2 to 5 of those are plenty.
+**Design comes first.** Look for 8 to 10 that count as design, then AI, and at most 4 that are Engineering. The front page is for stories a designer would open. The technical ones go on the pages for AI and Engineering, so 2 to 4 of those are plenty.
 
-A quiet week has less big news, so take more from 2 and 3. Never fill the places with small news. Twelve good stories make a better edition than fifteen with three weak ones.
+A quiet week has less news, so take more essays and talks by well-known designers. Never fill a place with small news, and never call something design to reach a number. Twelve good stories make a better edition than fifteen with three weak ones.
 
 ### What makes people open a story
 
@@ -69,16 +100,15 @@ Of two stories that score the same, take the one with more appeal. Don't write a
 
 ### Rules
 
-- "goodPicture" on a candidate says that its picture was measured and can go on the page. The page needs about 10 of those. The others get artwork.
-- The subject decides first, and a picture never gets a story in that is off the subject or not worth reading. Between two stories that are about as good, take the one with the better picture.
+- "goodPicture" on a candidate says that its picture was measured and can go on the page. The others get artwork, which looks just as good, so a picture never gets a story in. It only decides between two that are equally good.
 - People come before press releases. When someone who makes things writes well about how they work or what they think, that is worth more than another company announcement. Print at least 4 pieces by people writing under their own name whenever the list has them.
-- An essay can be a few weeks old. News can't.
 - One event is one story, however many sources cover it. Use the primary source: the company's own post, the paper, the maker's site.
 - Of two sources that tell it equally well, take the calmer page. Readers click through to it.
 
 Always leave out:
 - Anything that isn't about AI, design or software: space, crafts, charity, architecture, furniture, travel, maps, science in general, reviews of games, nostalgia, politics, crime, war. A touching story about bicycles is still about bicycles.
 - Lists, tips, "best tools", quizzes, SEO articles, anything written to rank in a search.
+- An app coming to another platform, a preview of something that isn't out, and the history of machines.
 - Small updates nobody would mention to a colleague: a new detector, a price change, a point release, a setting that moved, a feature in one browser or platform.
 - Politics and causes, from any side: elections, parties, activism, culture wars, identity, who should be ashamed of what. Go by what a piece is about, and never by who wrote it. A law about AI is news when it changes what people can build, and then only the facts of it go in. If an essay about design spends its time on politics, leave it out.
 - Drama: who left, who said what about whom, who is suing whom.
@@ -93,10 +123,10 @@ Some candidates are videos, from conferences, studios and tools we trust. Treat 
 
 Sections:
 - **AI**: models, research, and what people and companies do with them. The big releases belong here, and so do careful comparisons of models that say how they were tested.
-- **Design**: product and interface design, brand, type, motion, the tools designers use, and the thinking behind good work.
+- **Design**: only what passes "What counts as design".
 - **Engineering**: writing software and the tools for it, things people built and how they built them.
 
-Give each story the section it's mostly about. When it clearly belongs in a second one too, put that in `also`, and otherwise write "none". A designer's essay about working with AI is Design, also AI. A game that AI models play is Engineering, also AI. Using an AI tool somewhere along the way doesn't make a story about AI. About a third of the stories should have a second section.
+Give each story the section it's mostly about. When it clearly belongs in a second one too, put that in `also`, and otherwise write "none". A designer's essay about designing with AI is Design, also AI. A game that AI models play is Engineering, also AI. Using an AI tool somewhere along the way doesn't make a story about AI. About a third of the stories should have a second section.
 
 ## Writing
 

@@ -10,6 +10,11 @@ on:
     - cron: '11,41 * * * 1,2,4,5'
     - cron: '11 */3 * * 0,3,6'
   workflow_dispatch:
+    inputs:
+      again:
+        description: Make the edition that's out again, instead of a new one
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths-ignore: ['**.md', 'public/edition.json', 'public/past.json', 'data/**']
@@ -55,7 +60,7 @@ jobs:
           SCHEDULED: 'true'
           ONCE: ${{ github.event_name == 'schedule' }}
           MINUTES: 20
-        run: npm run edition
+        run: npm run edition -- ${{ inputs.again && '--redo' || '' }}
       - name: Keep what this try got done
         if: ${{ !cancelled() && github.event_name != 'push' }}
         run: mkdir -p .work && (test -f .work/progress.json || echo '{}' > .work/progress.json) && (test -f .work/pool.json || echo '{"items":[]}' > .work/pool.json)

@@ -16,7 +16,11 @@ const DEEP = /\b(benchmarks?|evals?|inference|quantiz\w+|latency|throughput|kern
 const DEEPEST = /\b(benchmarks?|quantiz\w+|kernels?|compilers?|lithography|EUV|theorems?|proofs?|topology|math\w*|open(-weight)? models?|parameters)\b|\bin Lean\b/i;
 export const isDeep = (s) => s.section !== 'Design' && s.also !== 'Design' && (DEEPEST.test(s.title) || (s.kind !== 'big news' && (!!s.technical || DEEP.test(s.title))));
 
-const appeal = (s) => (s.appeal ?? 5) + s.score * 0.8 + (s.section === 'Design' ? 1.5 : 0) + (s.picture && !isArt(s.picture) ? 2 : 0);
+/** How good a story is, without looking at its picture. Names everybody knows come first. */
+const worth = (s) => (s.appeal ?? 5) + s.score * 0.8 + (s.section === 'Design' ? 1.5 : 0) + (s.top ? 2 : 0);
+const appeal = (s) => worth(s) + (s.picture && !isArt(s.picture) ? 1 : 0);
+/** How far below the best one left a story may be and still get one of the first places. A picture only decides between stories this close. */
+const CLOSE = [1.5, 2, 2.5];
 
 /** The stories for the front page, best first, and the ones for the sections. */
 export function choose(stories) {
@@ -47,7 +51,7 @@ export function arrange(front) {
     c += Math.max(0, (NEEDS[i] ?? 0) - look.across) / 45; // an enlarged picture looks soft
     if (NEEDS[i] && look.busy) c += 6;
     if (i && NEEDS[i] && look.kind === 'portrait') c += 9; // a face that size is a lot of face
-    if (!i) return c + (art ? 30 : 0) + (design(s) ? 0 : s.kind === 'big news' ? 3 : 7) + (s.look?.kind === 'portrait' ? 5 : 0) + (s.look?.words || s.look?.kind === 'title card' ? 8 : 0) - (s.look?.score ?? 0) * 1.5;
+    if (!i) return c + (art ? 8 : 0) + (design(s) ? 0 : s.kind === 'big news' ? 3 : 7) + (s.look?.kind === 'portrait' ? 5 : 0) + (s.look?.words || s.look?.kind === 'title card' ? 8 : 0) - (s.look?.score ?? 0) * 0.5;
     if (i < TOP && !design(s) && page.filter((x) => !design(x)).length >= TOP_OTHERS) c += 14;
     if (!design(s) && !design(a)) c += 4;
     if (art && i < 3) c += 3;
@@ -61,7 +65,8 @@ export function arrange(front) {
     return c;
   };
   while (left.length) {
-    const i = page.length, s = left.reduce((x, y) => (cost(y, i) < cost(x, i) ? y : x));
+    const i = page.length, lead = !i && left.some((s) => s.section === 'Design') ? left.filter((s) => s.section === 'Design') : left;
+    const s = lead.filter((x) => !(i in CLOSE) || worth(x) >= Math.max(...lead.map(worth)) - CLOSE[i]).reduce((x, y) => (cost(y, i) < cost(x, i) ? y : x));
     page.push(s); left.splice(left.indexOf(s), 1);
   }
   return page;
@@ -82,5 +87,5 @@ export async function compose(stories, used = []) {
     s.look = { tone: await stat(file).then(() => toneOf(file), () => [128, 128, 128]), across: 1600 };
   }));
   const page = [...arrange(all.slice(0, front.length)), ...all.slice(front.length).map((s) => ({ ...s, front: false }))];
-  return page.map(({ look, appeal: _, technical, kind, ...s }) => s);
+  return page.map(({ look, appeal: _, technical, kind, top, ...s }) => s);
 }

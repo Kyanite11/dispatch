@@ -2,6 +2,7 @@
 //   pick   reads the shortlist and chooses the stories
 //   write  gets four articles and their pictures, writes the stories and scores the pictures
 //   page   sees all the pictures that passed together, and takes weak ones out
+//   desk   reads the finished headlines and says which ones are filed in the wrong place
 // The page itself is put together by rules, in scripts/page.mjs.
 // Before it writes about a video, it goes through the video and takes notes, one question each.
 // Code checks every answer. A story that breaks the rules is sent back twice, then dropped.
@@ -15,7 +16,14 @@ import { crop, load, measure, stands } from './pictures.mjs';
 export const SECTIONS = ['AI', 'Design', 'Engineering'];
 // What an edition is made of, in the order of "What a good edition is made of" in the guide.
 const KINDS = ['big news', 'person', 'something made', 'comparison', 'small news'];
-export const LEAST = { person: 4, pictures: 10, design: 7 }; // by people writing under their own name, with a picture worth printing, and about design, when the shortlist has them
+export const LEAST = { person: 4, design: 8 }; // by people writing under their own name, and about design, when the shortlist has them
+// What a story has to be to count as design. The editor picks one for every story, twice: from the headline, and again after
+// reading the article. Code does the filing, so a story is never in Design because of who published it.
+const DESIGN = ['how something was designed', 'how to design better', 'what a designer thinks about design', 'a new brand, typeface or look', 'a tool for designing'];
+const NOT = 'not about design';
+export const isDesign = (kind) => DESIGN.includes(kind);
+const EXCEPTIONAL = 9; // what a story needs from somebody who isn't marked `top` in sources.mjs
+const ENOUGH = 12; // stories. Only with fewer than that does an 8 from somebody else get in
 const MOST = { Design: 10, AI: 6, Engineering: 4 };
 export const PASS = 7; // of 10, for a picture. Below that the story gets a piece of our own artwork, which is better than a weak one
 const VIDEOS = 3; // in one edition, at most
@@ -44,7 +52,7 @@ const made = {}, tried = {}, spent = new Set(); // answers and questions per mod
 export const asked = () => Object.entries(tried).map(([m, n]) => `${m} ${n} asked, ${made[m] ?? 0} answered`).join('; ') || 'none';
 let rounds = BUSY.length; // once the long wait was for nothing, the next stories wait less, so a run stays under 25 minutes
 /** One question with pictures, one JSON answer. When every model is busy it waits, and asks the best one first again. */
-async function ask(key, task, parts, schema, { spare = false, ms = 100_000, config = {}, give = false } = {}) {
+export async function ask(key, task, parts, schema, { spare = false, ms = 100_000, config = {}, give = false } = {}) {
   const body = JSON.stringify({
     systemInstruction: { parts: [{ text: GUIDE }] },
     contents: [{ role: 'user', parts: [{ text: task }, ...parts] }],
@@ -86,10 +94,22 @@ async function ask(key, task, parts, schema, { spare = false, ms = 100_000, conf
 }
 const image = (buf) => ({ inlineData: { mimeType: 'image/jpeg', data: buf.toString('base64') } });
 
+/**
+ * Where a story goes. Nothing is in Design unless it's about designing something, whatever the editor wrote under section.
+ * Null when it's about nothing we print.
+ */
+export function file({ about, design, section, also }, never) {
+  const can = isDesign(design) && never !== 'Design', home = { AI: 'AI', 'software engineering': 'Engineering' }[about];
+  if (!onTopic(about)) return null;
+  const first = section === 'Design' && !can ? home : section;
+  if (!first || (about === 'design' && !can)) return null;
+  return { section: first, ...(SECTIONS.includes(also) && also !== first && (also !== 'Design' || can) && { also }) };
+}
+
 /* ---------- Pick ---------- */
 
 export const forEditor = (c) => ({
-  id: c.id, source: c.source, section: c.section, title: c.title, excerpt: c.excerpt.slice(0, c.video ? 700 : 420),
+  id: c.id, source: c.source, ...(c.top ? { known: 'one of the most respected names in the field' } : { known: 'no' }), title: c.title, excerpt: c.excerpt.slice(0, c.video ? 700 : 420),
   published: c.publishedAt, ...(c.points && { points: c.points }), ...(c.person && { by: 'a person writing under their own name' }), ...(c.video && { video: c.minutes ? `${c.minutes} minutes` : true }), goodPicture: !!c.fit,
 });
 
@@ -97,13 +117,9 @@ export const forEditor = (c) => ({
 export function gaps(items, candidates) {
   const bad = [], people = candidates.filter((c) => c.person).length, chosen = items.filter((i) => candidates.find((c) => c.id === i.id)?.person).length;
   if (chosen < Math.min(LEAST.person, people)) bad.push(`Only ${chosen} are by people writing under their own name. Choose at least ${Math.min(LEAST.person, people)}.`);
-  if (items.length < Math.min(14, candidates.length)) bad.push(`Only ${items.length} can be used, because the others were off the subject, small news, unknown ids, or too many from one source or section, or too many videos. Choose 16.`);
-  const about = items.filter((i) => i.section === 'Design' || i.also === 'Design').length, could = candidates.filter((c) => c.section === 'Design').length;
-  if (about < Math.min(LEAST.design, could)) bad.push(`Only ${about} are about design. Most readers are designers, so choose at least ${Math.min(LEAST.design, could)}, and let the most technical ones go.`);
-  // The page is built around its pictures. This is only worth asking when there were plenty to choose from.
-  // Code has measured them by now, so it doesn't depend on the editor's eye.
-  const fit = candidates.filter((c) => c.fit).length, seen = items.filter((i) => candidates.find((c) => c.id === i.id)?.fit).length;
-  if (fit >= 20 && seen < LEAST.pictures) bad.push(`Only ${seen} have a good picture. Swap some without one for stories that are as good and have "goodPicture", until there are ${LEAST.pictures}.`);
+  if (items.length < Math.min(14, candidates.length)) bad.push(`Only ${items.length} can be used, because the others were off the subject, called design without being about design, by somebody who isn't well known and not exceptional, small news, unknown ids, or too many from one source or section, or too many videos. Choose 16.`);
+  const about = items.filter((i) => i.section === 'Design').length, could = candidates.filter((c) => c.section === 'Design' && c.top).length;
+  if (about < Math.min(LEAST.design, could)) bad.push(`Only ${about} are about design. Most readers are designers, so look again at the essays and talks by well-known designers, which can be up to a year old, and swap the most technical stories for those. Don't add one that isn't about designing something. A story with the wrong subject is worse than one fewer.`);
   // Something the whole field is talking about shouldn't be missing by accident.
   for (const c of candidates) if ((c.points ?? 0) >= 800 && !items.some((i) => i.id === c.id)) bad.push(`"${c.title}" (${c.id}) is being talked about everywhere. Add it unless it breaks a rule.`);
   return bad;
@@ -113,17 +129,19 @@ async function pick(candidates, key, spare) {
   const parts = [{ text: JSON.stringify(candidates.map(forEditor)) }];
   for (const c of candidates) if (c.thumb) parts.push({ text: `Picture for ${c.id}` }, image(c.thumb));
   const byId = new Map(candidates.map((c) => [c.id, c]));
-  const task = `Today is ${new Date().toISOString().slice(0, 10)}. Choose 16 stories for the next edition from these candidates, best first, following "What a good edition is made of". Choose for the subject and the quality of the thinking, never for the picture. "about" is what the story is really about. "why" is one plain sentence on why a reader would want it, before you score it. "points" on a candidate is how much people are talking about it. "appeal" is how much a designer flipping through would want to open it, from 1 to 10, as "What makes people open a story" describes. "technical" is true when it's mostly for people who build AI systems or write code for a living. "picture" is your score for its picture as "Pictures" describes, and 0 when it has none. When two stories are about equally good, take the one with the better picture, so that at least ${LEAST.pictures} of the 16 have "goodPicture", which was measured. Big news stays in whatever its picture is like.`;
-  const schema = obj({ items: list(obj({ id: S, about: { type: 'string', enum: ABOUT }, kind: { type: 'string', enum: KINDS }, why: S, section: { type: 'string', enum: SECTIONS }, also: { type: 'string', enum: [...SECTIONS, 'none'] }, score: N, appeal: N, technical: B, picture: N })) });
+  const task = `Today is ${new Date().toISOString().slice(0, 10)}. Choose 16 stories for the next edition from these candidates, best first, following "What a good edition is made of". Choose for the subject, the quality of the thinking and the person behind it, never for the picture. "about" is what the story is really about. "design" says what it teaches or shows about designing, as "What counts as design" describes, and it's "not about design" for most stories. "known" says whether its maker is one of the most respected names in the field. Take those first. Anybody else needs a 9 to get in. "why" is one plain sentence on why a reader would want it, before you score it. "points" on a candidate is how much people are talking about it. "appeal" is how much a designer flipping through would want to open it, from 1 to 10, as "What makes people open a story" describes. "technical" is true when it's mostly for people who build AI systems or write code for a living. "picture" is your score for its picture as "Pictures" describes, and 0 when it has none. Only when two stories are equally good, take the one with the better picture.`;
+  const schema = obj({ items: list(obj({ id: S, about: { type: 'string', enum: ABOUT }, design: { type: 'string', enum: [...DESIGN, NOT] }, kind: { type: 'string', enum: KINDS }, why: S, section: { type: 'string', enum: SECTIONS }, also: { type: 'string', enum: [...SECTIONS, 'none'] }, score: N, appeal: N, technical: B, picture: N })) });
   const usable = (items) => {
     const seen = new Set(), from = {}, of = {}; let videos = 0;
-    return items.filter((i) => {
+    const placed = items.map(({ also, ...i }) => { const at = file({ ...i, also }, byId.get(i.id)?.never); return at && { ...i, ...at, score: Math.min(10, i.score) }; }).filter(Boolean);
+    const known = (i) => byId.get(i.id)?.top, least = placed.filter((i) => known(i) && i.score >= BAR[0]).length >= ENOUGH ? EXCEPTIONAL : EXCEPTIONAL - 1;
+    return placed.sort((a, b) => !!known(b) - !!known(a)).filter((i) => {
       const c = byId.get(i.id);
-      if (!c || !onTopic(i.about) || i.kind === 'small news' || i.score < 6 || seen.has(i.id) || (from[c.source] ?? 0) >= 2 || (of[i.section] ?? 0) >= MOST[i.section] || (c.video && videos >= VIDEOS)) return false;
+      if (!c || (!c.top && i.score < least) || i.kind === 'small news' || i.score < 6 || seen.has(i.id) || (from[c.source] ?? 0) >= 2 || (of[i.section] ?? 0) >= MOST[i.section] || (c.video && videos >= VIDEOS)) return false;
       if (c.video) videos++;
       seen.add(i.id); from[c.source] = (from[c.source] ?? 0) + 1; of[i.section] = (of[i.section] ?? 0) + 1;
       return true;
-    }).map(({ also, ...i }) => ({ ...i, score: Math.min(10, i.score), ...(SECTIONS.includes(also) && also !== i.section && { also }) }));
+    });
   };
   let items = usable((await ask(key, task, parts, schema, { spare, ms: 200_000 })).items), bad = gaps(items, candidates);
   if (bad.length) {
@@ -134,7 +152,7 @@ async function pick(candidates, key, spare) {
   const strong = items.filter((i) => i.score >= BAR[0]);
   if (strong.length >= BAR[1]) items = strong;
   // The reasons go in the log, so a person can see how the editor thinks.
-  for (const i of items) console.log(`  ${String(i.score).padStart(2)}  ${String(i.appeal).padStart(2)}${i.technical ? ' technical' : ''}  ${i.kind.padEnd(14)} ${byId.get(i.id).title.slice(0, 70)}\n      ${i.why}`);
+  for (const i of items) console.log(`  ${String(i.score).padStart(2)}  ${String(i.appeal).padStart(2)}${i.technical ? ' technical' : ''}  ${i.section.padEnd(11)} ${i.kind.padEnd(14)} ${byId.get(i.id).title.slice(0, 70)}\n      ${i.why}`);
   return items;
 }
 
@@ -188,7 +206,7 @@ export function mend(s, source) {
   return bad.length ? null : out;
 }
 
-const STORY = obj({ id: S, about: { type: 'string', enum: ABOUT }, keep: B, group: { type: 'string', enum: GROUPS }, title: S, summary: S, body: list(S), pictures: list(obj({ number: N, kind: { type: 'string', enum: ['photo', 'illustration', 'render', 'product', 'title card', 'video thumbnail', 'portrait', 'screenshot', 'chart', 'logo', 'other'] }, words: { type: 'string', enum: ['none', 'whole', 'cut off'] }, zoomed: B, score: N })) });
+const STORY = obj({ id: S, about: { type: 'string', enum: ABOUT }, design: { type: 'string', enum: [...DESIGN, NOT] }, keep: B, group: { type: 'string', enum: GROUPS }, title: S, summary: S, body: list(S), pictures: list(obj({ number: N, kind: { type: 'string', enum: ['photo', 'illustration', 'render', 'product', 'title card', 'video thumbnail', 'portrait', 'screenshot', 'chart', 'logo', 'other'] }, words: { type: 'string', enum: ['none', 'whole', 'cut off'] }, zoomed: B, score: N })) });
 
 const CAREFUL = new Set(SOURCES.filter((s) => s.art || s.video).map((s) => s.name));
 /** What a picture counts for, out of 10. Nothing for the kinds that are never used, whatever the editor thought of it. */
@@ -252,16 +270,47 @@ async function write(todo, key) {
     if (mended) { console.log(`  Took a sentence out of "${s.title}": ${w.bad[0]}`); Object.assign(s, mended); w.bad = []; }
     if (w.bad.length) { console.warn(`  Dropped "${s.title}": ${w.bad[0]}`); continue; }
     // Asked again now that it has read the whole article. A headline can sound like design and not be.
-    if (!onTopic(s.about)) { console.warn(`  Dropped "${s.title}": not about AI, design or software`); continue; }
+    const at = file({ ...s, section: w.p.section, also: w.p.also }, c.never);
+    if (!at) { console.warn(`  Dropped "${s.title}": not about AI, design or software`); continue; }
+    if (at.section !== w.p.section) console.log(`  "${s.title}" isn't about design after all, so it goes under ${at.section}`);
     // The second check on pictures. The score decides in edit(), and whose picture it is counts for as much as the editor's eye.
     // It sometimes numbers the pictures of all the stories in one go, so with the right count the order decides.
     if (s.pictures.length === crops.length) s.pictures = s.pictures.sort((a, b) => a.number - b.number).map((p, i) => ({ ...p, number: i + 1 }));
     const pictures = s.pictures.map((p) => ({ ...p, cover: covers(p, w.seen[p.number - 1] ?? {}, c.from, c.video), score: worth(p, c.from, c.video) })).filter((p) => p.score >= PASS && page.pictures[p.number - 1])
       .sort((a, b) => b.cover - a.cover || b.score - a.score || w.seen[b.number - 1].across - w.seen[a.number - 1].across).map((p) => ({ src: page.pictures[p.number - 1].src, buf: page.pictures[p.number - 1].buf, crop: crops[p.number - 1], score: p.score, kind: p.kind, cover: p.cover, look: { tone: w.seen[p.number - 1].tone, across: w.seen[p.number - 1].across, busy: w.seen[p.number - 1].print > 0.05, words: p.words !== 'none', kind: p.kind, score: p.score } }));
     console.log(`  "${s.title}"${s.pictures.length ? `, pictures: ${s.pictures.map((p) => `${p.kind} ${p.score}${p.words === 'none' ? '' : `, words ${p.words}`}`).join(', ')}, ${pictures.filter((p) => p.cover).length} for the page` : ', no pictures'}`);
-    done[c.id] = { title: s.title.trim(), summary: s.summary.trim(), body: s.body.map((p) => p.trim()).filter(Boolean), pictures, keep: s.keep, group: s.group };
+    done[c.id] = { title: s.title.trim(), summary: s.summary.trim(), body: s.body.map((p) => p.trim()).filter(Boolean), ...at, also: at.also, about: s.about, pictures, keep: s.keep, group: s.group };
   }
   return done;
+}
+
+/* ---------- Desk ---------- */
+
+export const DESK = `You are a senior product designer opening Dispatch. Below are its finished headlines and summaries. You only see what a reader sees. For each one, "design" says whether it would be right on a page called Design, and "belongs" says where it goes.
+
+Design is only for stories about designing something: how a product, interface, brand, typeface or motion was designed, how to design better, what a designer thinks about design, a new brand or look, or a tool made for designing. Ask what a designer would learn or see about design from it. If the answer needs explaining, it isn't Design.
+
+Not Design: an app coming to another platform, the history of keyboards or typewriters, writing code or CSS, testing a model that makes images, agents that write code, a review of a phone or a camera, how a company organizes work, font file formats and standards. Put those under "AI" or "Engineering" when that is what they're about. "nowhere" is for stories about none of the three, like the history of a machine.
+
+"why" comes first and is a few words.`;
+const PLACES = [...SECTIONS, 'nowhere'];
+export const deskSchema = obj({ stories: list(obj({ id: S, why: S, design: B, belongs: { type: 'string', enum: PLACES } })) });
+/** What the desk's answer does to a story. It can take a story out of Design or out of the edition, and never puts one into Design. */
+export function refile(s, said) {
+  if (!said) return s;
+  if (said.belongs === 'nowhere') return null;
+  if (said.design || (s.section !== 'Design' && s.also !== 'Design')) return s;
+  const { also, ...rest } = s, section = s.section !== 'Design' ? s.section : SECTIONS.includes(said.belongs) && said.belongs !== 'Design' ? said.belongs : also;
+  return section ? { ...rest, section, ...(also && also !== 'Design' && also !== section && { also }) } : null;
+}
+/** Reads the finished headlines the way a designer would. */
+async function desk(stories, key) {
+  const { stories: said } = await ask(key, DESK, [{ text: JSON.stringify(stories.map(({ id, title, summary }) => ({ id, title, summary }))) }], deskSchema, { spare: true });
+  return stories.map((s) => {
+    const x = said.find((y) => y.id === s.id), at = refile(s, x);
+    if (!at) console.log(`  Taken out: "${s.title}", ${x.why}`); else if (at !== s) console.log(`  "${s.title}" isn't design, so it goes under ${at.section}: ${x.why}`);
+    return at;
+  }).filter(Boolean);
 }
 
 /* ---------- Page ---------- */
@@ -289,7 +338,7 @@ async function layOut(stories, key, spare) {
  */
 export async function edit(candidates, key, read, so = {}, keep = async () => {}) {
   const spare = (so.tries ?? 0) >= PATIENT;
-  if (!so.picked) { so.picked = await pick(candidates, key, spare); so.written = {}; await keep(); }
+  if (!so.picked) { so.picked = await pick(candidates.filter((c) => !so.no?.includes(c.id)), key, spare); so.written = {}; await keep(); }
   console.log(`  ${so.picked.length} picked, ${Object.keys(so.written).length} of them already written`);
   const byId = new Map(candidates.map((c) => [c.id, c]));
   // A video is gone through before anything is written about it. When Google is too busy, the next run asks again. After
@@ -311,14 +360,19 @@ export async function edit(candidates, key, read, so = {}, keep = async () => {}
     return { ...p, text: seen?.notes ? `${p.text}\n\nNotes on the video:\n${seen.notes}` : p.text };
   };
   await pool(groups, 2, async (group) => {
-    const done = await write(await Promise.all(group.map(async ({ id }) => ({ c: byId.get(id), page: await open(id) }))), key);
+    const done = await write(await Promise.all(group.map(async (p) => ({ p, c: byId.get(p.id), page: await open(p.id) }))), key);
     for (const p of group) if (p.id in done) so.written[p.id] = done[p.id] && { ...p, ...done[p.id], ...(byId.get(p.id).minutes && { minutes: byId.get(p.id).minutes }) }; // null when it was written and turned down
     await keep();
   });
-  const stories = so.picked.map((p) => so.written[p.id]).filter(Boolean).slice(0, 15).map((s) => ({ ...s })), left = so.picked.filter((p) => !(p.id in so.written)).length;
+  let stories = so.picked.map((p) => so.written[p.id]).filter(Boolean).slice(0, 15).map((s) => ({ ...s })), left = so.picked.filter((p) => !(p.id in so.written)).length;
   if (waiting.length) throw new Error(`waiting for Google to go through ${waiting.length === 1 ? 'a video' : `${waiting.length} videos`}`);
   if (left && stories.length < 12) throw new Error(`${left} stories still to write`);
-  if (stories.length < 8) { delete so.picked; await keep(); throw new Error(`only ${stories.length} stories were good enough`); } // the next run chooses again
+  const few = async (n) => { delete so.picked; delete so.filed; await keep(); throw new Error(`only ${n} stories were good enough`); }; // the next run chooses again
+  if (stories.length < 8) await few(stories.length);
+  if (!so.filed) { so.filed = Object.fromEntries((await desk(stories, key)).map((s) => [s.id, { section: s.section, also: s.also }])); await keep(); }
+  const out = stories.filter((s) => !so.filed[s.id]).map((s) => s.id);
+  stories = stories.filter((s) => so.filed[s.id]).map(({ also, ...s }) => { const at = so.filed[s.id]; return { ...s, section: at.section, ...(at.also && { also: at.also }) }; });
+  if (stories.length < 8) { (so.no ??= []).push(...out); await few(stories.length); }
   for (const s of stories) s.pictures = s.pictures.slice(0, 3);
   console.log(`  ${stories.filter((s) => s.pictures[0]?.cover).length} of ${stories.length} stories have a picture for the page`);
   await layOut(stories, key, spare);
