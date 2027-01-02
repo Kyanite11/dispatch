@@ -4,7 +4,7 @@ A collection of news and essays about AI, design and engineering. A new edition 
 
 ![The front page of an edition](public/share.jpg)
 
-A script reads about 100 sources picked by hand. Many of them are people who design and build software, and a few are video channels, like Hatch Conference and Ink & Switch. An AI editor picks the stories and writes a short summary of each, and the page lays them out like a front page. You don't need an account, there's no tracking, and it costs nothing to run.
+A script reads about 80 sources picked by hand. Many of them are people who design and build software, and a few are video channels, like Hatch Conference and Ink & Switch. An AI editor picks the stories and writes a short summary of each, and the page lays them out like a front page. You don't need an account, there's no tracking, and it costs nothing to run.
 
 ## Reading
 
