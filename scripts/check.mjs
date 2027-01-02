@@ -225,7 +225,6 @@ const tests = {
   },
   async 'every source is there for a reason, and nobody is listed twice'() {
     const { SOURCES } = await import('./sources.mjs'); assert(SOURCES.length >= 75);
-    assert.deepEqual(SOURCES.filter((s) => s.person && !s.top).map((s) => s.name), [], 'every person is a name everybody knows');
     const top = SOURCES.filter((s) => s.top); assert(top.length > SOURCES.length * 0.6, 'mostly names everybody knows'); assert(SOURCES.filter((s) => s.section === 'Design' && s.top).length >= 30);
     const at = SOURCES.map((s) => s.video ?? s.url ?? s.feed ?? s.page).filter(Boolean); assert.equal(new Set(at).size, at.length);
     for (const s of SOURCES) { assert(SECTIONS.includes(s.section), s.name); assert(!s.who || s.who.length < 130, `a long line about ${s.name}`); assert(!s.video || /^UC[\w-]{22}$/.test(s.video), s.name); }
@@ -295,7 +294,14 @@ const tests = {
     assert(broken({ url: 'https://somebody.substack.com/p/x' }, spacex)); assert(!broken({ url: 'https://pauljun.substack.com/p/x' }, at('Paul Jun'))); assert(broken({ url: 'https://a.test/' }, undefined)); assert(broken({ url: 'https://a.test/' }, { name: 'Somebody', person: true }));
     for (const s of SOURCES) assert(!(s.person && !KNOWN[s.name]) && ![s.url, s.index, s.under].some((u) => /^https/.test(u ?? '') && barred(u)), s.name);
     for (const e of shelf) assert(KNOWN[e.author] && !barred(e.url), `on the shelf: ${e.author}`);
+    for (const [name, work] of Object.entries(KNOWN)) assert(work.length > 12, `say what ${name} is known for`);
     if (edition.number > 6) for (const i of edition.items) { const why = broken(i, at(i.source)); assert(!why, `${i.title}: ${why}`); }
+  },
+  async 'a site without a feed is read whatever way it writes its dates'() {
+    const { readIndex } = await import('./feeds.mjs'), was = globalThis.fetch;
+    const page = (when) => `<meta property="og:title" content="A title">${when}`, pages = { '/': '<link href="/_next/a.woff2"><link href="/app.css"><a href="/annotating">a</a><a href="/2026/robot/">b</a><a href="/slow-work">c</a><a href="/undated">d</a>', '/annotating': page('<time>16 January, 2026</time>'), '/2026/robot': page('<p>2026-05-30</p>'), '/slow-work': page('<p>Mar 3, 2026</p>'), '/undated': page('') };
+    globalThis.fetch = async (u) => new Response(pages[new URL(u).pathname] ?? '', { status: pages[new URL(u).pathname] ? 200 : 404 });
+    try { const found = await readIndex({ index: 'https://a.test/' }); assert.deepEqual(found.map((i) => `${i.publishedAt.getFullYear()}-${i.publishedAt.getMonth() + 1}`), ['2026-1', '2026-5', '2026-3']); } finally { globalThis.fetch = was; }
   },
   async 'only stories about designing something are called design'() {
     const at = (o, never) => file({ about: 'design', design: 'not about design', section: 'Design', also: 'none', ...o }, never);

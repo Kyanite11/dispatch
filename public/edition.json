@@ -276,6 +276,10 @@
     {
       "name": "SpaceX Super Intelligence",
       "read": 1
+    },
+    {
+      "name": "Raphael Salaja",
+      "read": 1
     }
   ],
   "items": [
@@ -392,6 +396,27 @@
         "source": "https://storage.ghost.io/c/be/f2/bef2fe50-a0a2-464d-b3e5-1c155fe25c68/content/images/size/w2400/2026/10/clouds.jpg"
       },
       "more": []
+    },
+    {
+      "id": "44e94b9838",
+      "title": "Raphael Salaja on closing the gap between design and code",
+      "summary": "Design engineers combine visual craft with production code to protect interface quality where handoffs fail.",
+      "body": [
+        "Salaja argues that interface quality gets lost in the divide between static design files and backend systems. Front-end engineers often treat static mockups as a ceiling rather than a starting point, leaving out interaction nuance, motion and edge cases that make software feel deliberate.",
+        "At Warp, design engineers focus on the final details of transitions, component structure and typography. Salaja built his own design judgment by inspecting high quality software, recording small details and recreating interfaces by hand to understand the choices behind them."
+      ],
+      "section": "Design",
+      "also": "Engineering",
+      "source": "Raphael Salaja",
+      "who": "Design engineer at Warp, based in Ireland.",
+      "url": "https://www.raphaelsalaja.com/library/the-rise-of-design-engineering",
+      "publishedAt": "2026-08-05T00:00:00.000Z",
+      "score": 8,
+      "picture": {
+        "path": "art/instruments-mineral-1"
+      },
+      "more": [],
+      "front": false
     },
     {
       "id": "b17bb2a44a",

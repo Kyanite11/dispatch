@@ -98,5 +98,20 @@
     "name": "Steph Ango",
     "about": "CEO of Obsidian, the note-taking app, and before that a co-founder of Lumi.",
     "url": "https://stephango.com"
+  },
+  {
+    "name": "Frank Chimero",
+    "about": "Brand designer who founded Studio Frank and wrote The Shape of Design.",
+    "url": "https://frankchimero.com"
+  },
+  {
+    "name": "Gabriel Valdivia",
+    "about": "Designer who leads design for young startups, a few at a time.",
+    "url": "https://www.gabrielvaldivia.com"
+  },
+  {
+    "name": "Julian Lehr",
+    "about": "Writes about technology and products, and works at Linear in Berlin.",
+    "url": "https://julian.digital"
   }
 ]

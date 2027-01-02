@@ -2,8 +2,10 @@
 // anybody's judgment. Every story goes through broken() right before it's printed, and the checks run it on the edition, the
 // sources and the shelf.
 //   1. News comes from whoever made the thing. Grok from SpaceX, Claude from Anthropic. Never somebody's post about it.
-//   2. A person is here for work in design or AI that everybody in the field knows, never for writing a blog. They're listed
-//      below with that work. Nobody is added without the person who makes Dispatch saying so.
+//   2. A person is here for their work and because the people who design and build with AI look up to them. Any one of these says
+//      so: they made something others use, they design or lead at a place known for it, or Dive Club, Config or Hatch puts them
+//      on stage. Having few followers doesn't count against anybody, and having a blog doesn't count for anybody. Each one is
+//      listed below with the work. Who isn't, doesn't get in.
 //   3. A story is about AI, design or building software, and it's only under Design when it's about designing something
 //      (file() in curate.mjs).
 //   4. Fewer stories are fine. Nothing gets in to fill a place.
@@ -41,6 +43,33 @@ export const KNOWN = {
   'Shu Ding': 'Software engineer at Vercel.',
   'Mitchell Hashimoto': 'Developer who co-founded HashiCorp, where Vagrant and Terraform come from, and started the terminal Ghostty.',
   'Michał Malewicz': 'Designer with more than 25 years of experience who teaches interface design.',
+  'David Hoang': 'Leads design for AI at Atlassian, and worked at Replit and Webflow before.',
+  'Scott Belsky': 'Founder of Behance and investor who writes about where technology and creative work are going.',
+  'Tommy Geoco': 'Designer who runs UX Tools, a publication about design tools and design jobs.',
+  'Patrick Morgan': 'Product design leader who writes Unknown Arts, about designing in the age of AI.',
+  'Lee Robinson': 'Works on Grok Bot at SpaceX, and before that at Cursor and on Next.js at Vercel.',
+  'Guillermo Rauch': 'Founder and CEO of Vercel, and the creator of Next.js.',
+  'Peter Steinberger': 'Developer who created OpenClaw, an open source AI assistant, and now builds personal agents at OpenAI.',
+  'Addy Osmani': 'Works on Claude Code at Anthropic, after more than 14 years at Google.',
+  'Jason Liu': 'Engineer on the Codex team at OpenAI.',
+  'Greg Brockman': 'Co-founder and president of OpenAI.',
+  'Raphael Salaja': 'Design engineer at Warp, based in Ireland.',
+  'Gabriel Valdivia': 'Designer who leads design for young startups, a few at a time.',
+  'Matt Ström-Awn': 'Runs the design studio mu.design, and led design teams at Stripe and The Wall Street Journal.',
+  'Mike Davidson': 'Design executive at Microsoft who led design at Twitter.',
+  'Frank Chimero': 'Brand designer who founded Studio Frank and wrote The Shape of Design.',
+  'Armin Ronacher': 'Engineer who created the web framework Flask and founded Earendil.',
+  'Mario Zechner': 'Engineer who made the coding agent Pi.',
+  'Josh Comeau': 'Developer and teacher who makes interactive courses about the web.',
+  'Maxime Heckel': 'Frontend engineer in New York who writes about shaders and 3D on the web.',
+  'Alex Harri': 'Engineer at Paper who builds tools for designers and writes about math and design.',
+  'Dan Abramov': 'Software engineer who worked on React.',
+  'Hamel Husain': 'Works on testing AI products at OpenAI, and before that at GitHub and Airbnb.',
+  'Eugene Yan': 'Works on AI systems at Anthropic, and before that at Amazon, on features for Kindle.',
+  'Julian Lehr': 'Writer who works on storytelling at Linear.',
+  'Sam Henri Gold': 'Product design engineer at Tolan in New York who also keeps an archive of early iPhone apps.',
+  'Andy Allen': 'Designer behind !Boring Software, who also designed Paper, the drawing app for iPad.',
+  'Karl Koch': 'Design engineer at DuckDuckGo.',
   // Only on the shelf
   'Benji Taylor': 'Designer who founded the studio behind Family, a crypto wallet, and Honk, a messaging app. Now head of design at X.',
   'Bret Victor': 'Designer and engineer who makes Dynamicland, where people work with programs on paper, together in one room.',
@@ -49,8 +78,8 @@ export const KNOWN = {
   'Ink & Switch': 'An independent research lab that has worked on tools for thought for ten years.',
 };
 
-/** Personal sites that stories don't link to. */
-const PERSONAL = ['simonwillison.net', 'minimaxir.com', 'interconnected.org', 'ishadeed.com', 'aresluna.org', 'robinsloan.com', 'tonsky.me', 'joshwcomeau.com', 'overreacted.io', 'gabrielvaldivia.com', 'mattstromawn.com', 'samhenri.gold', 'craigmod.com', 'mcfunley.com', 'julian.digital', 'frankchimero.com', 'mikeindustries.com', 'maximeheckel.com', 'alexharri.com', 'raphaelsalaja.com', 'ia.net', 'dbreunig.com', 'interconnects.ai', 'understandingai.org', 'sebastianraschka.com', 'eugeneyan.com', 'hamel.dev', 'seangoedecke.com', 'mariozechner.at', 'pocoo.org', 'samwho.dev'];
+/** Sites Dispatch doesn't send readers to. News goes to whoever made it. */
+const PERSONAL = ['simonwillison.net', 'minimaxir.com', 'aresluna.org', 'ia.net', 'interconnects.ai', 'understandingai.org'];
 /** Where anybody can have a page. What's there has to come from one of the people above. */
 const ANYBODY = /(^|\.)(substack\.com|medium\.com|bearblog\.dev|wordpress\.com|blogspot\.com|tumblr\.com|ghost\.io|hashnode\.dev|dev\.to|hey\.com)$/;
 

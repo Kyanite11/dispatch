@@ -33,17 +33,17 @@ function parseFeed(body) {
 }
 
 /** Some companies have a blog and no feed. Read the links on its front page, then each article for its title and date. */
-async function readIndex(s) {
+export async function readIndex(s) {
   const html = await get(s.index);
   const root = new URL(s.under ?? new URL(s.index).pathname.replace(/\/?$/, '/'), s.index), under = root.pathname;
   const links = [...html.matchAll(/href=["']([^"'#?]+)/g)].map((m) => { try { return new URL(decode(m[1]), s.index); } catch { return null; } })
-    .filter((u) => u && u.host.replace('www.', '') === root.host.replace('www.', '') && u.pathname.startsWith(under) && u.pathname.length > under.length + 3 && !/\/(category|tag|author|page|topic)s?\//.test(u.pathname));
+    .filter((u) => u && u.host.replace('www.', '') === root.host.replace('www.', '') && u.pathname.startsWith(under) && u.pathname.length > under.length + 3 && !/\/(category|tag|author|page|topic)s?\/|\/_next\/|\.(?!html?$)[a-z\d]{2,5}$/i.test(u.pathname));
   const urls = [...new Set(links.map((u) => u.href.replace(/\/$/, '')))].slice(0, 7);
   const items = await pool(urls, 4, async (url) => {
     const page = await get(url);
     const meta = (n) => page.match(new RegExp(`<meta[^>]+(?:property|name)=["']${n}["'][^>]*>`, 'i'))?.[0].match(/content=(["'])([\s\S]*?)\1/i)?.[2];
     const date = meta('article:published_time') ?? page.match(/"(?:datePublished|publishedAt|published_at|publishDate)\\?"\s*:\s*\\?"([^"\\]+)/)?.[1] ?? page.match(/<time[^>]+datetime=["']([^"']+)/i)?.[1]
-      ?? plain(page).match(/\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.? \d{1,2},? 20\d\d\b/)?.[0];
+      ?? page.match(/<time[^>]*>\s*(\d[^<]{6,24})</i)?.[1] ?? plain(page).match(/\b20\d\d-\d\d-\d\d\b/)?.[0] ?? plain(page).match(/\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.? \d{1,2},? 20\d\d\b/)?.[0];
     const title = plain(meta('og:title') ?? page.match(/<title[^>]*>([^<]+)/i)?.[1] ?? '').replace(/\s[|·•–—-]\s[^|·•–—-]{2,30}$/, '');
     return { title, url, excerpt: plain(meta('og:description') ?? meta('description') ?? '').slice(0, 700), publishedAt: new Date(date) };
   });

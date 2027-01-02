@@ -63,6 +63,15 @@
     "summary": "When an animation helps and when it gets in the way, especially in things people use hundreds of times a day."
   },
   {
+    "id": "ce02c84421",
+    "group": "Craft",
+    "title": "Iteration vs Variation",
+    "author": "Gabriel Valdivia",
+    "year": 2026,
+    "url": "https://www.gabrielvaldivia.com/notes/iteration-vs-variation",
+    "summary": "Gabriel Valdivia starts each new design in an empty frame instead of duplicating the last one, and explains why that gives you better options."
+  },
+  {
     "id": "78661285b0",
     "group": "Craft",
     "title": "Taste for Makers",
@@ -98,6 +107,15 @@
     "year": 2006,
     "url": "https://worrydream.com/MagicInk/",
     "summary": "A long essay from 2006 arguing that most software is there to be read, so it should be designed more like a good chart or a page in a book."
+  },
+  {
+    "id": "a230f3ba6b",
+    "group": "Interfaces",
+    "title": "The Case Against Conversational Interfaces",
+    "author": "Julian Lehr",
+    "year": 2025,
+    "url": "https://julian.digital/2025/03/27/the-case-against-conversational-interfaces/",
+    "summary": "Why talking to a computer is slower than it sounds, and why chat should work alongside the tools we already use."
   },
   {
     "id": "0ffa2d8e08",
@@ -170,6 +188,15 @@
     "year": 2026,
     "url": "https://geoffreylitt.com/2026/07/02/understanding-is-the-new-bottleneck.html",
     "summary": "Practical ways to keep understanding a codebase that agents are writing, including explainer docs, quizzes and little simulations."
+  },
+  {
+    "id": "06954a8336",
+    "group": "Working with AI",
+    "title": "Beyond the Machine",
+    "author": "Frank Chimero",
+    "year": 2025,
+    "url": "https://frankchimero.com/blog/2025/beyond-the-machine/",
+    "summary": "A talk by a designer who’s tired of hearing about AI and tries using it the way a musician uses an instrument."
   },
   {
     "id": "89576a36d0",

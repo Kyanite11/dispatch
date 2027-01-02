@@ -39,6 +39,10 @@ A Design headline says what was designed or what it teaches, so nobody has to wo
 
 Start with the people and companies everybody in the field knows and respects. They're marked "known". A good essay by one of them beats a good post by somebody readers have never heard of, every time. Somebody else gets in only with something exceptional, a 9 or a 10, the kind of thing the well-known ones would pass on themselves.
 
+Well known means known to the people who design and build with AI. They follow each other on X, and many of the best have never been in a newspaper. So never go by fame or the number of followers. A design engineer whose components everybody uses counts as much as the CEO of a lab, and what decides is whether this piece has an idea in it or shows something they made.
+
+Think of a reader who follows all of these people and loses hours scrolling to find the few good things they said. This is the edition that saves them from it. So mix the names, with one story from each person, and two only when both are outstanding. Leave out what's only for people who know the writer: a diary, a list of links, a goodbye, a new course for sale.
+
 An essay or a talk by a well-known designer can be up to a year old, as long as it's as useful today. News can't be older than two weeks.
 
 ### Where news comes from
